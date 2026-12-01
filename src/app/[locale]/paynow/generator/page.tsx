@@ -123,8 +123,9 @@ function PageContent() {
           <code className="font-mono text-xs bg-red-100 px-1 rounded">SG.PAYNOW</code>,
           currency code{' '}
           <code className="font-mono text-xs bg-red-100 px-1 rounded">702</code>{' '}
-          (SGD), and a <strong>CRC16-CCITT</strong> checksum. Supports mobile numbers,
-          UEN (business) and NRIC/FIN identifiers. The &ldquo;editable&rdquo; flag allows
+          (SGD), and a <strong>CRC16-CCITT</strong> checksum. Supports mobile numbers
+          (proxy type 0) and UEN (business, proxy type 2) — the two proxy types defined for
+          PayNow QR codes. The &ldquo;editable&rdquo; flag allows
           payers to modify the amount before confirming payment.
         </p>
       </div>

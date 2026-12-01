@@ -34,9 +34,9 @@ function crc16CCITT(data: string): string {
 
 // ── Proxy type code mapping ───────────────────────────────────────────────────
 
+// PayNow QR supports only mobile ("0") and UEN ("2"). NRIC ("1") is P2P-only.
 const PROXY_TYPE_CODE: Record<PayNowKeyType, string> = {
   mobile: '0',
-  nric:   '1',
   uen:    '2',
 };
 
@@ -45,7 +45,7 @@ const PROXY_TYPE_CODE: Record<PayNowKeyType, string> = {
 /**
  * Normalises the proxy value for PayNow EMV payload encoding.
  * Mobile: always formatted as +65XXXXXXXX
- * UEN / NRIC: passed through as-is (uppercase)
+ * UEN: passed through as-is (uppercase)
  */
 function normaliseProxyValue(value: string, type: PayNowKeyType): string {
   switch (type) {

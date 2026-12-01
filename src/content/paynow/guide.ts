@@ -22,13 +22,13 @@ export const paynowGuideContent: LocalizedContent<GuideContent> = {
         id: 'proxy-types',
         heading: 'PayNow Proxy Types Explained',
         content:
-          "PayNow identifies payment recipients through proxy identifiers — human-readable addresses that map to bank accounts in the ABS PayNow registry. Mobile Number (tag 0) uses the Singapore +65 format (e.g. 91234567 → +6591234567) and is most common for P2P transfers. NRIC/FIN (tag 1) uses the 9-character Singapore identity number format [S/T/F/G]XXXXXXXZ for citizens, PRs and long-term pass holders. UEN (Unique Entity Number, tag 2) uses a 9–10 character format ending with a letter for companies, charities, and government agencies. The proxy type is encoded as sub-tag 01 within EMV tag 26 of the PayNow QR payload.",
+          "PayNow identifies payment recipients through proxy identifiers — human-readable addresses that map to bank accounts in the ABS PayNow registry. Mobile Number (type 0) uses the Singapore +65 format (e.g. 91234567 → +6591234567) and is most common for P2P transfers. UEN (Unique Entity Number, type 2) uses a 9–10 character format ending with a letter for companies, charities, and government agencies. These are the only two proxy types supported in PayNow QR codes; the proxy type is encoded as sub-tag 01 within EMV tag 26 of the payload. NRIC/FIN can also be registered as a PayNow proxy, but only for in-app transfers — it is not used in QR codes.",
       },
       {
         id: 'payload-emv',
         heading: 'The PayNow QR Payload – EMV Format',
         content:
-          "A PayNow QR code encodes a sequence of TLV (Tag-Length-Value) fields as a single ASCII string following the EMV MPM specification. The Application Identifier SG.PAYNOW is placed in sub-tag 00 of EMV tag 26. Sub-tag 01 encodes the proxy type (0=mobile, 1=NRIC/FIN, 2=UEN), sub-tag 02 contains the proxy value, sub-tag 03 contains the editable flag (0=fixed, 1=editable), and sub-tag 04 contains the optional expiry date in YYYYMMDD format. The transaction currency is SGD (ISO 4217 code 702). Country code is SG. Point of Initiation 11 = static, 12 = dynamic. Tag 63 holds the 4-character CRC16-CCITT hex checksum.",
+          "A PayNow QR code encodes a sequence of TLV (Tag-Length-Value) fields as a single ASCII string following the EMV MPM specification. The Application Identifier SG.PAYNOW is placed in sub-tag 00 of EMV tag 26. Sub-tag 01 encodes the proxy type (0=mobile, 2=UEN), sub-tag 02 contains the proxy value, sub-tag 03 contains the editable flag (0=fixed, 1=editable), and sub-tag 04 contains the optional expiry date in YYYYMMDD format. The transaction currency is SGD (ISO 4217 code 702). Country code is SG. Point of Initiation 11 = static, 12 = dynamic. Tag 63 holds the 4-character CRC16-CCITT hex checksum.",
       },
       {
         id: 'editable-expiry',
@@ -77,13 +77,13 @@ export const paynowGuideContent: LocalizedContent<GuideContent> = {
         id: 'proxy-types',
         heading: 'PayNow Proxy-Typen erklärt',
         content:
-          'PayNow identifiziert Zahlungsempfänger durch Proxy-IDs — menschenlesbare Adressen, die in PayNets ABS-Register auf Bankkonten verweisen. Mobiltelefonnummer (Tag 0) verwendet das Singapur +65-Format (z.B. 91234567 → +6591234567) und ist am häufigsten für P2P-Überweisungen. NRIC/FIN (Tag 1) verwendet das 9-stellige Singapur-Ausweisnummernformat [S/T/F/G]XXXXXXXZ für Staatsbürger, Daueraufenthaltsberechtigte und Langzeit-Pass-Inhaber. UEN (Unique Entity Number, Tag 2) verwendet ein 9–10-stelliges Format, das mit einem Buchstaben endet, für Unternehmen, Wohltätigkeitsorganisationen und Behörden. Der Proxy-Typ ist als Sub-Tag 01 in EMV-Tag 26 des PayNow QR-Payloads kodiert.',
+          'PayNow identifiziert Zahlungsempfänger durch Proxy-IDs — menschenlesbare Adressen, die in PayNets ABS-Register auf Bankkonten verweisen. Mobiltelefonnummer (Typ 0) verwendet das Singapur +65-Format (z.B. 91234567 → +6591234567) und ist am häufigsten für P2P-Überweisungen. UEN (Unique Entity Number, Typ 2) verwendet ein 9–10-stelliges Format, das mit einem Buchstaben endet, für Unternehmen, Wohltätigkeitsorganisationen und Behörden. Nur diese beiden Proxy-Typen werden in PayNow-QR-Codes unterstützt; der Proxy-Typ ist als Sub-Tag 01 in EMV-Tag 26 des Payloads kodiert. NRIC/FIN kann zwar ebenfalls als PayNow-Proxy registriert werden, aber nur für Überweisungen in der App — nicht in QR-Codes.',
       },
       {
         id: 'payload-emv',
         heading: 'Der PayNow QR Payload – EMV-Format',
         content:
-          'Ein PayNow QR-Code kodiert eine Folge von TLV (Tag-Länge-Wert)-Feldern als einzelne ASCII-Zeichenkette gemäß der EMV MPM-Spezifikation. Der Application Identifier SG.PAYNOW befindet sich in Sub-Tag 00 von EMV-Tag 26. Sub-Tag 01 kodiert den Proxy-Typ (0=Mobil, 1=NRIC/FIN, 2=UEN), Sub-Tag 02 enthält den Proxy-Wert, Sub-Tag 03 enthält das editierbare Flag (0=fest, 1=editierbar), und Sub-Tag 04 enthält das optionale Ablaufdatum im Format JJJJMMTT. Die Transaktionswährung ist SGD (ISO 4217 Code 702). Ländercode ist SG. Point of Initiation 11 = statisch, 12 = dynamisch. Tag 63 enthält die 4-stellige CRC16-CCITT Hex-Prüfsumme.',
+          'Ein PayNow QR-Code kodiert eine Folge von TLV (Tag-Länge-Wert)-Feldern als einzelne ASCII-Zeichenkette gemäß der EMV MPM-Spezifikation. Der Application Identifier SG.PAYNOW befindet sich in Sub-Tag 00 von EMV-Tag 26. Sub-Tag 01 kodiert den Proxy-Typ (0=Mobil, 2=UEN), Sub-Tag 02 enthält den Proxy-Wert, Sub-Tag 03 enthält das editierbare Flag (0=fest, 1=editierbar), und Sub-Tag 04 enthält das optionale Ablaufdatum im Format JJJJMMTT. Die Transaktionswährung ist SGD (ISO 4217 Code 702). Ländercode ist SG. Point of Initiation 11 = statisch, 12 = dynamisch. Tag 63 enthält die 4-stellige CRC16-CCITT Hex-Prüfsumme.',
       },
       {
         id: 'editable-expiry',

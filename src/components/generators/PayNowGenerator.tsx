@@ -43,7 +43,6 @@ function formatSGD(raw: string): string {
 const KEY_TYPE_META: Record<PayNowKeyType, { icon: string; labelKey: string }> = {
   mobile: { icon: '📱', labelKey: 'mobile' },
   uen:    { icon: '🏢', labelKey: 'uen' },
-  nric:   { icon: '🪪', labelKey: 'nric' },
 };
 
 // ── Main Component ─────────────────────────────────────────────────────────────

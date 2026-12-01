@@ -1,11 +1,17 @@
-export type PayNowKeyType = 'mobile' | 'uen' | 'nric';
+/**
+ * PayNow QR (SGQR) only supports two recipient proxy types:
+ *   mobile → proxy type "0"
+ *   uen    → proxy type "2"
+ * NRIC/FIN is a valid proxy for in-app P2P transfers, but it is NOT part of
+ * the PayNow QR spec, so it is deliberately rejected here.
+ */
+export type PayNowKeyType = 'mobile' | 'uen';
 
 /**
- * Validates a PayNow proxy key and returns the detected type.
+ * Validates a PayNow proxy key for use in a PayNow QR code and returns the detected type.
  *
  * Mobile: +65XXXXXXXX or 8/9XXXXXXX (8 digits after country code, starts with 8 or 9)
  * UEN:    9–10 chars ending with a letter (business entity number)
- * NRIC:   9 chars — starts with S/T/F/G, 7 digits, ends with a letter
  */
 export function validatePayNowKey(key: string): {
   valid: boolean;
@@ -17,9 +23,14 @@ export function validatePayNowKey(key: string): {
     return { valid: false, type: null, error: 'PayNow key is required' };
   }
 
-  // NRIC: S/T/F/G + 7 digits + letter (9 chars total)
+  // NRIC/FIN (S/T/F/G + 7 digits + letter) would otherwise match the UEN pattern
+  // below — reject it explicitly with a helpful message.
   if (/^[STFGstfg]\d{7}[A-Za-z]$/.test(trimmed)) {
-    return { valid: true, type: 'nric' };
+    return {
+      valid: false,
+      type: null,
+      error: 'NRIC/FIN cannot be used in PayNow QR codes. Enter a +65 mobile number or UEN',
+    };
   }
 
   // Mobile: +65XXXXXXXX or local 8/9XXXXXXX
@@ -45,6 +56,6 @@ export function validatePayNowKey(key: string): {
   return {
     valid: false,
     type: null,
-    error: 'Unrecognised format. Enter a Singapore mobile (+65XXXXXXXX), UEN or NRIC/FIN',
+    error: 'Unrecognised format. Enter a +65 mobile number or UEN',
   };
 }

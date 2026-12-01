@@ -266,7 +266,7 @@
     "faqTitle": "PayNow FAQ",
     "faqDescription": "25 questions about PayNow answered",
     "keyLabel": "PayNow Key",
-    "keyPlaceholder": "+65XXXXXXXX, UEN or NRIC",
+    "keyPlaceholder": "+65 mobile number or UEN",
     "keyDetected": "Detected",
     "merchantNameLabel": "Payee Name",
     "amountLabel": "Amount (SGD)",
@@ -280,8 +280,7 @@
     "copied": "Copied!",
     "keyTypes": {
       "mobile": "Mobile Number",
-      "uen": "UEN (Business)",
-      "nric": "NRIC/FIN"
+      "uen": "UEN (Business)"
     }
   },
   "qrph": {

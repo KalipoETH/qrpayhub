@@ -36,14 +36,6 @@ const PROXY_TYPES = [
     color: 'bg-red-50 text-red-700 border-red-200',
   },
   {
-    type: 'NRIC / FIN',
-    tag: '1',
-    format: '[S/T/F/G]XXXXXXXZ',
-    example: 'S1234567D',
-    useCase: 'Citizens, PRs and long-term pass holders',
-    color: 'bg-blue-50 text-blue-700 border-blue-200',
-  },
-  {
     type: 'UEN (Business)',
     tag: '2',
     format: '9–10 chars ending with letter',

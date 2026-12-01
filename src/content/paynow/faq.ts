@@ -19,7 +19,7 @@ export const paynowFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What proxy types does PayNow support?',
         answer:
-          'PayNow supports three proxy types: mobile number (Singapore +65 format, starting with 8 or 9), NRIC/FIN (9-character Singapore identity number starting with S, T, F, or G), and UEN (Unique Entity Number for businesses, 9–10 characters ending with a letter).',
+          'PayNow supports three proxy types: mobile number (Singapore +65 format, starting with 8 or 9), NRIC/FIN (9-character Singapore identity number starting with S, T, F, or G), and UEN (Unique Entity Number for businesses, 9–10 characters ending with a letter). Note: PayNow QR codes only support mobile number and UEN — NRIC/FIN works for in-app transfers only.',
       },
       {
         question: 'Which banks support PayNow in Singapore?',
@@ -151,7 +151,7 @@ export const paynowFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Welche Proxy-Typen unterstützt PayNow?',
         answer:
-          'PayNow unterstützt drei Proxy-Typen: Mobiltelefonnummer (Singapur +65-Format, beginnend mit 8 oder 9), NRIC/FIN (9-stellige Singapur-Ausweisnummer beginnend mit S, T, F oder G) und UEN (Unique Entity Number für Unternehmen, 9–10 Zeichen, endend mit einem Buchstaben).',
+          'PayNow unterstützt drei Proxy-Typen: Mobiltelefonnummer (Singapur +65-Format, beginnend mit 8 oder 9), NRIC/FIN (9-stellige Singapur-Ausweisnummer beginnend mit S, T, F oder G) und UEN (Unique Entity Number für Unternehmen, 9–10 Zeichen, endend mit einem Buchstaben). Hinweis: PayNow-QR-Codes unterstützen nur Handynummer und UEN — NRIC/FIN funktioniert nur für Überweisungen in der App.',
       },
       {
         question: 'Welche Banken unterstützen PayNow in Singapur?',
