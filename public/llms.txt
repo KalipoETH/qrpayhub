@@ -3,6 +3,8 @@
 
 QRPayHub is a free web tool that generates QR payment codes for international bank transfers. It supports GiroCode (SEPA), Swiss QR Code, UPI (India), PIX (Brazil), PromptPay (Thailand), QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore), FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines), and CoDi (Mexico).
 
+It also publishes tourist payment guides for 6 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia) explaining how visitors can pay with local QR payment systems.
+
 ## Available Generators
 - GiroCode / EPC QR: https://www.qrpayhub.com/en/girocode/generator
 - Swiss QR Code: https://www.qrpayhub.com/en/swiss-qr/generator
@@ -17,6 +19,68 @@ QRPayHub is a free web tool that generates QR payment codes for international ba
 - QR Ph (Philippines): https://www.qrpayhub.com/en/qr-ph/generator
 - CoDi (Mexico): https://www.qrpayhub.com/en/codi/generator
 
+## Tourist Payment Guides
+Practical guides for travellers paying with local QR payment systems in 6 countries (EN + DE). Cross-border QR payments with foreign apps work only at participating merchants; a card is the reliable fallback.
+- Guides overview: https://www.qrpayhub.com/en/guides
+
+### Thailand (PromptPay)
+- Thailand hub: https://www.qrpayhub.com/en/guides/thailand – overview of paying with PromptPay and Thai QR as a tourist
+- How to use PromptPay: https://www.qrpayhub.com/en/guides/thailand/how-to-use-promptpay – step-by-step PromptPay payments
+- PromptPay tourist guide: https://www.qrpayhub.com/en/guides/thailand/promptpay-tourist-guide – options for visitors without a Thai bank account
+- Thai QR code payment: https://www.qrpayhub.com/en/guides/thailand/thai-qr-code-payment – how the Thai QR payment standard works
+- PromptPay for foreigners: https://www.qrpayhub.com/en/guides/thailand/promptpay-for-foreigners – requirements and alternatives for non-residents
+- Cashless travel in Thailand: https://www.qrpayhub.com/en/guides/thailand/cashless-travel-thailand – cards, cash and QR payments compared
+- Scan a Thai QR code: https://www.qrpayhub.com/en/guides/thailand/scan-thai-qr-code – scanning and paying step by step
+
+### Indonesia (QRIS)
+- Indonesia hub: https://www.qrpayhub.com/en/guides/indonesia – overview of paying with QRIS as a tourist
+- How to use QRIS: https://www.qrpayhub.com/en/guides/indonesia/how-to-use-qris – step-by-step QRIS payments
+- QRIS tourist guide: https://www.qrpayhub.com/en/guides/indonesia/qris-tourist-guide – options for visitors to Indonesia
+- Indonesia QR code payment: https://www.qrpayhub.com/en/guides/indonesia/indonesia-qr-code-payment – how the QRIS standard works
+- QRIS for foreigners: https://www.qrpayhub.com/en/guides/indonesia/qris-for-foreigners – requirements and alternatives for non-residents
+- Cashless travel in Indonesia: https://www.qrpayhub.com/en/guides/indonesia/cashless-travel-indonesia – cards, cash and QR payments compared
+- Cashless travel in Bali: https://www.qrpayhub.com/en/guides/indonesia/cashless-travel-bali – paying in Bali specifically
+- Scan a QRIS code: https://www.qrpayhub.com/en/guides/indonesia/scan-qris-qr-code – scanning and paying step by step
+
+### India (UPI)
+- India hub: https://www.qrpayhub.com/en/guides/india – overview of paying with UPI as a tourist
+- How to use UPI: https://www.qrpayhub.com/en/guides/india/how-to-use-upi – step-by-step UPI payments
+- UPI tourist guide: https://www.qrpayhub.com/en/guides/india/upi-tourist-guide – options for visitors to India
+- India QR code payment: https://www.qrpayhub.com/en/guides/india/india-qr-code-payment – how UPI QR codes work
+- UPI for foreigners: https://www.qrpayhub.com/en/guides/india/upi-for-foreigners – requirements and alternatives for non-residents
+- Cashless travel in India: https://www.qrpayhub.com/en/guides/india/cashless-travel-india – cards, cash and QR payments compared
+- Scan a UPI QR code: https://www.qrpayhub.com/en/guides/india/scan-upi-qr-code – scanning and paying step by step
+- UPI apps comparison: https://www.qrpayhub.com/en/guides/india/upi-apps-comparison – comparison of common UPI apps
+
+### Brazil (PIX)
+- Brazil hub: https://www.qrpayhub.com/en/guides/brazil – overview of paying with PIX as a tourist
+- How to use PIX: https://www.qrpayhub.com/en/guides/brazil/how-to-use-pix – step-by-step PIX payments
+- PIX tourist guide: https://www.qrpayhub.com/en/guides/brazil/pix-tourist-guide – options for visitors to Brazil
+- PIX QR code explained: https://www.qrpayhub.com/en/guides/brazil/pix-qr-code-explained – how PIX QR codes are structured
+- PIX for foreigners: https://www.qrpayhub.com/en/guides/brazil/pix-for-foreigners – requirements and alternatives for non-residents
+- Cashless travel in Brazil: https://www.qrpayhub.com/en/guides/brazil/cashless-travel-brazil – cards, cash and QR payments compared
+- Scan a PIX QR code: https://www.qrpayhub.com/en/guides/brazil/scan-pix-qr-code – scanning and paying step by step
+- PIX keys explained: https://www.qrpayhub.com/en/guides/brazil/pix-keys-explained – the PIX key types (CPF/CNPJ, phone, email, random key)
+
+### Singapore (PayNow / SGQR)
+- Singapore hub: https://www.qrpayhub.com/en/guides/singapore – overview of paying with PayNow and SGQR as a tourist
+- How to use PayNow: https://www.qrpayhub.com/en/guides/singapore/how-to-use-paynow – step-by-step PayNow payments
+- PayNow tourist guide: https://www.qrpayhub.com/en/guides/singapore/paynow-tourist-guide – options for visitors to Singapore
+- SGQR explained: https://www.qrpayhub.com/en/guides/singapore/sgqr-explained – how the unified SGQR code works
+- PayNow for foreigners: https://www.qrpayhub.com/en/guides/singapore/paynow-for-foreigners – requirements and alternatives for non-residents
+- Cashless travel in Singapore: https://www.qrpayhub.com/en/guides/singapore/cashless-travel-singapore – cards, transit and QR payments compared
+- Scan an SGQR code: https://www.qrpayhub.com/en/guides/singapore/scan-sgqr-code – scanning and paying step by step
+
+### Malaysia (DuitNow / Touch 'n Go)
+- Malaysia hub: https://www.qrpayhub.com/en/guides/malaysia – overview of paying with DuitNow QR as a tourist
+- How to use DuitNow: https://www.qrpayhub.com/en/guides/malaysia/how-to-use-duitnow – step-by-step DuitNow payments
+- DuitNow tourist guide: https://www.qrpayhub.com/en/guides/malaysia/duitnow-tourist-guide – options for visitors to Malaysia
+- DuitNow QR explained: https://www.qrpayhub.com/en/guides/malaysia/duitnow-qr-explained – how DuitNow QR codes are structured
+- DuitNow for foreigners: https://www.qrpayhub.com/en/guides/malaysia/duitnow-for-foreigners – requirements and alternatives for non-residents
+- Cashless travel in Malaysia: https://www.qrpayhub.com/en/guides/malaysia/cashless-travel-malaysia – cards, cash and QR payments compared
+- Touch 'n Go guide: https://www.qrpayhub.com/en/guides/malaysia/touch-n-go-guide – the Touch 'n Go card and eWallet for tolls, transit and payments
+- Scan a DuitNow QR code: https://www.qrpayhub.com/en/guides/malaysia/scan-duitnow-qr – scanning and paying step by step
+
 ## Knowledge Base
 Each payment standard has:
 - Complete technical guide
@@ -25,5 +89,5 @@ Each payment standard has:
 
 ## About
 Built by Kaleb Jahnke, Osterholz-Scharmbeck, Germany.
-Contact: jahnke.kaleb@gmail.com
+Contact: https://www.qrpayhub.com/en/contact
 Privacy-first: all QR codes generated client-side, no data stored.
