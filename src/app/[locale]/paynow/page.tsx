@@ -247,6 +247,19 @@ function PageContent() {
         <SubPageGrid pages={SUB_PAGES} />
       </section>
 
+      {/* ── Travel Guide Banner ──────────────────────────────────────────── */}
+      <section className="bg-red-50 border border-red-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-red-800 font-medium text-sm">
+          ✈️ Traveling to Singapore? Read our tourist guide →
+        </p>
+        <Link
+          href="/guides/singapore"
+          className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-semibold rounded-xl transition-colors"
+        >
+          Singapore Payment Guide →
+        </Link>
+      </section>
+
       {/* ── Related Standards ────────────────────────────────────────────── */}
       <RelatedStandards
         standards={[

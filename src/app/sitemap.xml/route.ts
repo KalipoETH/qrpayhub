@@ -126,6 +126,15 @@ const PAGES: PageDef[] = [
   { path: '/guides/indonesia/cashless-travel-indonesia',    priority: 0.7, changeFreq: 'weekly' },
   { path: '/guides/indonesia/cashless-travel-bali',         priority: 0.7, changeFreq: 'weekly' },
   { path: '/guides/indonesia/scan-qris-qr-code',            priority: 0.7, changeFreq: 'weekly' },
+
+  // Travel Guides — Singapore (Phase 5 – live)
+  { path: '/guides/singapore',                              priority: 0.8, changeFreq: 'weekly' },
+  { path: '/guides/singapore/how-to-use-paynow',            priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/singapore/paynow-tourist-guide',         priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/singapore/sgqr-explained',               priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/singapore/paynow-for-foreigners',        priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/singapore/cashless-travel-singapore',    priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/singapore/scan-sgqr-code',               priority: 0.7, changeFreq: 'monthly' },
 ];
 
 export async function GET() {

@@ -123,8 +123,27 @@ const BRAZIL_GUIDES_DE: SubPage[] = [
   { ...BRAZIL_GUIDES[7], title: 'PIX-Schlüssel erklärt',    description: 'CPF, CNPJ, Telefon, E-Mail und Zufallsschlüssel' },
 ];
 
+const SINGAPORE_GUIDES: SubPage[] = [
+  { icon: '🇸🇬', title: 'Singapore Hub',          description: 'Start here — everything about paying in Singapore', href: '/guides/singapore' },
+  { icon: '📖', title: 'How to Use PayNow',       description: 'Step-by-step instructions',                         href: '/guides/singapore/how-to-use-paynow' },
+  { icon: '🌍', title: 'PayNow Tourist Guide',    description: 'Can foreigners use PayNow? Cross-border QR',        href: '/guides/singapore/paynow-tourist-guide' },
+  { icon: '📱', title: 'SGQR Explained',          description: "How Singapore's unified QR label works",           href: '/guides/singapore/sgqr-explained' },
+  { icon: '🤳', title: 'PayNow for Foreigners',   description: 'Expats and long-term residents',                    href: '/guides/singapore/paynow-for-foreigners' },
+  { icon: '✈️', title: 'Cashless Travel',         description: 'Going cash-free across Singapore',                  href: '/guides/singapore/cashless-travel-singapore' },
+  { icon: '📷', title: 'Scan SGQR Code',          description: 'Scan with your home banking app',                   href: '/guides/singapore/scan-sgqr-code' },
+];
+
+const SINGAPORE_GUIDES_DE: SubPage[] = [
+  { ...SINGAPORE_GUIDES[0], title: 'Singapur Hub',            description: 'Hier starten — alles über Bezahlen in Singapur' },
+  { ...SINGAPORE_GUIDES[1], title: 'Wie man PayNow benutzt',  description: 'Schritt-für-Schritt-Anleitung' },
+  { ...SINGAPORE_GUIDES[2], title: 'PayNow Touristen-Guide',  description: 'Können Ausländer PayNow nutzen? Grenzüberschreitender QR' },
+  { ...SINGAPORE_GUIDES[3], title: 'SGQR erklärt',            description: 'Wie Singapurs einheitliches QR-Label funktioniert' },
+  { ...SINGAPORE_GUIDES[4], title: 'PayNow für Ausländer',    description: 'Expats und Langzeitbewohner' },
+  { ...SINGAPORE_GUIDES[5], title: 'Bargeldlos reisen',       description: 'Bargeldlos durch Singapur' },
+  { ...SINGAPORE_GUIDES[6], title: 'SGQR scannen',            description: 'Mit deiner heimischen Banking-App scannen' },
+];
+
 const COMING_SOON = [
-  { flag: 'sg', en: 'Singapore', de: 'Singapur' },
   { flag: 'my', en: 'Malaysia', de: 'Malaysia' },
   { flag: 'hk', en: 'Hong Kong', de: 'Hongkong' },
   { flag: 'vn', en: 'Vietnam', de: 'Vietnam' },
@@ -158,6 +177,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
   const indonesiaGuides = locale === 'de' ? INDONESIA_GUIDES_DE : INDONESIA_GUIDES;
   const indiaGuides     = locale === 'de' ? INDIA_GUIDES_DE    : INDIA_GUIDES;
   const brazilGuides    = locale === 'de' ? BRAZIL_GUIDES_DE   : BRAZIL_GUIDES;
+  const singaporeGuides = locale === 'de' ? SINGAPORE_GUIDES_DE : SINGAPORE_GUIDES;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
@@ -230,6 +250,20 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </span>
         </div>
         <SubPageGrid pages={brazilGuides} />
+      </section>
+
+      {/* Singapore — live */}
+      <section className="space-y-5">
+        <div className="flex items-center gap-2">
+          <Flag code="sg" className="text-2xl" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            {locale === 'de' ? 'Singapur' : 'Singapore'}
+          </h2>
+          <span className="text-xs font-medium bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">
+            Live
+          </span>
+        </div>
+        <SubPageGrid pages={singaporeGuides} />
       </section>
 
       {/* Coming soon */}
