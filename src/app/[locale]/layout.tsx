@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Script from 'next/script';
+import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
@@ -65,11 +66,6 @@ const organizationSchema = {
     '@type': 'Person',
     name: 'Kaleb Jahnke',
   },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    email: 'jahnke.kaleb@gmail.com',
-    contactType: 'customer service',
-  },
   sameAs: ['https://github.com/KalipoETH/qrpayhub'],
 };
 
@@ -85,6 +81,11 @@ export default async function LocaleLayout({
   params: { locale: string };
 }) {
   const { locale } = params;
+  // Unknown locale segment (e.g. /xyz.php) → 404 via app/not-found.tsx instead of
+  // rendering the homepage with a bogus lang attribute.
+  if (!(routing.locales as readonly string[]).includes(locale)) {
+    notFound();
+  }
   setRequestLocale(locale);
 
   const messages = await getMessages();

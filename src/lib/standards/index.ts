@@ -114,7 +114,7 @@ export const PAYMENT_STANDARDS: PaymentStandard[] = [
     available: true,
   },
   {
-    id: 'qrph',
+    id: 'qr-ph',
     name: 'QR Ph',
     countries: ['PH'],
     flag: 'ph',

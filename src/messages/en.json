@@ -9,7 +9,13 @@
     "title": "The Global QR Payment Code Hub",
     "subtitle": "Generate QR payment codes for any country in seconds",
     "searchPlaceholder": "Search country or payment standard...",
-    "detectedRegion": "Recommended for your region"
+    "detectedRegion": "Recommended for your region",
+    "stats": {
+      "standards": "Payment Standards",
+      "countries": "Countries",
+      "languages": "Languages"
+    },
+    "badge": "🌍 Global QR Payment Platform"
   },
   "standards": {
     "available": "Available",
@@ -122,7 +128,6 @@
     "title": "PromptPay QR Code Generator",
     "description": "Generate PromptPay QR codes for Thai payments",
     "guideTitle": "How PromptPay Works",
-
     "guideDescription": "Complete guide to Thailand's payment system",
     "faqTitle": "PromptPay FAQ",
     "faqDescription": "25 questions about PromptPay answered",
@@ -354,5 +359,28 @@
     "recommendedForInvoices": "Recommended for invoices",
     "invoiceBannerText": "Need a full invoice PDF with GiroCode?",
     "invoiceBannerLink": "Try girocodegenerator.com →"
+  },
+  "notFound": {
+    "title": "404 – Page not found",
+    "message": "The page you're looking for doesn't exist or has been moved. Check the URL or head back to the homepage to find the right payment QR generator.",
+    "backHome": "Back to homepage"
+  },
+  "pricingPage": {
+    "metaTitle": "Pricing | QRPayHub",
+    "metaDescription": "QRPayHub pricing: all QR payment code generators are free. Paid Pro and API plans are coming soon.",
+    "title": "Pricing",
+    "badge": "Coming soon",
+    "intro": "All QR payment code generators on QRPayHub are free – and they will stay free.",
+    "body": "We're working on paid plans for power users and businesses: a Pro plan with extra features and an API plan for generating payment QR codes at scale. Pricing details will be published here once they're ready.",
+    "cta": "Try a free generator"
+  },
+  "apiPage": {
+    "metaTitle": "API | QRPayHub",
+    "metaDescription": "The QRPayHub REST API for generating payment QR codes for all 12 supported standards is coming soon.",
+    "title": "API",
+    "badge": "Coming soon",
+    "intro": "We're building a REST API that lets you generate QR codes for all 12 supported payment standards – GiroCode, Swiss QR, UPI, PIX, PromptPay and more – straight from your own app.",
+    "body": "Interested in early access? Get in touch via our contact page and tell us about your use case.",
+    "cta": "Contact us for early access"
   }
 }

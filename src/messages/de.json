@@ -9,7 +9,13 @@
     "title": "Der globale QR-Zahlungscode Hub",
     "subtitle": "Erstelle QR-Zahlungscodes für jedes Land in Sekunden",
     "searchPlaceholder": "Land oder Zahlungsstandard suchen...",
-    "detectedRegion": "Empfohlen für deine Region"
+    "detectedRegion": "Empfohlen für deine Region",
+    "stats": {
+      "standards": "Zahlungsstandards",
+      "countries": "Länder",
+      "languages": "Sprachen"
+    },
+    "badge": "🌍 Globale QR-Zahlungsplattform"
   },
   "standards": {
     "available": "Verfügbar",
@@ -353,5 +359,28 @@
     "recommendedForInvoices": "Empfohlen für Rechnungen",
     "invoiceBannerText": "Vollständige Rechnungs-PDF mit GiroCode?",
     "invoiceBannerLink": "girocodegenerator.com ausprobieren →"
+  },
+  "notFound": {
+    "title": "404 – Seite nicht gefunden",
+    "message": "Die gesuchte Seite existiert nicht oder wurde verschoben. Prüfe die URL oder kehre zur Startseite zurück, um den passenden QR-Zahlungscode-Generator zu finden.",
+    "backHome": "Zur Startseite"
+  },
+  "pricingPage": {
+    "metaTitle": "Preise | QRPayHub",
+    "metaDescription": "QRPayHub Preise: Alle QR-Zahlungscode-Generatoren sind kostenlos. Kostenpflichtige Pro- und API-Pläne folgen in Kürze.",
+    "title": "Preise",
+    "badge": "Demnächst verfügbar",
+    "intro": "Alle QR-Zahlungscode-Generatoren auf QRPayHub sind kostenlos – und das bleibt auch so.",
+    "body": "Wir arbeiten an kostenpflichtigen Plänen für Power-User und Unternehmen: einem Pro-Plan mit Zusatzfunktionen und einem API-Plan, um Zahlungs-QR-Codes in großem Umfang zu erstellen. Die Preise veröffentlichen wir hier, sobald sie feststehen.",
+    "cta": "Kostenlosen Generator ausprobieren"
+  },
+  "apiPage": {
+    "metaTitle": "API | QRPayHub",
+    "metaDescription": "Die QRPayHub REST-API zum Erstellen von Zahlungs-QR-Codes für alle 12 unterstützten Standards ist in Planung.",
+    "title": "API",
+    "badge": "Demnächst verfügbar",
+    "intro": "Wir entwickeln eine REST-API, mit der du QR-Codes für alle 12 unterstützten Zahlungsstandards – GiroCode, Swiss QR, UPI, PIX, PromptPay und mehr – direkt aus deiner eigenen App erstellen kannst.",
+    "body": "Interesse an frühem Zugang? Melde dich über unsere Kontaktseite und erzähl uns von deinem Anwendungsfall.",
+    "cta": "Kontakt für frühen Zugang"
   }
 }

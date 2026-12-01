@@ -67,7 +67,7 @@ export default function HomeContent() {
       <section className="bg-gradient-to-b from-slate-50 to-white border-b border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center space-y-5">
           <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-sm font-medium px-4 py-1.5 rounded-full border border-blue-200">
-            🌍 Global QR Payment Platform
+            {t('badge')}
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-tight">
@@ -81,9 +81,9 @@ export default function HomeContent() {
           {/* Stats */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2">
             {[
-              { value: '15+', label: 'Payment Standards' },
-              { value: '50+', label: 'Countries' },
-              { value: '14', label: 'Languages' },
+              { value: '12', label: t('stats.standards') },
+              { value: '50+', label: t('stats.countries') },
+              { value: '2', label: t('stats.languages') },
             ].map(({ value, label }) => (
               <div
                 key={label}

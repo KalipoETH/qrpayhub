@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter, usePathname, Link } from '@/i18n/navigation';
+import LogoMark from './LogoMark';
 
 const LANGUAGES: { code: string; flag: string; name: string }[] = [
   { code: 'en', flag: '🇬🇧', name: 'English' },
@@ -59,9 +60,9 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-1.5 text-xl font-bold text-blue-600 hover:text-blue-700 transition-colors"
+          className="flex items-center gap-2 text-xl font-bold text-blue-600 hover:text-blue-700 transition-colors"
         >
-          <span className="text-2xl">⬛</span>
+          <LogoMark size={28} />
           QRPayHub
         </Link>
 
