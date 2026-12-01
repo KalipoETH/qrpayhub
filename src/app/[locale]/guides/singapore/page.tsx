@@ -368,16 +368,8 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           {locale === 'de' ? 'Weitere Reiseguides' : 'Related Guides'}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="relative bg-slate-50 border border-slate-100 rounded-2xl p-5 opacity-60 select-none flex items-center gap-3">
-            <Flag code="my" className="text-2xl flex-shrink-0" />
-            <span className="text-sm font-medium text-slate-700">
-              {locale === 'de' ? 'Bezahlen in Malaysia 🇲🇾' : 'Paying in Malaysia 🇲🇾'}
-            </span>
-            <span className="absolute top-2 right-2 text-[10px] font-medium bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">
-              {locale === 'de' ? 'Demnächst' : 'Coming Soon'}
-            </span>
-          </div>
           {[
+            { flag: 'my', name: locale === 'de' ? 'Bezahlen in Malaysia 🇲🇾' : 'Paying in Malaysia 🇲🇾', href: '/guides/malaysia' },
             { flag: 'th', name: locale === 'de' ? 'Bezahlen in Thailand 🇹🇭' : 'Paying in Thailand 🇹🇭', href: '/guides/thailand' },
             { flag: 'id', name: locale === 'de' ? 'Bezahlen in Indonesien 🇮🇩' : 'Paying in Indonesia 🇮🇩', href: '/guides/indonesia' },
             { flag: 'in', name: locale === 'de' ? 'Bezahlen in Indien 🇮🇳' : 'Paying in India 🇮🇳', href: '/guides/india' },

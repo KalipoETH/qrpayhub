@@ -135,6 +135,16 @@ const PAGES: PageDef[] = [
   { path: '/guides/singapore/paynow-for-foreigners',        priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/singapore/cashless-travel-singapore',    priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/singapore/scan-sgqr-code',               priority: 0.7, changeFreq: 'monthly' },
+
+  // Travel Guides — Malaysia (Phase 6 – live)
+  { path: '/guides/malaysia',                               priority: 0.8, changeFreq: 'weekly' },
+  { path: '/guides/malaysia/how-to-use-duitnow',            priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/malaysia/duitnow-tourist-guide',         priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/malaysia/duitnow-qr-explained',          priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/malaysia/duitnow-for-foreigners',        priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/malaysia/cashless-travel-malaysia',      priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/malaysia/touch-n-go-guide',              priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/malaysia/scan-duitnow-qr',               priority: 0.7, changeFreq: 'monthly' },
 ];
 
 export async function GET() {

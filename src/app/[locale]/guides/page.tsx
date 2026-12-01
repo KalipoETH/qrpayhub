@@ -143,8 +143,29 @@ const SINGAPORE_GUIDES_DE: SubPage[] = [
   { ...SINGAPORE_GUIDES[6], title: 'SGQR scannen',            description: 'Mit deiner heimischen Banking-App scannen' },
 ];
 
+const MALAYSIA_GUIDES: SubPage[] = [
+  { icon: '🇲🇾', title: 'Malaysia Hub',            description: 'Start here — everything about paying in Malaysia', href: '/guides/malaysia' },
+  { icon: '📖', title: 'How to Use DuitNow',       description: 'Step-by-step instructions',                        href: '/guides/malaysia/how-to-use-duitnow' },
+  { icon: '🌍', title: 'DuitNow Tourist Guide',    description: "Cross-border QR and Touch 'n Go for visitors",     href: '/guides/malaysia/duitnow-tourist-guide' },
+  { icon: '📱', title: 'DuitNow QR Explained',     description: 'The technical DuitNow QR standard',                href: '/guides/malaysia/duitnow-qr-explained' },
+  { icon: '🤳', title: 'DuitNow for Foreigners',   description: 'Expats and long-term residents',                   href: '/guides/malaysia/duitnow-for-foreigners' },
+  { icon: '✈️', title: 'Cashless Travel',          description: 'Going cash-free across Malaysia',                  href: '/guides/malaysia/cashless-travel-malaysia' },
+  { icon: '💙', title: "Touch 'n Go Guide",        description: "Malaysia's most popular e-wallet",                 href: '/guides/malaysia/touch-n-go-guide' },
+  { icon: '📷', title: 'Scan DuitNow QR',          description: 'Scan with your home banking app',                  href: '/guides/malaysia/scan-duitnow-qr' },
+];
+
+const MALAYSIA_GUIDES_DE: SubPage[] = [
+  { ...MALAYSIA_GUIDES[0], title: 'Malaysia Hub',             description: 'Hier starten — alles über Bezahlen in Malaysia' },
+  { ...MALAYSIA_GUIDES[1], title: 'Wie man DuitNow benutzt',  description: 'Schritt-für-Schritt-Anleitung' },
+  { ...MALAYSIA_GUIDES[2], title: 'DuitNow Touristen-Guide',  description: "Grenzüberschreitender QR und Touch 'n Go für Besucher" },
+  { ...MALAYSIA_GUIDES[3], title: 'DuitNow QR erklärt',       description: 'Der technische DuitNow-QR-Standard' },
+  { ...MALAYSIA_GUIDES[4], title: 'DuitNow für Ausländer',    description: 'Expats und Langzeitbewohner' },
+  { ...MALAYSIA_GUIDES[5], title: 'Bargeldlos reisen',        description: 'Bargeldlos durch Malaysia' },
+  { ...MALAYSIA_GUIDES[6], title: "Touch 'n Go Guide",        description: 'Malaysias beliebteste E-Wallet' },
+  { ...MALAYSIA_GUIDES[7], title: 'DuitNow QR scannen',       description: 'Mit deiner heimischen Banking-App scannen' },
+];
+
 const COMING_SOON = [
-  { flag: 'my', en: 'Malaysia', de: 'Malaysia' },
   { flag: 'hk', en: 'Hong Kong', de: 'Hongkong' },
   { flag: 'vn', en: 'Vietnam', de: 'Vietnam' },
   { flag: 'ph', en: 'Philippines', de: 'Philippinen' },
@@ -178,6 +199,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
   const indiaGuides     = locale === 'de' ? INDIA_GUIDES_DE    : INDIA_GUIDES;
   const brazilGuides    = locale === 'de' ? BRAZIL_GUIDES_DE   : BRAZIL_GUIDES;
   const singaporeGuides = locale === 'de' ? SINGAPORE_GUIDES_DE : SINGAPORE_GUIDES;
+  const malaysiaGuides  = locale === 'de' ? MALAYSIA_GUIDES_DE  : MALAYSIA_GUIDES;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
@@ -264,6 +286,18 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </span>
         </div>
         <SubPageGrid pages={singaporeGuides} />
+      </section>
+
+      {/* Malaysia — live */}
+      <section className="space-y-5">
+        <div className="flex items-center gap-2">
+          <Flag code="my" className="text-2xl" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Malaysia</h2>
+          <span className="text-xs font-medium bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">
+            Live
+          </span>
+        </div>
+        <SubPageGrid pages={malaysiaGuides} />
       </section>
 
       {/* Coming soon */}

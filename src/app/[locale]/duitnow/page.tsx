@@ -245,6 +245,20 @@ function PageContent() {
         <SubPageGrid pages={SUB_PAGES} />
       </section>
 
+      {/* ── Travel Guide Banner ──────────────────────────────────────────── */}
+      <section className="bg-red-50 border border-red-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-red-800 font-medium text-sm">
+          ✈️ Traveling to Malaysia? Read our tourist guide →
+        </p>
+        <Link
+          href="/guides/malaysia"
+          className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 text-white text-sm font-semibold rounded-xl transition-colors hover:opacity-90"
+          style={{ backgroundColor: '#CC0001' }}
+        >
+          Malaysia Payment Guide →
+        </Link>
+      </section>
+
       {/* ── Related Standards ────────────────────────────────────────────── */}
       <RelatedStandards
         standards={[
