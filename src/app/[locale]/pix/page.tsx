@@ -246,7 +246,7 @@ function PageContent() {
       {/* ── Related Standards ────────────────────────────────────────────── */}
       <RelatedStandards
         standards={[
-          { flag: '🇲🇽', name: 'CoDi', href: '/codi' },
+          { flag: '🇲🇽', name: 'SPEI / CLABE (Mexico)', href: '/codi' },
           { flag: '🇮🇳', name: 'UPI QR', href: '/upi' },
         ]}
       />

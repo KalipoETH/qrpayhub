@@ -66,11 +66,11 @@ function Flag({ code, className = '' }: { code: string; className?: string }) {
 const SUB_PAGES: SubPage[] = [
   { icon: '📖', title: 'How to Pay in Mexico',            description: 'Cards, Mercado Pago, CoDi and cash — in practical order', href: '/guides/mexico/how-to-pay-in-mexico' },
   { icon: '🌍', title: 'Mexico Tourist Payment Guide',    description: 'The honest guide for international visitors',             href: '/guides/mexico/mexico-tourist-payment-guide' },
-  { icon: '📱', title: 'CoDi Explained',                  description: "How Banxico's official QR system works",                  href: '/guides/mexico/codi-explained',              comingSoon: true },
-  { icon: '💙', title: 'Mercado Pago for Tourists',       description: 'The most useful payment app for visitors',                href: '/guides/mexico/mercado-pago-for-tourists',   comingSoon: true },
-  { icon: '✈️', title: 'Cashless Travel Mexico',          description: 'From Mexico City to Oaxaca with less cash',               href: '/guides/mexico/cashless-travel-mexico',      comingSoon: true },
-  { icon: '🏖️', title: 'Cashless Travel Cancún & Riviera Maya', description: 'Paying in Cancún, Playa del Carmen and Tulum',      href: '/guides/mexico/cashless-travel-cancun',      comingSoon: true },
-  { icon: '📷', title: 'Scan a QR Code in Mexico',        description: 'Mercado Pago and CoDi QR codes step by step',             href: '/guides/mexico/scan-qr-code-mexico',         comingSoon: true },
+  { icon: '📱', title: 'CoDi Explained',                  description: "How Banxico's official QR system works",                  href: '/guides/mexico/codi-explained', },
+  { icon: '💙', title: 'Mercado Pago for Tourists',       description: 'The most useful payment app for visitors',                href: '/guides/mexico/mercado-pago-for-tourists', },
+  { icon: '✈️', title: 'Cashless Travel Mexico',          description: 'From Mexico City to Oaxaca with less cash',               href: '/guides/mexico/cashless-travel-mexico', },
+  { icon: '🏖️', title: 'Cashless Travel Cancún & Riviera Maya', description: 'Paying in Cancún, Playa del Carmen and Tulum',      href: '/guides/mexico/cashless-travel-cancun', },
+  { icon: '📷', title: 'Scan a QR Code in Mexico',        description: 'Mercado Pago and CoDi QR codes step by step',             href: '/guides/mexico/scan-qr-code-mexico', },
 ];
 
 const SUB_PAGES_DE: SubPage[] = [
@@ -349,15 +349,15 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         </p>
         <p className="text-sm text-slate-600">
           {locale === 'de'
-            ? 'Der CoDi-Generator ist für mexikanische Kontoinhaber und Händler gedacht — nicht für Touristen.'
-            : 'The CoDi generator is meant for Mexican account holders and merchants — not for tourists.'}
+            ? 'Unser SPEI-/CLABE-Überweisungs-QR schreibt deine Kontodaten in einen QR-Code: Der Zahler liest sie und überweist manuell per SPEI. Kein offizieller CoDi-Code — und nichts für Touristen.'
+            : 'Our SPEI / CLABE transfer QR puts your account details into a QR code: the payer reads them and transfers manually via SPEI. Not an official CoDi code — and not for tourists.'}
         </p>
         <Link
           href="/codi/generator"
           className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
           style={{ backgroundColor: '#006847' }}
         >
-          {locale === 'de' ? 'CoDi-QR-Code erstellen →' : 'Generate your CoDi QR code →'}
+          {locale === 'de' ? 'SPEI-/CLABE-Überweisungs-QR erstellen →' : 'Create a SPEI / CLABE transfer QR →'}
         </Link>
       </section>
 

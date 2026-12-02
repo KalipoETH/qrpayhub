@@ -7,9 +7,9 @@ import type { SubPage } from '@/components/ui/SubPageGrid';
 import { buildAlternates, buildOpenGraph, buildTwitterCard } from '@/lib/seo';
 import RelatedStandards from '@/components/ui/RelatedStandards';
 
-const TITLE = "CoDi – Mexico's QR Payment System via SPEI | QRPayHub";
+const TITLE = "CoDi & SPEI – Mexico's Official QR System Explained | QRPayHub";
 const DESCRIPTION =
-  "CoDi is Mexico's QR payment standard via SPEI by Banxico. Free generator for BBVA México, Santander, Banorte and all CoDi-enabled apps. No registration.";
+  "CoDi is Banxico's official QR payment system on SPEI (bank-app only, limited adoption). QRPayHub offers a free SPEI / CLABE transfer-details QR instead — not an official CoDi code.";
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const { locale } = params;
@@ -34,14 +34,14 @@ const QUICK_FACTS = [
 const SUB_PAGES: SubPage[] = [
   {
     icon: '⚡',
-    title: 'CoDi QR Generator',
-    description: 'Create CoDi QR codes instantly — works with all major Mexican banks and Mercado Pago',
+    title: 'SPEI / CLABE Transfer QR',
+    description: 'Put CLABE, name, amount and concept in a QR — the payer reads it and transfers manually via SPEI. Not an official CoDi code',
     href: '/codi/generator',
   },
   {
     icon: '📖',
     title: 'Guide',
-    description: "Complete guide to CoDi: CLABE validation, SPEI infrastructure, BXC:// protocol and DiMo",
+    description: "Complete guide to CoDi: CLABE validation, SPEI infrastructure, adoption and DiMo",
     href: '/codi/guide',
   },
   {
@@ -56,7 +56,7 @@ const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: "CoDi – Mexico's Digital Payment System",
-  description: 'Generate CoDi QR codes for Mexican SPEI payments. Compatible with all major Mexican banks.',
+  description: "CoDi explained: Banxico's official QR system on SPEI. Plus a free SPEI / CLABE transfer-details QR tool (not an official CoDi code).",
   url: 'https://qrpayhub.com/en/codi',
   breadcrumb: {
     '@type': 'BreadcrumbList',
@@ -108,7 +108,7 @@ function PageContent() {
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#006847' }}
           >
-            Generate CoDi QR →
+            SPEI / CLABE Transfer QR →
           </Link>
           <a
             href="#what-is-codi"
@@ -202,18 +202,33 @@ function PageContent() {
             Santander, Banorte, HSBC and Citibanamex — are obligated to support it.
           </p>
           <p>
-            QRPayHub&apos;s CoDi generator produces a{' '}
-            <code className="font-mono text-xs bg-slate-100 px-1 rounded">BXC://SPEI</code>{' '}
-            format payload encoding the CLABE or phone, amount, concept and numeric reference —
-            generated entirely in your browser, free and without server-side data collection.
+            Official CoDi payment requests are created inside Mexican banking apps through
+            Banxico&apos;s system — they can&apos;t be produced by a standalone website.
           </p>
         </div>
+      </section>
+
+      {/* ── CoDi vs our tool ─────────────────────────────────────────────── */}
+      <section className="rounded-2xl p-6 bg-amber-50 border border-amber-200 space-y-2">
+        <h2 className="text-lg font-bold text-amber-900">
+          CoDi vs the tool on this site
+        </h2>
+        <p className="text-sm text-amber-900 leading-relaxed">
+          <strong>CoDi is Banxico&apos;s official system (bank-app only).</strong> This site offers a{' '}
+          <strong>SPEI / CLABE transfer-details QR</strong> instead: it puts the CLABE, beneficiary
+          name, amount, concept and reference into a QR code as readable text. The payer scans it to
+          read the details, then makes a normal SPEI transfer manually in their banking app. It is not
+          an official CoDi code, and banking apps will not pay it automatically.
+        </p>
+        <Link href="/codi/generator" className="inline-block text-sm font-semibold text-amber-900 underline">
+          Open the SPEI / CLABE transfer QR tool →
+        </Link>
       </section>
 
       {/* ── Sub-page Links ───────────────────────────────────────────────── */}
       <section className="space-y-5">
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-          CoDi Tools
+          SPEI / CLABE Tools
         </h2>
         <SubPageGrid pages={SUB_PAGES} />
       </section>

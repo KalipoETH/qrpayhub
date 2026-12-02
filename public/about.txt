@@ -6,12 +6,14 @@ any server.
 Supported standards: GiroCode/EPC (SEPA), Swiss QR Code,
 UPI (India), PIX (Brazil), PromptPay (Thailand),
 QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore),
-FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines),
-CoDi (Mexico).
+FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines).
+Mexico: SPEI / CLABE transfer-details QR (manual SPEI transfer;
+not an official CoDi code).
 
 Tourist payment guides: Thailand (PromptPay), Indonesia (QRIS),
 India (UPI), Brazil (PIX), Singapore (PayNow/SGQR),
-Malaysia (DuitNow/Touch 'n Go) – https://www.qrpayhub.com/en/guides
+Malaysia (DuitNow/Touch 'n Go),
+Mexico (cards/Mercado Pago/CoDi) – https://www.qrpayhub.com/en/guides
 
 Languages: English, German.
 Operator: Kaleb Jahnke, Germany.

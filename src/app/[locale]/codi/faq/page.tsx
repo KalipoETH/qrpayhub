@@ -104,8 +104,8 @@ export default function CoDiFAQPage({ params }: { params: { locale: string } }) 
             </p>
             <p className="text-sm mt-0.5" style={{ color: '#166534' }}>
               {locale === 'de'
-                ? 'Oder bereit für Ihren ersten CoDi QR-Code?'
-                : 'Or ready to generate your first CoDi QR Code?'}
+                ? 'Oder Überweisungsdaten als QR teilen? (Kein offizieller CoDi-Code)'
+                : 'Or want to share transfer details as a QR? (Not an official CoDi code)'}
             </p>
           </div>
           <Link
@@ -113,7 +113,7 @@ export default function CoDiFAQPage({ params }: { params: { locale: string } }) 
             className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-colors"
             style={{ backgroundColor: '#006847' }}
           >
-            {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+            {locale === 'de' ? 'SPEI-/CLABE-QR erstellen →' : 'Create SPEI / CLABE QR →'}
           </Link>
         </div>
 
@@ -124,12 +124,12 @@ export default function CoDiFAQPage({ params }: { params: { locale: string } }) 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <RelatedToolCard
               icon="🇲🇽"
-              name="CoDi Generator"
+              name={locale === 'de' ? 'SPEI-/CLABE-Überweisungs-QR' : 'SPEI / CLABE Transfer QR'}
               url="/codi/generator"
               description={
                 locale === 'de'
-                  ? 'CoDi QR-Codes sofort erstellen – funktioniert mit allen mexikanischen Banken über SPEI. CLABE-Validierung inklusive. Kostenlos, ohne Registrierung.'
-                  : 'Generate CoDi QR codes instantly — works with all Mexican banks via SPEI. Includes CLABE validation. Free, no registration.'
+                  ? 'Überweisungsdaten (CLABE, Name, Betrag, Verwendungszweck) als lesbaren QR teilen — der Zahler überweist manuell per SPEI. CLABE-Prüfung inklusive. Kein offizieller CoDi-Code.'
+                  : 'Share transfer details (CLABE, name, amount, concept) as a readable QR — the payer transfers manually via SPEI. Includes CLABE validation. Not an official CoDi code.'
               }
               badge="Free"
               visitLabel={locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}

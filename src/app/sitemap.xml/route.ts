@@ -146,10 +146,15 @@ const PAGES: PageDef[] = [
   { path: '/guides/malaysia/touch-n-go-guide',              priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/malaysia/scan-duitnow-qr',               priority: 0.7, changeFreq: 'monthly' },
 
-  // Travel Guides — Mexico (Phase 7 – in progress)
+  // Travel Guides — Mexico (Phase 7 – live)
   { path: '/guides/mexico',                                 priority: 0.8, changeFreq: 'weekly' },
   { path: '/guides/mexico/how-to-pay-in-mexico',            priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/mexico/mexico-tourist-payment-guide',    priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/mexico/codi-explained',                  priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/mexico/mercado-pago-for-tourists',       priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/mexico/cashless-travel-mexico',          priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/mexico/cashless-travel-cancun',          priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/mexico/scan-qr-code-mexico',             priority: 0.7, changeFreq: 'monthly' },
 ];
 
 export async function GET() {

@@ -4,7 +4,7 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
   en: {
     title: "How CoDi Works – Complete Guide to Mexico's Digital Payment System",
     description:
-      "Everything about CoDi (Cobro Digital): Mexico's QR payment system by Banxico. CLABE validation, SPEI infrastructure, BXC:// protocol, required fields and DiMo.",
+      "Everything about CoDi (Cobro Digital): Mexico's QR payment system by Banxico. CLABE validation, SPEI infrastructure, required fields, adoption and DiMo.",
     sections: [
       {
         id: 'what-is-codi',
@@ -16,7 +16,7 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
         id: 'how-it-works',
         heading: 'How CoDi Works – Step by Step',
         content:
-          'The merchant generates a CoDi QR code by entering the CLABE (18-digit bank account) or registered phone number, the exact amount (required), a concept description, and a numeric reference. The QR encodes a BXC://SPEI payload. The QR can be shown on a phone screen, printed, or embedded in an invoice or website. CoDi also supports NFC for contactless payment. The customer opens their bank app — any SPEI-participant bank app supports CoDi. The app reads the BXC://SPEI payload, extracting the recipient\'s CLABE or phone, amount, concept, and reference. The customer confirms the payment using NIP or biometrics. Banxico\'s SPEI infrastructure processes the transfer in under 30 seconds, 24/7/365. The merchant\'s bank sends an instant credit notification with the numeric reference for automatic reconciliation.',
+          'The merchant generates a CoDi QR code by entering the CLABE (18-digit bank account) or registered phone number, the exact amount (required), a concept description, and a numeric reference. The QR can be shown on a phone screen, printed, or embedded in an invoice or website. CoDi also supports NFC for contactless payment. The customer opens their bank app — any SPEI-participant bank app supports CoDi. The app reads the payment request, showing the recipient, amount, concept, and reference. The customer confirms the payment using NIP or biometrics. Banxico\'s SPEI infrastructure processes the transfer in under 30 seconds, 24/7/365. The merchant\'s bank sends an instant credit notification with the numeric reference for automatic reconciliation.',
       },
       {
         id: 'clabe',
@@ -26,9 +26,9 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
       },
       {
         id: 'payload-format',
-        heading: 'The CoDi QR Payload Format',
+        heading: 'Official CoDi Codes vs Our SPEI / CLABE QR',
         content:
-          'CoDi QR codes use the BXC:// protocol (Banxico) — a proprietary URL scheme designed specifically for CoDi. The payload structure encodes SPEI transfer parameters as a pipe-delimited string: BXC://SPEI?data=SPEI|[version]|[type]|[clabe_or_phone]|[amount]|[concept]|[reference]|[name]. Fields: Protocol (BXC://SPEI, required), version (always 1, required), type (03=CLABE or 10=phone number, required), recipient CLABE (18 digits) or phone (10 digits), amount in MXN (required — always), concepto/concept (1–35 chars URL-encoded, required), referencia/reference (1–7 digit number, required), name (beneficiary name URL-encoded, optional). All text fields must be URL-encoded for the QR payload.',
+          'Official CoDi payment requests ("mensajes de cobro") are created server-side through Banxico\'s system and an authenticated bank connection. A standalone website or browser tool cannot produce them — and QRPayHub does not. What QRPayHub offers instead is a SPEI / CLABE transfer-details QR: a QR code that contains the transfer details as plain, readable text, one field per line: "Transferencia SPEI (México)", Beneficiario (name), CLABE (18 digits, with check-digit validation) or Celular (10-digit mobile number), Banco (detected from the CLABE bank code, when known), Monto (amount in MXN with two decimals), Concepto (up to 35 characters) and Referencia (1–7 digits). The payer scans it with any camera app to read the details, then makes a normal SPEI transfer manually in their banking app. It is not an official CoDi code, and banking apps will not execute it automatically.',
       },
       {
         id: 'required-fields',
@@ -40,7 +40,7 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
         id: 'codi-vs-dimo',
         heading: "CoDi vs DiMo – Mexico's Two Systems",
         content:
-          "In 2023, Banxico launched DiMo (Dinero Móvil) as a complementary instant payment system. DiMo uses phone numbers as proxies for bank account transfers — similar to how India's UPI uses UPI IDs or Brazil's PIX uses CPF/phone. CoDi and DiMo serve different use cases and coexist. CoDi: launched 2019, uses CLABE or phone as identifier, has QR code (BXC:// format) and NFC support, amount is required, best for merchant QR payments, similar to PromptPay/VietQR. DiMo: launched 2023, uses phone number proxy, no QR code (phone-number based), flexible amount, best for P2P transfers, similar to PIX/UPI. Both systems settle through SPEI infrastructure.",
+          "In 2023, Banxico launched DiMo (Dinero Móvil) as a complementary instant payment system. DiMo uses phone numbers as proxies for bank account transfers — similar to how India's UPI uses UPI IDs or Brazil's PIX uses CPF/phone. CoDi and DiMo serve different use cases and coexist. CoDi: launched 2019, uses CLABE or phone as identifier, has QR code and NFC support, amount is required, best for merchant QR payments, similar to PromptPay/VietQR. DiMo: launched 2023, uses phone number proxy, no QR code (phone-number based), flexible amount, best for P2P transfers, similar to PIX/UPI. Both systems settle through SPEI infrastructure.",
       },
       {
         id: 'supported-banks',
@@ -59,7 +59,7 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
   de: {
     title: 'Wie CoDi funktioniert – Vollständiger Guide zu Mexikos digitalem Zahlungssystem',
     description:
-      'Alles über CoDi (Cobro Digital): Mexikos QR-Zahlungssystem von Banxico. CLABE-Validierung, SPEI-Infrastruktur, BXC://-Protokoll, Pflichtfelder und DiMo.',
+      'Alles über CoDi (Cobro Digital): Mexikos QR-Zahlungssystem von Banxico. CLABE-Validierung, SPEI-Infrastruktur, Pflichtfelder, Verbreitung und DiMo.',
     sections: [
       {
         id: 'what-is-codi',
@@ -71,7 +71,7 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
         id: 'how-it-works',
         heading: 'Wie CoDi funktioniert – Schritt für Schritt',
         content:
-          'Der Händler generiert einen CoDi QR-Code durch Eingabe der CLABE (18-stellige Bankkontonummer) oder der registrierten Telefonnummer, des genauen Betrags (Pflicht), einer Konzeptbeschreibung und einer Referenznummer. Der QR kodiert einen BXC://SPEI-Payload. Der QR kann auf einem Telefonbildschirm angezeigt, gedruckt oder in eine Rechnung oder Website eingebettet werden. CoDi unterstützt auch NFC für kontaktlose Zahlung. Der Kunde öffnet seine Banking-App – jede SPEI-Teilnehmer-Banking-App unterstützt CoDi. Die App liest den BXC://SPEI-Payload und extrahiert CLABE oder Telefon des Empfängers, Betrag, Konzept und Referenz. Der Kunde bestätigt die Zahlung per NIP oder Biometrie. Banxicos SPEI-Infrastruktur verarbeitet die Überweisung in unter 30 Sekunden, 24/7/365. Die Bank des Händlers sendet eine sofortige Gutschriftsbenachrichtigung mit der Referenznummer zur automatischen Abstimmung.',
+          'Der Händler generiert einen CoDi QR-Code durch Eingabe der CLABE (18-stellige Bankkontonummer) oder der registrierten Telefonnummer, des genauen Betrags (Pflicht), einer Konzeptbeschreibung und einer Referenznummer. Der QR kann auf einem Telefonbildschirm angezeigt, gedruckt oder in eine Rechnung oder Website eingebettet werden. CoDi unterstützt auch NFC für kontaktlose Zahlung. Der Kunde öffnet seine Banking-App – jede SPEI-Teilnehmer-Banking-App unterstützt CoDi. Die App liest die Zahlungsanforderung und zeigt Empfänger, Betrag, Konzept und Referenz an. Der Kunde bestätigt die Zahlung per NIP oder Biometrie. Banxicos SPEI-Infrastruktur verarbeitet die Überweisung in unter 30 Sekunden, 24/7/365. Die Bank des Händlers sendet eine sofortige Gutschriftsbenachrichtigung mit der Referenznummer zur automatischen Abstimmung.',
       },
       {
         id: 'clabe',
@@ -81,9 +81,9 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
       },
       {
         id: 'payload-format',
-        heading: 'Das CoDi QR Payload-Format',
+        heading: 'Offizielle CoDi-Codes vs. unser SPEI-/CLABE-QR',
         content:
-          'CoDi QR-Codes verwenden das BXC://-Protokoll (Banxico) – ein proprietäres URL-Schema, das speziell für CoDi entwickelt wurde. Die Payload-Struktur kodiert SPEI-Überweisungsparameter als pipe-getrennte Zeichenkette: BXC://SPEI?data=SPEI|[Version]|[Typ]|[CLABE_oder_Telefon]|[Betrag]|[Konzept]|[Referenz]|[Name]. Felder: Protokoll (BXC://SPEI, Pflicht), Version (immer 1, Pflicht), Typ (03=CLABE oder 10=Telefonnummer, Pflicht), Empfänger CLABE (18 Stellen) oder Telefon (10 Stellen), Betrag in MXN (Pflicht – immer), Concepto/Konzept (1–35 Zeichen URL-kodiert, Pflicht), Referencia/Referenz (1–7-stellige Zahl, Pflicht), Name (Begünstigtenname URL-kodiert, optional). Alle Textfelder müssen für den QR-Payload URL-kodiert werden.',
+          'Offizielle CoDi-Zahlungsanforderungen („mensajes de cobro“) werden serverseitig über das System der Banxico und eine authentifizierte Bankanbindung erstellt. Eine eigenständige Website oder ein Browser-Tool kann sie nicht erzeugen — und QRPayHub tut das auch nicht. Stattdessen bietet QRPayHub einen SPEI-/CLABE-Überweisungs-QR: einen QR-Code, der die Überweisungsdaten als einfachen, lesbaren Text enthält, ein Feld pro Zeile: „Transferencia SPEI (México)“, Beneficiario (Name), CLABE (18 Stellen, mit Prüfziffer-Validierung) oder Celular (10-stellige Handynummer), Banco (aus dem CLABE-Bankcode erkannt, sofern bekannt), Monto (Betrag in MXN mit zwei Nachkommastellen), Concepto (bis 35 Zeichen) und Referencia (1–7 Ziffern). Der Zahler scannt ihn mit einer beliebigen Kamera-App, liest die Daten und führt dann manuell eine normale SPEI-Überweisung in seiner Banking-App aus. Es ist kein offizieller CoDi-Code, und Banking-Apps führen ihn nicht automatisch aus.',
       },
       {
         id: 'required-fields',
@@ -95,7 +95,7 @@ export const codiGuideContent: LocalizedContent<GuideContent> = {
         id: 'codi-vs-dimo',
         heading: 'CoDi vs. DiMo – Mexikos zwei Systeme',
         content:
-          '2023 startete Banxico DiMo (Dinero Móvil) als ergänzendes Sofortzahlungssystem. DiMo verwendet Telefonnummern als Proxys für Bankkontoüberweisungen – ähnlich wie Indiens UPI UPI-IDs oder Brasiliens PIX CPF/Telefon verwendet. CoDi und DiMo dienen unterschiedlichen Anwendungsfällen und koexistieren. CoDi: gestartet 2019, verwendet CLABE oder Telefon als Kennung, QR-Code (BXC://-Format) und NFC-Unterstützung, Betrag ist Pflicht, am besten für Händler-QR-Zahlungen, ähnlich wie PromptPay/VietQR. DiMo: gestartet 2023, verwendet Telefonnummer-Proxy, kein QR-Code (telefonnummernbasiert), flexibler Betrag, am besten für P2P-Überweisungen, ähnlich wie PIX/UPI. Beide Systeme wickeln über die SPEI-Infrastruktur ab.',
+          '2023 startete Banxico DiMo (Dinero Móvil) als ergänzendes Sofortzahlungssystem. DiMo verwendet Telefonnummern als Proxys für Bankkontoüberweisungen – ähnlich wie Indiens UPI UPI-IDs oder Brasiliens PIX CPF/Telefon verwendet. CoDi und DiMo dienen unterschiedlichen Anwendungsfällen und koexistieren. CoDi: gestartet 2019, verwendet CLABE oder Telefon als Kennung, QR-Code und NFC-Unterstützung, Betrag ist Pflicht, am besten für Händler-QR-Zahlungen, ähnlich wie PromptPay/VietQR. DiMo: gestartet 2023, verwendet Telefonnummer-Proxy, kein QR-Code (telefonnummernbasiert), flexibler Betrag, am besten für P2P-Überweisungen, ähnlich wie PIX/UPI. Beide Systeme wickeln über die SPEI-Infrastruktur ab.',
       },
       {
         id: 'supported-banks',

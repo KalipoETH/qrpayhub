@@ -4,7 +4,7 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
   en: {
     title: 'CoDi FAQ',
     description:
-      '25 questions answered — from SPEI and CLABE to Banxico, DiMo, transaction limits and the BXC:// protocol.',
+      '25 questions answered — from SPEI and CLABE to Banxico, DiMo, transaction limits and what our SPEI / CLABE QR tool does.',
     items: [
       {
         question: 'What is CoDi?',
@@ -87,9 +87,9 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
           'Yes, SPEI operates 24/7/365 since 2014, making CoDi payments available at any time. Before 2014, SPEI had operating hours; extended hours were added to support digital payment growth.',
       },
       {
-        question: 'What is the BXC protocol in CoDi QR codes?',
+        question: 'Does QRPayHub generate official CoDi codes?',
         answer:
-          'CoDi QR codes use the "BXC://" protocol (Banxico) followed by payment details. The format "BXC://SPEI?data=..." encodes the SPEI transfer parameters in pipe-delimited format within the QR code.',
+          'No. Official CoDi payment requests are created server-side through Banxico\'s system and can\'t be produced by a website. QRPayHub offers a SPEI / CLABE transfer-details QR instead: it contains the beneficiary, CLABE (or mobile number), bank, amount in MXN, concept and reference as readable text. The payer scans it to read the details and makes a normal SPEI transfer manually — banking apps will not pay it automatically.',
       },
       {
         question: 'Can tourists use CoDi in Mexico?',
@@ -107,9 +107,9 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
           "Mercado Pago is Latin America's largest fintech, with its own QR payment system widely used in Mexico. Mercado Pago QR is separate from CoDi but serves similar use cases — and at Mexican merchants it is far more commonly seen than CoDi.",
       },
       {
-        question: 'Is there an API for CoDi QR generation?',
+        question: 'Is there an API for the SPEI / CLABE transfer QR?',
         answer:
-          'qrpayhub.com will offer a REST API for CoDi QR generation as part of the API plan (coming soon).',
+          'qrpayhub.com plans a REST API for SPEI / CLABE transfer-details QR codes as part of the API plan (coming soon). It will not generate official CoDi codes.',
       },
       {
         question: 'What is the CLABE bank code for major Mexican banks?',
@@ -136,7 +136,7 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
   de: {
     title: 'CoDi FAQ',
     description:
-      '25 Fragen beantwortet – von SPEI und CLABE bis Banxico, DiMo, Transaktionslimits und dem BXC://-Protokoll.',
+      '25 Fragen beantwortet – von SPEI und CLABE bis Banxico, DiMo, Transaktionslimits und was unser SPEI-/CLABE-QR-Tool macht.',
     items: [
       {
         question: 'Was ist CoDi?',
@@ -219,9 +219,9 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
           'Ja, SPEI läuft seit 2014 24/7/365, sodass CoDi-Zahlungen jederzeit verfügbar sind. Vor 2014 hatte SPEI Betriebszeiten; erweiterte Zeiten wurden zur Unterstützung des Wachstums digitaler Zahlungen hinzugefügt.',
       },
       {
-        question: 'Was ist das BXC-Protokoll in CoDi QR-Codes?',
+        question: 'Erstellt QRPayHub offizielle CoDi-Codes?',
         answer:
-          'CoDi QR-Codes verwenden das „BXC://"-Protokoll (Banxico) gefolgt von Zahlungsdetails. Das Format „BXC://SPEI?data=..." kodiert die SPEI-Überweisungsparameter im Pipe-getrennten Format innerhalb des QR-Codes.',
+          'Nein. Offizielle CoDi-Zahlungsanforderungen werden serverseitig über das System der Banxico erstellt und können von keiner Website erzeugt werden. QRPayHub bietet stattdessen einen SPEI-/CLABE-Überweisungs-QR: Er enthält Begünstigten, CLABE (oder Handynummer), Bank, Betrag in MXN, Verwendungszweck und Referenz als lesbaren Text. Der Zahler scannt ihn, liest die Daten und überweist manuell per SPEI — Banking-Apps bezahlen ihn nicht automatisch.',
       },
       {
         question: 'Können Touristen CoDi in Mexiko nutzen?',
@@ -239,9 +239,9 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
           'Mercado Pago ist Lateinamerikas größtes Fintech mit einem eigenen, in Mexiko weit verbreiteten QR-Zahlungssystem. Mercado Pago QR ist von CoDi getrennt, bedient aber ähnliche Anwendungsfälle — und ist bei mexikanischen Händlern deutlich häufiger zu sehen als CoDi.',
       },
       {
-        question: 'Gibt es eine API zur CoDi QR-Generierung?',
+        question: 'Gibt es eine API für den SPEI-/CLABE-Überweisungs-QR?',
         answer:
-          'qrpayhub.com wird eine REST-API zur CoDi QR-Generierung als Teil des API-Plans anbieten (demnächst verfügbar).',
+          'qrpayhub.com plant eine REST-API für SPEI-/CLABE-Überweisungs-QR-Codes als Teil des API-Plans (demnächst verfügbar). Offizielle CoDi-Codes wird sie nicht erzeugen.',
       },
       {
         question: 'Was ist der CLABE-Bankcode für wichtige mexikanische Banken?',

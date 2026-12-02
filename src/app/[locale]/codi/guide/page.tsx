@@ -42,7 +42,7 @@ const CLABE_BANKS = [
 const CODI_VS_DIMO = [
   { feature: 'Launch year',        codi: '2019',                          dimo: '2023' },
   { feature: 'Identifier',         codi: 'CLABE or phone number',         dimo: 'Phone number (proxy)' },
-  { feature: 'QR code',            codi: 'Yes (BXC:// format)',           dimo: 'No QR – phone-number based' },
+  { feature: 'QR code',            codi: 'Yes (created in bank apps)',    dimo: 'No QR – phone-number based' },
   { feature: 'NFC support',        codi: 'Yes',                           dimo: 'No' },
   { feature: 'Amount',             codi: 'Required',                      dimo: 'Flexible' },
   { feature: 'Best for',           codi: 'Merchant QR payments',          dimo: 'P2P transfers' },
@@ -68,7 +68,7 @@ const JSON_LD_ARTICLE = {
   '@type': 'Article',
   headline: "How CoDi Works – Mexico's Digital Payment Guide",
   description:
-    "Complete guide to CoDi: Mexico's QR payment system by Banxico. CLABE validation, SPEI, BXC protocol and DiMo.",
+    "Complete guide to CoDi: Mexico's QR payment system by Banxico. CLABE validation, SPEI, adoption and DiMo.",
   author: { '@type': 'Organization', name: 'QRPayHub' },
   publisher: { '@type': 'Organization', name: 'QRPayHub', url: 'https://qrpayhub.com' },
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://qrpayhub.com/en/codi/guide' },
@@ -123,7 +123,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
             className="inline-flex items-center gap-1.5 px-4 py-2 text-white text-sm font-semibold rounded-xl transition-colors"
             style={{ backgroundColor: MX_GREEN }}
           >
-            {locale === 'de' ? 'Zum Generator →' : 'Try the Generator →'}
+            {locale === 'de' ? 'SPEI-/CLABE-Überweisungs-QR →' : 'SPEI / CLABE Transfer QR →'}
           </Link>
           <Link
             href="/codi/faq"
@@ -150,18 +150,18 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
           <Section id="how-it-works" title={sectionMap['how-it-works'].heading}>
             <ol className="space-y-4">
               {(locale === 'de' ? [
-                { step: 1, title: 'Händler generiert CoDi QR-Code', body: 'CLABE (18-stelliges Bankkonto) oder registrierte Telefonnummer, den genauen Betrag (Pflicht), eine Konzeptbeschreibung und eine Referenznummer eingeben. Der QR kodiert einen BXC://SPEI-Payload.' },
+                { step: 1, title: 'Händler generiert CoDi QR-Code', body: 'CLABE (18-stelliges Bankkonto) oder registrierte Telefonnummer, den genauen Betrag (Pflicht), eine Konzeptbeschreibung und eine Referenznummer eingeben.' },
                 { step: 2, title: 'Händler zeigt den QR-Code an', body: 'Der QR kann auf einem Telefonbildschirm angezeigt, gedruckt oder in eine Rechnung oder Website eingebettet werden. CoDi unterstützt auch NFC für kontaktlose Zahlung.' },
                 { step: 3, title: 'Kunde öffnet die Banking-App', body: 'Jede SPEI-Teilnehmer-Banking-App unterstützt CoDi. Der Kunde wählt die CoDi-Zahlungsoption (üblicherweise unter „Pagar/Cobrar").' },
-                { step: 4, title: 'Kunde scannt den QR-Code', body: 'Die App liest den BXC://SPEI-Payload und extrahiert CLABE oder Telefon des Empfängers, Betrag, Konzept und Referenz. Diese werden zur Überprüfung angezeigt.' },
+                { step: 4, title: 'Kunde scannt den QR-Code', body: 'Die App liest die Zahlungsanforderung und zeigt Empfänger, Betrag, Konzept und Referenz zur Überprüfung an.' },
                 { step: 5, title: 'Kunde authentifiziert', body: 'Kunde bestätigt die Zahlung per NIP oder Biometrie. Die Überweisung wird von seinem SPEI-verknüpften Konto initiiert.' },
                 { step: 6, title: 'SPEI verarbeitet die Überweisung', body: 'Banxicos SPEI-Infrastruktur verarbeitet die Überweisung in unter 30 Sekunden. SPEI läuft 24/7/365.' },
                 { step: 7, title: 'Händler erhält Bestätigung', body: 'Die Bank des Händlers sendet eine sofortige Gutschriftsbenachrichtigung. Referenznummer und Konzept im SPEI-Datensatz ermöglichen automatische Abstimmung.' },
               ] : [
-                { step: 1, title: 'Merchant generates a CoDi QR code', body: 'Enter the CLABE (18-digit bank account) or registered phone number, the exact amount (required), a concept description, and a numeric reference. The QR encodes a BXC://SPEI payload.' },
+                { step: 1, title: 'Merchant generates a CoDi QR code', body: 'Enter the CLABE (18-digit bank account) or registered phone number, the exact amount (required), a concept description, and a numeric reference.' },
                 { step: 2, title: 'Merchant displays the QR code', body: 'The QR can be shown on a phone screen, printed, or embedded in an invoice or website. CoDi also supports NFC for contactless payment.' },
                 { step: 3, title: 'Customer opens their bank app', body: 'Any SPEI-participant bank app supports CoDi. The customer selects the CoDi payment option (usually under "Pay" or "Cobrar/Pagar").' },
-                { step: 4, title: 'Customer scans the QR code', body: "The app reads the BXC://SPEI payload, extracting the recipient's CLABE or phone, amount, concept, and reference. These are displayed for review." },
+                { step: 4, title: 'Customer scans the QR code', body: "The app reads the payment request and displays the recipient, amount, concept, and reference for review." },
                 { step: 5, title: 'Customer authenticates', body: "The customer confirms the payment using their bank's authentication (NIP, biometrics). The transfer is initiated from their SPEI-linked account." },
                 { step: 6, title: 'SPEI processes the transfer', body: "Banxico's SPEI infrastructure processes the transfer in under 30 seconds. SPEI operates 24/7/365." },
                 { step: 7, title: 'Merchant receives confirmation', body: "The merchant's bank sends an instant credit notification. The numeric reference and concept in the SPEI record enable automatic reconciliation." },
@@ -231,10 +231,13 @@ Sum all (digit × weight) → mod 10 → (10 - x) mod 10`}
               <p>{sectionMap['payload-format'].content}</p>
             </Prose>
             <pre className="bg-slate-900 text-emerald-400 text-sm font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4">
-{`BXC://SPEI?data=SPEI|[version]|[type]|[clabe_or_phone]|[amount]|[concept]|[reference]|[name]
-
-Example:
-BXC://SPEI?data=SPEI|1|03|072180001183594401|150.00|Pago%20factura%20001|1234567|TIENDA%20LA%20PALMA`}
+{`Transferencia SPEI (México)
+Beneficiario: TIENDA LA PALMA
+CLABE: 072180001183594403
+Banco: Banorte
+Monto: $150.00 MXN
+Concepto: Pago factura 001
+Referencia: 1234567`}
             </pre>
             <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-4">
               <table className="min-w-full text-sm">
@@ -249,14 +252,12 @@ BXC://SPEI?data=SPEI|1|03|072180001183594401|150.00|Pago%20factura%20001|1234567
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {[
-                    { field: 'Protocol',   example: 'BXC://SPEI',          req: true,  desc: locale === 'de' ? 'Banxico CoDi-Protokoll-Kennung' : 'Banxico CoDi protocol identifier' },
-                    { field: 'version',    example: '1',                   req: true,  desc: locale === 'de' ? 'CoDi-Version (immer 1)' : 'CoDi version (always 1)' },
-                    { field: 'type',       example: '03',                  req: true,  desc: '03=CLABE, 10=' + (locale === 'de' ? 'Telefonnummer' : 'phone number') },
-                    { field: 'recipient',  example: '072180001183594401',  req: true,  desc: locale === 'de' ? 'CLABE (18 Stellen) oder 10-stellige Telefonnummer' : 'CLABE (18 digits) or 10-digit phone' },
-                    { field: 'amount',     example: '150.00',              req: true,  desc: locale === 'de' ? 'Betrag in MXN (bei CoDi immer Pflicht)' : 'Amount in MXN (required for CoDi)' },
-                    { field: 'concepto',   example: 'Pago factura 001',    req: true,  desc: locale === 'de' ? 'Zahlungskonzept (1–35 Zeichen, URL-kodiert)' : 'Payment concept (1–35 chars, URL-encoded)' },
-                    { field: 'referencia', example: '1234567',             req: true,  desc: locale === 'de' ? 'Numerische Referenz (1–7 Stellen)' : 'Numeric reference (1–7 digits)' },
-                    { field: 'name',       example: 'TIENDA LA PALMA',     req: false, desc: locale === 'de' ? 'Begünstigtenname (URL-kodiert)' : 'Beneficiary name (URL-encoded)' },
+                    { field: 'Beneficiario',     example: 'TIENDA LA PALMA',     req: true,  desc: locale === 'de' ? 'Name des Begünstigten (max. 50 Zeichen)' : 'Beneficiary name (max. 50 chars)' },
+                    { field: 'CLABE / Celular',  example: '072180001183594403',  req: true,  desc: locale === 'de' ? 'CLABE (18 Stellen, Prüfziffer geprüft) oder 10-stellige Handynummer' : 'CLABE (18 digits, check digit validated) or 10-digit mobile' },
+                    { field: 'Banco',            example: 'Banorte',             req: false, desc: locale === 'de' ? 'Aus dem CLABE-Bankcode erkannt, sofern bekannt' : 'Detected from the CLABE bank code, when known' },
+                    { field: 'Monto',            example: '$150.00 MXN',         req: true,  desc: locale === 'de' ? 'Betrag in MXN mit 2 Nachkommastellen' : 'Amount in MXN with 2 decimals' },
+                    { field: 'Concepto',         example: 'Pago factura 001',    req: true,  desc: locale === 'de' ? 'Verwendungszweck (1–35 Zeichen)' : 'Payment concept (1–35 chars)' },
+                    { field: 'Referencia',       example: '1234567',             req: true,  desc: locale === 'de' ? 'Numerische Referenz (1–7 Stellen)' : 'Numeric reference (1–7 digits)' },
                   ].map(({ field, example, req, desc }) => (
                     <tr key={field} className="hover:bg-slate-50">
                       <td className="px-4 py-3 font-mono font-bold" style={{ color: MX_GREEN }}>{field}</td>
@@ -352,12 +353,12 @@ BXC://SPEI?data=SPEI|1|03|072180001183594401|150.00|Pago%20factura%20001|1234567
           style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}
         >
           <p className="font-semibold text-lg" style={{ color: '#14532d' }}>
-            {locale === 'de' ? 'Bereit, Ihren CoDi QR-Code zu erstellen?' : 'Ready to generate your CoDi QR Code?'}
+            {locale === 'de' ? 'Überweisungsdaten als QR teilen?' : 'Want to share transfer details as a QR?'}
           </p>
           <p className="text-sm" style={{ color: '#166534' }}>
             {locale === 'de'
-              ? 'Kostenlos, sofort, funktioniert mit allen mexikanischen Banken über SPEI.'
-              : 'Free, instant, works with all Mexican banks via SPEI.'}
+              ? 'Unser SPEI-/CLABE-QR enthält die Daten als Text — der Zahler liest sie und überweist manuell. Kein offizieller CoDi-Code.'
+              : 'Our SPEI / CLABE QR holds the details as text — the payer reads them and transfers manually. Not an official CoDi code.'}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
@@ -365,7 +366,7 @@ BXC://SPEI?data=SPEI|1|03|072180001183594401|150.00|Pago%20factura%20001|1234567
               className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
               style={{ backgroundColor: MX_GREEN }}
             >
-              {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              {locale === 'de' ? 'SPEI-/CLABE-QR erstellen →' : 'Create SPEI / CLABE QR →'}
             </Link>
             <Link
               href="/codi/faq"

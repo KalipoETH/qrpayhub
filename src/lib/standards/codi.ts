@@ -1,8 +1,8 @@
-import { validateCoDiPhone, validateCLABE } from '@/lib/validators/codi';
+import { validateCoDiPhone, validateCLABE, getBankName } from '@/lib/validators/codi';
 
 export type CoDiData = {
   concept: string;       // Concepto del cobro, max 35 chars
-  amount: number;        // Amount in MXN, REQUIRED for CoDi
+  amount: number;        // Amount in MXN (required)
   reference: string;     // Referencia numérica, max 7 digits
   clabe?: string;        // CLABE of recipient (optional)
   phone?: string;        // Phone number (alternative to CLABE)
@@ -12,21 +12,41 @@ export type CoDiData = {
 // ── Payload generator ─────────────────────────────────────────────────────────
 
 /**
- * Generates a CoDi QR payload based on the Banxico SPEI format.
+ * Generates a SPEI / CLABE transfer-details QR payload for Mexico.
  *
- * Format: BXC://SPEI?data={url-encoded string}
- * Encoded string: "SPEI|{clabe_or_phone}|{amount}|{concept}|{reference}|{merchantName}"
+ * IMPORTANT: this is NOT an official CoDi code. Official CoDi payment requests
+ * ("mensajes de cobro") are created server-side through Banxico's system and
+ * cannot be produced client-side. This payload is plain, human-readable text:
+ * the payer scans it to READ the transfer details, then makes a normal SPEI
+ * transfer manually in their own banking app. Nothing is executed automatically.
+ *
+ * Output (one field per line):
+ *   Transferencia SPEI (México)
+ *   Beneficiario: {name}
+ *   CLABE: {clabe}            (or "Celular: {phone}")
+ *   Banco: {bank}             (only when the CLABE bank code is known)
+ *   Monto: ${amount} MXN
+ *   Concepto: {concept}
+ *   Referencia: {reference}
  */
 export function generateCoDiPayload(data: CoDiData): string {
-  const recipient = data.clabe?.trim() || data.phone?.trim() || '';
-  const amount = data.amount.toFixed(2);
+  const clabe = data.clabe?.trim() || '';
+  const phone = data.phone?.trim() || '';
+  const amount = data.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const concept = data.concept.trim().slice(0, 35);
   const reference = data.reference.trim().slice(0, 7);
   const merchantName = data.merchantName.trim();
 
-  const base = `SPEI|${recipient}|${amount}|${concept}|${reference}|${merchantName}`;
-  const encoded = encodeURIComponent(base);
-  return `BXC://SPEI?data=${encoded}`;
+  const lines = ['Transferencia SPEI (México)', `Beneficiario: ${merchantName}`];
+  if (clabe) {
+    lines.push(`CLABE: ${clabe}`);
+    const bank = getBankName(clabe);
+    if (bank) lines.push(`Banco: ${bank}`);
+  } else if (phone) {
+    lines.push(`Celular: ${phone}`);
+  }
+  lines.push(`Monto: $${amount} MXN`, `Concepto: ${concept}`, `Referencia: ${reference}`);
+  return lines.join('\n');
 }
 
 // ── Validator ─────────────────────────────────────────────────────────────────
@@ -65,7 +85,7 @@ export function validateCoDiData(data: CoDiData): Record<string, string> {
   }
 
   if (data.amount === undefined || data.amount === null || String(data.amount) === '') {
-    errors.amount = 'Amount is required for CoDi payments';
+    errors.amount = 'Amount is required';
   } else if (data.amount <= 0) {
     errors.amount = 'Amount must be greater than 0';
   } else if (data.amount > 9_999_999.99) {

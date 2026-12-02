@@ -1,9 +1,9 @@
 # QRPayHub
 > The Global QR Payment Code Hub – Free QR payment code generators for 12+ payment standards worldwide.
 
-QRPayHub is a free web tool that generates QR payment codes for international bank transfers. It supports GiroCode (SEPA), Swiss QR Code, UPI (India), PIX (Brazil), PromptPay (Thailand), QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore), FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines), and CoDi (Mexico).
+QRPayHub is a free web tool that generates QR payment codes for international bank transfers. It supports GiroCode (SEPA), Swiss QR Code, UPI (India), PIX (Brazil), PromptPay (Thailand), QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore), FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines), plus a SPEI / CLABE transfer-details QR for Mexico (a readable QR the payer uses to make a manual SPEI transfer — not an official CoDi code).
 
-It also publishes tourist payment guides for 6 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia) explaining how visitors can pay with local QR payment systems.
+It also publishes tourist payment guides for 7 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia, Mexico) explaining how visitors can pay with local QR payment systems.
 
 ## Available Generators
 - GiroCode / EPC QR: https://www.qrpayhub.com/en/girocode/generator
@@ -17,10 +17,10 @@ It also publishes tourist payment guides for 6 countries (Thailand, Indonesia, I
 - FPS (Hong Kong): https://www.qrpayhub.com/en/fps/generator
 - VietQR (Vietnam): https://www.qrpayhub.com/en/vietqr/generator
 - QR Ph (Philippines): https://www.qrpayhub.com/en/qr-ph/generator
-- CoDi (Mexico): https://www.qrpayhub.com/en/codi/generator
+- SPEI / CLABE Transfer QR (Mexico; not an official CoDi code): https://www.qrpayhub.com/en/codi/generator
 
 ## Tourist Payment Guides
-Practical guides for travellers paying with local QR payment systems in 6 countries (EN + DE). Cross-border QR payments with foreign apps work only at participating merchants; a card is the reliable fallback.
+Practical guides for travellers paying with local QR payment systems in 6 countries, plus a card-first guide for Mexico (EN + DE). Cross-border QR payments with foreign apps work only at participating merchants; a card is the reliable fallback.
 - Guides overview: https://www.qrpayhub.com/en/guides
 
 ### Thailand (PromptPay)
@@ -80,6 +80,17 @@ Practical guides for travellers paying with local QR payment systems in 6 countr
 - Cashless travel in Malaysia: https://www.qrpayhub.com/en/guides/malaysia/cashless-travel-malaysia – cards, cash and QR payments compared
 - Touch 'n Go guide: https://www.qrpayhub.com/en/guides/malaysia/touch-n-go-guide – the Touch 'n Go card and eWallet for tolls, transit and payments
 - Scan a DuitNow QR code: https://www.qrpayhub.com/en/guides/malaysia/scan-duitnow-qr – scanning and paying step by step
+
+### Mexico (cards, Mercado Pago, CoDi)
+Mexico is card-first: contactless cards work almost everywhere, Mercado Pago is the most useful app, CoDi (Banxico's official QR system) is residents-only with limited adoption, and there is no cross-border QR for tourists.
+- Mexico hub: https://www.qrpayhub.com/en/guides/mexico – overview of what actually works for visitors
+- How to pay in Mexico: https://www.qrpayhub.com/en/guides/mexico/how-to-pay-in-mexico – cards, Mercado Pago, CoDi and cash in practical order
+- Mexico tourist payment guide: https://www.qrpayhub.com/en/guides/mexico/mexico-tourist-payment-guide – honest advice for international visitors
+- CoDi explained: https://www.qrpayhub.com/en/guides/mexico/codi-explained – how CoDi works and why adoption stayed limited
+- Mercado Pago for tourists: https://www.qrpayhub.com/en/guides/mexico/mercado-pago-for-tourists – setup and use; foreign-card acceptance varies
+- Cashless travel in Mexico: https://www.qrpayhub.com/en/guides/mexico/cashless-travel-mexico – cards, apps and cash by city
+- Cancún & Riviera Maya: https://www.qrpayhub.com/en/guides/mexico/cashless-travel-cancun – cards, cash, tipping, pesos vs USD
+- Scan a QR code in Mexico: https://www.qrpayhub.com/en/guides/mexico/scan-qr-code-mexico – Mercado Pago QR, CoDi and transfer-details QRs
 
 ## Knowledge Base
 Each payment standard has:

@@ -299,12 +299,17 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           <p className="font-semibold text-lg" style={{ color: '#14532d' }}>
             {de ? 'Mexikanisches Konto oder Händler in Mexiko?' : 'Mexican account holder or merchant?'}
           </p>
+          <p className="text-sm text-slate-600">
+            {de
+              ? 'Teile deine Überweisungsdaten als QR — der Zahler liest sie und überweist manuell per SPEI. Kein offizieller CoDi-Code.'
+              : 'Share your transfer details as a QR — the payer reads them and transfers manually via SPEI. Not an official CoDi code.'}
+          </p>
           <Link
             href="/codi/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#006847' }}
           >
-            {de ? 'CoDi-QR-Code erstellen →' : 'Generate CoDi QR Code →'}
+            {de ? 'SPEI-/CLABE-Überweisungs-QR erstellen →' : 'Create SPEI / CLABE Transfer QR →'}
           </Link>
         </div>
 

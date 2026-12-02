@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import QRCode from 'qrcode';
 import { validateCLABE, validateCoDiPhone } from '@/lib/validators/codi';
 import {
@@ -44,6 +44,7 @@ function formatMXN(value: string): string {
 
 export default function CoDiGenerator() {
   const t = useTranslations('codi');
+  const locale = useLocale();
 
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
@@ -127,7 +128,7 @@ export default function CoDiGenerator() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `codi-${(form.clabe || form.phone).replace(/[^a-zA-Z0-9]/g, '-')}.png`;
+      a.download = `spei-transfer-${(form.clabe || form.phone).replace(/[^a-zA-Z0-9]/g, '-')}.png`;
       a.click();
       URL.revokeObjectURL(url);
     }, 'image/png');
@@ -151,7 +152,7 @@ export default function CoDiGenerator() {
       {/* ── Left: Form ──────────────────────────────────────────────────── */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-5">
 
-        {/* CoDi Warning Banner */}
+        {/* Not-CoDi notice */}
         <div className="flex items-start gap-3 bg-orange-50 border border-orange-200 rounded-xl p-3">
           <span className="text-lg leading-none mt-0.5">⚠️</span>
           <p className="text-sm text-orange-800 leading-snug">{t('codiWarning')}</p>
@@ -358,7 +359,7 @@ export default function CoDiGenerator() {
       {/* ── Right: QR Preview ───────────────────────────────────────────── */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col items-center justify-center gap-5">
         <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-wider self-start">
-          QR Code Preview
+          {locale === 'de' ? 'QR-Vorschau' : 'QR Code Preview'}
         </h2>
 
         {canGenerate ? (
@@ -372,9 +373,13 @@ export default function CoDiGenerator() {
             {qrReady && (
               <>
                 <div className="flex items-center gap-2 text-xs text-slate-400">
-                  <span className="font-mono bg-slate-100 px-2 py-0.5 rounded">SPEI/CoDi</span>
-                  <span>✓ Banxico format</span>
+                  <span className="font-mono bg-slate-100 px-2 py-0.5 rounded">SPEI / CLABE</span>
+                  <span>{locale === 'de' ? 'Überweisungsdaten als Text' : 'Transfer details as text'}</span>
                 </div>
+
+                {currentPayload && (
+                  <pre className="w-full bg-slate-50 border border-slate-100 rounded-xl p-3 text-xs text-slate-700 font-mono whitespace-pre-wrap break-all">{currentPayload}</pre>
+                )}
 
                 <div className="flex flex-col sm:flex-row gap-3 w-full">
                   <button
@@ -400,10 +405,7 @@ export default function CoDiGenerator() {
                   </button>
                 </div>
 
-                <p className="text-xs text-slate-400 text-center">{t('scanWith')}</p>
-                <p className="text-xs text-slate-400 text-center leading-relaxed">
-                  BBVA México · Santander MX · Banorte · HSBC México · Citibanamex · Mercado Pago MX
-                </p>
+                <p className="text-xs text-slate-500 text-center leading-relaxed">{t('scanWith')}</p>
               </>
             )}
           </>
@@ -420,7 +422,9 @@ export default function CoDiGenerator() {
               </svg>
             </div>
             <p className="text-sm text-slate-400 max-w-[200px]">
-              Fill in CLABE or phone, name, concept, amount and reference to generate
+              {locale === 'de'
+                ? 'CLABE oder Handynummer, Name, Verwendungszweck, Betrag und Referenz ausfüllen'
+                : 'Fill in CLABE or phone, name, concept, amount and reference to generate'}
             </p>
           </div>
         )}

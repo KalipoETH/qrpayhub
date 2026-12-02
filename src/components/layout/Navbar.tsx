@@ -22,7 +22,7 @@ const AVAILABLE_STANDARDS = [
   { flag: '🇭🇰', name: 'FPS', href: '/fps' },
   { flag: '🇻🇳', name: 'VietQR', href: '/vietqr' },
   { flag: '🇵🇭', name: 'QR Ph', href: '/qr-ph' },
-  { flag: '🇲🇽', name: 'CoDi', href: '/codi' },
+  { flag: '🇲🇽', name: 'SPEI / CLABE (MX)', href: '/codi' },
 ] as const;
 
 export default function Navbar() {

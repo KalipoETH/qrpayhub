@@ -125,7 +125,7 @@ export const PAYMENT_STANDARDS: PaymentStandard[] = [
   },
   {
     id: 'codi',
-    name: 'CoDi QR',
+    name: 'SPEI / CLABE (Mexico)',
     countries: ['MX'],
     flag: 'mx',
     region: 'latam',

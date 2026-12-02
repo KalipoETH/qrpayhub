@@ -169,11 +169,11 @@ const MEXICO_GUIDES: SubPage[] = [
   { icon: '🇲🇽', title: 'Mexico Hub',                    description: 'Start here — everything about paying in Mexico', href: '/guides/mexico' },
   { icon: '📖', title: 'How to Pay in Mexico',          description: 'Cards, Mercado Pago, CoDi and cash',             href: '/guides/mexico/how-to-pay-in-mexico' },
   { icon: '🌍', title: 'Mexico Tourist Payment Guide',  description: 'The honest guide for visitors',                  href: '/guides/mexico/mexico-tourist-payment-guide' },
-  { icon: '📱', title: 'CoDi Explained',                description: "Banxico's official QR system",                   href: '/guides/mexico/codi-explained',            comingSoon: true },
-  { icon: '💙', title: 'Mercado Pago for Tourists',     description: 'The most useful app for visitors',               href: '/guides/mexico/mercado-pago-for-tourists', comingSoon: true },
-  { icon: '✈️', title: 'Cashless Travel',               description: 'Going (mostly) cash-free in Mexico',             href: '/guides/mexico/cashless-travel-mexico',    comingSoon: true },
-  { icon: '🏖️', title: 'Cancún & Riviera Maya',         description: 'Paying in Cancún, Playa del Carmen and Tulum',   href: '/guides/mexico/cashless-travel-cancun',    comingSoon: true },
-  { icon: '📷', title: 'Scan a QR Code in Mexico',      description: 'Mercado Pago and CoDi QR step by step',          href: '/guides/mexico/scan-qr-code-mexico',       comingSoon: true },
+  { icon: '📱', title: 'CoDi Explained',                description: "Banxico's official QR system",                   href: '/guides/mexico/codi-explained', },
+  { icon: '💙', title: 'Mercado Pago for Tourists',     description: 'The most useful app for visitors',               href: '/guides/mexico/mercado-pago-for-tourists', },
+  { icon: '✈️', title: 'Cashless Travel',               description: 'Going (mostly) cash-free in Mexico',             href: '/guides/mexico/cashless-travel-mexico', },
+  { icon: '🏖️', title: 'Cancún & Riviera Maya',         description: 'Paying in Cancún, Playa del Carmen and Tulum',   href: '/guides/mexico/cashless-travel-cancun', },
+  { icon: '📷', title: 'Scan a QR Code in Mexico',      description: 'Mercado Pago and CoDi QR step by step',          href: '/guides/mexico/scan-qr-code-mexico', },
 ];
 
 const MEXICO_GUIDES_DE: SubPage[] = [
@@ -322,7 +322,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         <SubPageGrid pages={malaysiaGuides} />
       </section>
 
-      {/* Mexico — in progress (3 live, 5 coming soon) */}
+      {/* Mexico — live */}
       <section className="space-y-5">
         <div className="flex items-center gap-2">
           <Flag code="mx" className="text-2xl" />

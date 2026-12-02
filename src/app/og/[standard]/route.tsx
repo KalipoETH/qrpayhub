@@ -14,7 +14,7 @@ const STANDARD_META: Record<string, { flag: string; name: string; color: string;
   fps:       { flag: '🇭🇰', name: 'FPS',                  color: '#9B2335', country: 'Hong Kong' },
   vietqr:    { flag: '🇻🇳', name: 'VietQR',               color: '#B91C1C', country: 'Vietnam' },
   'qr-ph':   { flag: '🇵🇭', name: 'QR Ph',               color: '#1D4ED8', country: 'Philippines' },
-  codi:      { flag: '🇲🇽', name: 'CoDi',                 color: '#15803D', country: 'Mexico' },
+  codi:      { flag: '🇲🇽', name: 'SPEI / CLABE',         color: '#15803D', country: 'Mexico' },
 };
 
 export async function GET(
