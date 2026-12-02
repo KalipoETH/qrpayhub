@@ -155,6 +155,16 @@ const PAGES: PageDef[] = [
   { path: '/guides/mexico/cashless-travel-mexico',          priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/mexico/cashless-travel-cancun',          priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/mexico/scan-qr-code-mexico',             priority: 0.7, changeFreq: 'monthly' },
+
+  // Travel Guides — Philippines (Phase 8 – live)
+  { path: '/guides/philippines',                                     priority: 0.8, changeFreq: 'weekly' },
+  { path: '/guides/philippines/how-to-use-gcash',                    priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/philippines/philippines-tourist-payment-guide',   priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/philippines/qr-ph-explained',                     priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/philippines/gcash-for-foreigners',                priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/philippines/cashless-travel-philippines',         priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/philippines/gcash-vs-maya',                       priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/philippines/scan-qr-ph-code',                     priority: 0.7, changeFreq: 'monthly' },
 ];
 
 export async function GET() {

@@ -7,7 +7,9 @@ import { buildAlternates, buildOpenGraph, buildTwitterCard } from '@/lib/seo';
 
 const TITLE = 'QR Ph Generator – Free Philippines | QRPayHub';
 const DESCRIPTION =
-  'Free QR Ph code generator for Philippine payments. Compatible with GCash, Maya, BDO, BPI and all InstaPay-enabled apps. Privacy-first – no data stored.';
+  'Free QR Ph code generator for Philippine payments, built to the QR Ph standard used by GCash, Maya and InstaPay banks. Privacy-first – no data stored.';
+const DESCRIPTION_DE =
+  'Kostenloser QR-Ph-Generator für Zahlungen auf den Philippinen, gebaut nach dem QR-Ph-Standard von GCash, Maya und InstaPay-Banken. Datenschutzfreundlich – keine Daten gespeichert.';
 
 const softwareSchema = {
   '@context': 'https://schema.org',
@@ -37,14 +39,15 @@ const howToSchema = {
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const { locale } = params;
+  const description = locale === 'de' ? DESCRIPTION_DE : DESCRIPTION;
   return {
     title: TITLE,
-    description: DESCRIPTION,
+    description,
     keywords: ['qr ph generator', 'philippines qr code', 'instapay qr', 'gcash qr generator', 'bsp qr'],
     robots: { index: true, follow: true },
     alternates: buildAlternates(locale, '/qr-ph/generator'),
-    openGraph: buildOpenGraph(locale, '/qr-ph/generator', TITLE, DESCRIPTION),
-    twitter: buildTwitterCard(TITLE, DESCRIPTION),
+    openGraph: buildOpenGraph(locale, '/qr-ph/generator', TITLE, description),
+    twitter: buildTwitterCard(TITLE, description),
   };
 }
 
@@ -58,12 +61,13 @@ export default function QRPhGeneratorPage({
     <>
       <Script id="schema-software-qr-ph" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <Script id="schema-howto-qr-ph" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      <PageContent />
+      <PageContent locale={params.locale === 'de' ? 'de' : 'en'} />
     </>
   );
 }
 
-function PageContent() {
+function PageContent({ locale }: { locale: 'en' | 'de' }) {
+  const de = locale === 'de';
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
 
@@ -89,7 +93,9 @@ function PageContent() {
             QR Ph Generator
           </h1>
           <p className="mt-1 text-slate-500">
-            Generate QR Ph codes (EMV format) — compatible with GCash, Maya, BDO, BPI and all InstaPay-enabled apps.
+            {de
+              ? 'QR-Ph-Codes (EMV-Format) erstellen — gebaut nach dem QR-Ph-Standard von GCash, Maya und InstaPay-Banken. Die Akzeptanz selbst erstellter Codes kann variieren — teste zuerst mit einem kleinen Betrag.'
+              : 'Generate QR Ph codes (EMV format) — built to the QR Ph standard used by GCash, Maya and InstaPay banks. Acceptance of self-generated codes can vary — test with a small amount first.'}
           </p>
         </div>
       </div>
@@ -100,21 +106,39 @@ function PageContent() {
       {/* ── Info Box ─────────────────────────────────────────────────────── */}
       <div className="rounded-2xl p-5" style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}>
         <h3 className="text-sm font-semibold mb-2" style={{ color: '#1E3A5F' }}>
-          About QR Ph Codes
+          {de ? 'Über QR-Ph-Codes' : 'About QR Ph Codes'}
         </h3>
-        <p className="text-sm leading-relaxed" style={{ color: '#1D4ED8' }}>
-          QR Ph codes follow the <strong>EMV Merchant Presented Mode</strong> specification with the
-          BSP Application ID{' '}
-          <code className="font-mono text-xs bg-blue-100 px-1 rounded">PH.INSTAPAY.ME</code>.
-          Mobile numbers are normalised to{' '}
-          <code className="font-mono text-xs bg-blue-100 px-1 rounded">+63XXXXXXXXXX</code> format.
-          The payload is validated with a <strong>CRC16-CCITT checksum</strong> (last 4 characters).
-          Static codes have no fixed amount; adding an amount sets the Point of Initiation from{' '}
-          <code className="font-mono text-xs bg-blue-100 px-1 rounded">11</code> to{' '}
-          <code className="font-mono text-xs bg-blue-100 px-1 rounded">12</code>.
-          Compatible with GCash, Maya (PayMaya), BDO, BPI, UnionBank, Metrobank, Landbank
-          and any other InstaPay-enabled app.
-        </p>
+        {de ? (
+          <p className="text-sm leading-relaxed" style={{ color: '#1D4ED8' }}>
+            QR-Ph-Codes folgen der <strong>EMV-Merchant-Presented-Mode</strong>-Spezifikation mit der
+            Application ID{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">PH.INSTAPAY.ME</code>.
+            Handynummern werden ins Format{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">+63XXXXXXXXXX</code> normalisiert.
+            Der Payload wird mit einer <strong>CRC16-CCITT-Prüfsumme</strong> (letzte 4 Zeichen) abgesichert.
+            Statische Codes haben keinen festen Betrag; mit Betrag wechselt der Point of Initiation von{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">11</code> auf{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">12</code>.
+            QR Ph ist ein offener, interoperabler Standard, den GCash, Maya (PayMaya), BDO, BPI, UnionBank,
+            Metrobank, Landbank und weitere InstaPay-Banken nutzen. Ob eine App einen selbst erstellten Code
+            akzeptiert, kann variieren — teste zuerst mit einem kleinen Betrag.
+          </p>
+        ) : (
+          <p className="text-sm leading-relaxed" style={{ color: '#1D4ED8' }}>
+            QR Ph codes follow the <strong>EMV Merchant Presented Mode</strong> specification with the
+            Application ID{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">PH.INSTAPAY.ME</code>.
+            Mobile numbers are normalised to{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">+63XXXXXXXXXX</code> format.
+            The payload is validated with a <strong>CRC16-CCITT checksum</strong> (last 4 characters).
+            Static codes have no fixed amount; adding an amount sets the Point of Initiation from{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">11</code> to{' '}
+            <code className="font-mono text-xs bg-blue-100 px-1 rounded">12</code>.
+            QR Ph is an open, interoperable standard used by GCash, Maya (PayMaya), BDO, BPI, UnionBank,
+            Metrobank, Landbank and other InstaPay banks. Acceptance of self-generated codes can vary
+            between apps — test with a small amount first.
+          </p>
+        )}
       </div>
 
     </div>

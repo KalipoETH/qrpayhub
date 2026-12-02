@@ -187,10 +187,31 @@ const MEXICO_GUIDES_DE: SubPage[] = [
   { ...MEXICO_GUIDES[7], title: 'QR-Code in Mexiko scannen',    description: 'Mercado-Pago- und CoDi-QR Schritt für Schritt' },
 ];
 
+const PHILIPPINES_GUIDES: SubPage[] = [
+  { icon: '🇵🇭', title: 'Philippines Hub',                    description: 'Start here — everything about paying in the Philippines', href: '/guides/philippines' },
+  { icon: '📖', title: 'How to Use GCash',                   description: 'Pay by QR Ph, send money, cash in and out',              href: '/guides/philippines/how-to-use-gcash' },
+  { icon: '🌍', title: 'Philippines Tourist Payment Guide',  description: 'The honest guide for visitors',                          href: '/guides/philippines/philippines-tourist-payment-guide' },
+  { icon: '📱', title: 'QR Ph Explained',                    description: 'The national QR standard',                               href: '/guides/philippines/qr-ph-explained' },
+  { icon: '🤳', title: 'GCash for Foreigners',               description: 'Registration, verification and limits',                  href: '/guides/philippines/gcash-for-foreigners' },
+  { icon: '⚖️', title: 'GCash vs Maya',                      description: 'The two big e-wallets compared',                         href: '/guides/philippines/gcash-vs-maya', },
+  { icon: '✈️', title: 'Cashless Travel',                    description: 'Going (more) cash-free in the Philippines',              href: '/guides/philippines/cashless-travel-philippines' },
+  { icon: '📷', title: 'Scan a QR Ph Code',                  description: 'Scan and pay step by step',                              href: '/guides/philippines/scan-qr-ph-code', },
+];
+
+const PHILIPPINES_GUIDES_DE: SubPage[] = [
+  { ...PHILIPPINES_GUIDES[0], title: 'Philippinen Hub',                 description: 'Hier starten — alles über Bezahlen auf den Philippinen' },
+  { ...PHILIPPINES_GUIDES[1], title: 'Wie man GCash benutzt',           description: 'Per QR Ph bezahlen, Geld senden, ein- und auszahlen' },
+  { ...PHILIPPINES_GUIDES[2], title: 'Philippinen Reise-Zahlungsguide', description: 'Der ehrliche Guide für Besucher' },
+  { ...PHILIPPINES_GUIDES[3], title: 'QR Ph erklärt',                   description: 'Der nationale QR-Standard' },
+  { ...PHILIPPINES_GUIDES[4], title: 'GCash für Ausländer',             description: 'Registrierung, Verifizierung und Limits' },
+  { ...PHILIPPINES_GUIDES[5], title: 'GCash vs Maya',                   description: 'Die zwei großen E-Wallets im Vergleich' },
+  { ...PHILIPPINES_GUIDES[6], title: 'Bargeldlos reisen',               description: '(Mehr) bargeldlos durch die Philippinen' },
+  { ...PHILIPPINES_GUIDES[7], title: 'QR-Ph-Code scannen',              description: 'Scannen und bezahlen Schritt für Schritt' },
+];
+
 const COMING_SOON = [
   { flag: 'hk', en: 'Hong Kong', de: 'Hongkong' },
   { flag: 'vn', en: 'Vietnam', de: 'Vietnam' },
-  { flag: 'ph', en: 'Philippines', de: 'Philippinen' },
   { flag: 'eu', en: 'Europe', de: 'Europa' },
   { flag: 'ch', en: 'Switzerland', de: 'Schweiz' },
 ];
@@ -222,6 +243,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
   const singaporeGuides = locale === 'de' ? SINGAPORE_GUIDES_DE : SINGAPORE_GUIDES;
   const malaysiaGuides  = locale === 'de' ? MALAYSIA_GUIDES_DE  : MALAYSIA_GUIDES;
   const mexicoGuides    = locale === 'de' ? MEXICO_GUIDES_DE    : MEXICO_GUIDES;
+  const philippinesGuides = locale === 'de' ? PHILIPPINES_GUIDES_DE : PHILIPPINES_GUIDES;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
@@ -334,6 +356,20 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </span>
         </div>
         <SubPageGrid pages={mexicoGuides} />
+      </section>
+
+      {/* Philippines — live */}
+      <section className="space-y-5">
+        <div className="flex items-center gap-2">
+          <Flag code="ph" className="text-2xl" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            {locale === 'de' ? 'Philippinen' : 'Philippines'}
+          </h2>
+          <span className="text-xs font-medium bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">
+            Live
+          </span>
+        </div>
+        <SubPageGrid pages={philippinesGuides} />
       </section>
 
       {/* Coming soon */}

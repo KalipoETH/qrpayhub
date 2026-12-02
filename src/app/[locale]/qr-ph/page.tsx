@@ -56,7 +56,7 @@ const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'QR Ph – Philippines National QR Payment',
-  description: 'Generate QR Ph codes for Philippine payments. Compatible with GCash, Maya, BDO, BPI and InstaPay.',
+  description: 'Generate QR Ph codes for Philippine payments, built to the QR Ph standard used by GCash, Maya and InstaPay banks.',
   url: 'https://qrpayhub.com/en/qr-ph',
   breadcrumb: {
     '@type': 'BreadcrumbList',
@@ -220,6 +220,20 @@ function PageContent() {
           QR Ph Tools
         </h2>
         <SubPageGrid pages={SUB_PAGES} />
+      </section>
+
+      {/* ── Travel Guide Banner ──────────────────────────────────────────── */}
+      <section className="bg-blue-50 border border-blue-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-blue-900 font-medium text-sm">
+          ✈️ Traveling to the Philippines? Read our tourist guide →
+        </p>
+        <Link
+          href="/guides/philippines"
+          className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 text-white text-sm font-semibold rounded-xl transition-colors hover:opacity-90"
+          style={{ backgroundColor: '#0038A8' }}
+        >
+          Philippines Payment Guide →
+        </Link>
       </section>
 
       {/* ── Related Standards ────────────────────────────────────────────── */}

@@ -3,7 +3,7 @@
 
 QRPayHub is a free web tool that generates QR payment codes for international bank transfers. It supports GiroCode (SEPA), Swiss QR Code, UPI (India), PIX (Brazil), PromptPay (Thailand), QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore), FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines), plus a SPEI / CLABE transfer-details QR for Mexico (a readable QR the payer uses to make a manual SPEI transfer — not an official CoDi code).
 
-It also publishes tourist payment guides for 7 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia, Mexico) explaining how visitors can pay with local QR payment systems.
+It also publishes tourist payment guides for 8 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia, Mexico, Philippines) explaining how visitors can pay with local QR payment systems.
 
 ## Available Generators
 - GiroCode / EPC QR: https://www.qrpayhub.com/en/girocode/generator
@@ -20,7 +20,7 @@ It also publishes tourist payment guides for 7 countries (Thailand, Indonesia, I
 - SPEI / CLABE Transfer QR (Mexico; not an official CoDi code): https://www.qrpayhub.com/en/codi/generator
 
 ## Tourist Payment Guides
-Practical guides for travellers paying with local QR payment systems in 6 countries, plus a card-first guide for Mexico (EN + DE). Cross-border QR payments with foreign apps work only at participating merchants; a card is the reliable fallback.
+Practical guides for travellers paying with local QR payment systems in 7 countries, plus a card-first guide for Mexico (EN + DE). Cross-border QR payments with foreign apps work only at participating merchants; a card is the reliable fallback.
 - Guides overview: https://www.qrpayhub.com/en/guides
 
 ### Thailand (PromptPay)
@@ -91,6 +91,17 @@ Mexico is card-first: contactless cards work almost everywhere, Mercado Pago is 
 - Cashless travel in Mexico: https://www.qrpayhub.com/en/guides/mexico/cashless-travel-mexico – cards, apps and cash by city
 - Cancún & Riviera Maya: https://www.qrpayhub.com/en/guides/mexico/cashless-travel-cancun – cards, cash, tipping, pesos vs USD
 - Scan a QR code in Mexico: https://www.qrpayhub.com/en/guides/mexico/scan-qr-code-mexico – Mercado Pago QR, CoDi and transfer-details QRs
+
+### Philippines (QR Ph, GCash, Maya)
+The Philippines runs on GCash (dominant) and Maya (number two), both using QR Ph, the BSP's interoperable national QR standard settled over InstaPay. Registration needs a Philippine number and ID, and eligibility for foreigners varies. Cross-border QR is less mature than in Thailand or Singapore; cash and cards remain essential for visitors.
+- Philippines hub: https://www.qrpayhub.com/en/guides/philippines – overview of GCash, Maya, QR Ph, cards and cash for visitors
+- How to use GCash: https://www.qrpayhub.com/en/guides/philippines/how-to-use-gcash – pay by QR Ph, send, receive, cash in and out
+- Philippines tourist payment guide: https://www.qrpayhub.com/en/guides/philippines/philippines-tourist-payment-guide – honest advice for international visitors
+- QR Ph explained: https://www.qrpayhub.com/en/guides/philippines/qr-ph-explained – how the national QR standard works, with an EMV tag table
+- GCash for foreigners: https://www.qrpayhub.com/en/guides/philippines/gcash-for-foreigners – registration, verification and alternatives; eligibility varies
+- GCash vs Maya: https://www.qrpayhub.com/en/guides/philippines/gcash-vs-maya – the two big e-wallets compared
+- Cashless travel in the Philippines: https://www.qrpayhub.com/en/guides/philippines/cashless-travel-philippines – cards, apps and cash by city and island
+- Scan a QR Ph code: https://www.qrpayhub.com/en/guides/philippines/scan-qr-ph-code – scanning with GCash, Maya or a bank app, troubleshooting and fraud warning
 
 ## Knowledge Base
 Each payment standard has:
