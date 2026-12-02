@@ -3,7 +3,7 @@
 
 QRPayHub is a free web tool that generates QR payment codes for international bank transfers. It supports GiroCode (SEPA), Swiss QR Code, UPI (India), PIX (Brazil), PromptPay (Thailand), QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore), FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines), plus a SPEI / CLABE transfer-details QR for Mexico (a readable QR the payer uses to make a manual SPEI transfer — not an official CoDi code).
 
-It also publishes tourist payment guides for 8 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia, Mexico, Philippines) explaining how visitors can pay with local QR payment systems.
+It also publishes tourist payment guides for 9 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia, Mexico, Philippines, Vietnam) explaining how visitors can pay with local QR payment systems.
 
 ## Available Generators
 - GiroCode / EPC QR: https://www.qrpayhub.com/en/girocode/generator
@@ -20,7 +20,7 @@ It also publishes tourist payment guides for 8 countries (Thailand, Indonesia, I
 - SPEI / CLABE Transfer QR (Mexico; not an official CoDi code): https://www.qrpayhub.com/en/codi/generator
 
 ## Tourist Payment Guides
-Practical guides for travellers paying with local QR payment systems in 7 countries, plus a card-first guide for Mexico (EN + DE). Cross-border QR payments with foreign apps work only at participating merchants; a card is the reliable fallback.
+Practical guides for travellers paying with local QR payment systems in 8 countries, plus a card-first guide for Mexico (EN + DE). Cross-border QR payments with foreign apps work only at participating merchants; a card is the reliable fallback.
 - Guides overview: https://www.qrpayhub.com/en/guides
 
 ### Thailand (PromptPay)
@@ -102,6 +102,17 @@ The Philippines runs on GCash (dominant) and Maya (number two), both using QR Ph
 - GCash vs Maya: https://www.qrpayhub.com/en/guides/philippines/gcash-vs-maya – the two big e-wallets compared
 - Cashless travel in the Philippines: https://www.qrpayhub.com/en/guides/philippines/cashless-travel-philippines – cards, apps and cash by city and island
 - Scan a QR Ph code: https://www.qrpayhub.com/en/guides/philippines/scan-qr-ph-code – scanning with GCash, Maya or a bank app, troubleshooting and fraud warning
+
+### Vietnam (VietQR, MoMo, ZaloPay)
+VietQR is Vietnam's NAPAS bank-transfer QR standard (bank BIN + account number); self-generated codes are normal and widely used. MoMo (largest) and ZaloPay are the main e-wallets. All need a Vietnamese bank account and verification, so tourist access is limited: cards work in cities and hotels, and cash is essential for street food and markets. Cross-border QR is limited (a Thailand PromptPay link exists).
+- Vietnam hub: https://www.qrpayhub.com/en/guides/vietnam – overview of VietQR, MoMo, cards and cash for visitors
+- How to use VietQR: https://www.qrpayhub.com/en/guides/vietnam/how-to-use-vietqr – scan to transfer, receive with your own QR, account-name rule
+- Vietnam tourist payment guide: https://www.qrpayhub.com/en/guides/vietnam/vietnam-tourist-payment-guide – honest advice for international visitors
+- VietQR explained: https://www.qrpayhub.com/en/guides/vietnam/vietqr-explained – NAPAS standard, bank BINs and EMV tag table (tag 38)
+- MoMo & ZaloPay for tourists: https://www.qrpayhub.com/en/guides/vietnam/momo-zalopay-for-tourists – why the e-wallets are hard for visitors and what works instead
+- Cashless travel in Vietnam: https://www.qrpayhub.com/en/guides/vietnam/cashless-travel-vietnam – cards, cash and ATMs by city and region
+- VietQR for foreigners: https://www.qrpayhub.com/en/guides/vietnam/vietqr-for-foreigners – bank accounts for expats, documents, alternatives for tourists
+- Scan a VietQR code: https://www.qrpayhub.com/en/guides/vietnam/scan-vietqr-code – scanning with a bank app or MoMo, troubleshooting and fraud warning
 
 ## Knowledge Base
 Each payment standard has:

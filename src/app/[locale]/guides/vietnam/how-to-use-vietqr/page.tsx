@@ -280,10 +280,10 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
               external={false}
             />
             <RelatedToolCard
-              icon="📘"
-              name={de ? 'VietQR-Guide' : 'VietQR Guide'}
-              url="/vietqr/guide"
-              description={de ? 'Technischer Leitfaden zum Standard' : 'Technical guide to the standard'}
+              icon="📱"
+              name={de ? 'VietQR erklärt' : 'VietQR Explained'}
+              url="/guides/vietnam/vietqr-explained"
+              description={de ? 'Wie der NAPAS-QR-Standard funktioniert' : 'How the NAPAS QR standard works'}
               visitLabel={de ? 'Lesen →' : 'Read →'}
               external={false}
             />

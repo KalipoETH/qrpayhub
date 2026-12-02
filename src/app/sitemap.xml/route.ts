@@ -166,10 +166,15 @@ const PAGES: PageDef[] = [
   { path: '/guides/philippines/gcash-vs-maya',                       priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/philippines/scan-qr-ph-code',                     priority: 0.7, changeFreq: 'monthly' },
 
-  // Travel Guides — Vietnam (Phase 9 – in progress)
+  // Travel Guides — Vietnam (Phase 9 – live)
   { path: '/guides/vietnam',                                         priority: 0.8, changeFreq: 'weekly' },
   { path: '/guides/vietnam/how-to-use-vietqr',                       priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/vietnam/vietnam-tourist-payment-guide',           priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/vietnam/vietqr-explained',                        priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/vietnam/momo-zalopay-for-tourists',               priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/vietnam/cashless-travel-vietnam',                 priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/vietnam/vietqr-for-foreigners',                   priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/vietnam/scan-vietqr-code',                        priority: 0.7, changeFreq: 'monthly' },
 ];
 
 export async function GET() {

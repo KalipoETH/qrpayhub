@@ -42,17 +42,19 @@ const BANK_BINS = [
 const EMV_TAGS = [
   { tag: '00',       value: '01',           required: true,  description: 'Payload Format Indicator (always "01")' },
   { tag: '01',       value: '11',           required: false, description: 'Point of Initiation Method (11=static, 12=dynamic)' },
-  { tag: '38',       value: '...',          required: true,  description: 'NAPAS Merchant Account – contains BIN + account number' },
+  { tag: '38',       value: '...',          required: true,  description: 'NAPAS Merchant Account – AID, beneficiary (BIN + account) and service code' },
   { tag: '38 › 00',  value: 'A000000727',   required: true,  description: 'NAPAS Application ID (AID)' },
-  { tag: '38 › 01',  value: '970436',       required: true,  description: 'Bank BIN (6 digits)' },
-  { tag: '38 › 02',  value: '1234567890',   required: true,  description: 'Account number' },
-  { tag: '52',       value: '4814',         required: false, description: 'Merchant Category Code (MCC)' },
+  { tag: '38 › 01',  value: '...',          required: true,  description: 'Beneficiary organisation (nested template)' },
+  { tag: '38 › 01 › 00', value: '970436',   required: true,  description: 'Bank BIN (6 digits)' },
+  { tag: '38 › 01 › 01', value: '0011004123456', required: true, description: 'Account number' },
+  { tag: '38 › 02',  value: 'QRIBFTTA',     required: true,  description: 'Service code (transfer to account)' },
+  { tag: '52',       value: '0000',         required: false, description: 'Merchant Category Code (MCC)' },
   { tag: '53',       value: '704',          required: true,  description: 'Transaction Currency (704 = VND)' },
   { tag: '54',       value: '150000',       required: false, description: 'Transaction Amount (whole VND, no decimals)' },
   { tag: '58',       value: 'VN',           required: true,  description: 'Country Code' },
   { tag: '59',       value: 'NGUYEN VAN A', required: true,  description: 'Merchant Name (UPPERCASE ASCII, no diacritics)' },
-  { tag: '60',       value: 'HA NOI',       required: true,  description: 'Merchant City (ASCII)' },
-  { tag: '62 › 08',  value: 'Chuyen tien', required: false, description: 'Bill number / payment description' },
+  { tag: '60',       value: 'Vietnam',      required: true,  description: 'Merchant City (ASCII)' },
+  { tag: '62 › 08',  value: 'Thanh toan',  required: false, description: 'Bill number / payment description' },
   { tag: '63',       value: 'XXXX',         required: true,  description: 'CRC16-CCITT checksum (4 hex chars)' },
 ];
 
@@ -234,21 +236,23 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
               <p>{sectionMap['payload-emv'].content}</p>
             </Prose>
             <pre className="bg-slate-900 text-emerald-400 text-sm font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4">
-{`000201          ← Payload Format Indicator
-010211          ← Point of Initiation: 11 (static)
-38[len]         ← NAPAS Merchant Account (ID 38, not 26!)
-  0010A000000727  ← NAPAS AID
-  01[len]970436   ← Bank BIN (Vietcombank)
-  02[len]1234567890 ← Account Number
-5204[mcc]       ← Merchant Category Code
-5303704         ← Currency: VND (704)
-5406150000      ← Amount: 150,000 VND
-5802VN          ← Country Code
-5913NGUYEN VAN A ← Merchant Name (UPPERCASE ASCII)
-6010HA NOI      ← Merchant City
-6233            ← Additional Data
-  08[len]NOTE   ← Bill number / description
-6304XXXX        ← CRC16-CCITT checksum`}
+{`000201                ← Payload Format Indicator
+010212                ← Point of Initiation: 12 (amount included)
+3857                  ← NAPAS Merchant Account (ID 38, not 26!)
+  0010A000000727      ← NAPAS AID
+  0127                ← Beneficiary organisation
+    0006970436        ← Bank BIN (Vietcombank)
+    01130011004123456 ← Account number
+  0208QRIBFTTA        ← Service code (transfer to account)
+52040000              ← Merchant Category Code
+5303704               ← Currency: VND (704)
+5406150000            ← Amount: 150,000 VND
+5802VN                ← Country Code
+5912NGUYEN VAN A      ← Account name (UPPERCASE ASCII)
+6007Vietnam           ← City
+6214                  ← Additional Data
+  0810Thanh toan      ← Description
+63040B5E              ← CRC16-CCITT checksum`}
             </pre>
             <div className="overflow-x-auto rounded-2xl border border-slate-200">
               <table className="min-w-full text-sm">

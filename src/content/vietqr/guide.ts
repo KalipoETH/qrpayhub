@@ -22,13 +22,13 @@ export const vietqrGuideContent: LocalizedContent<GuideContent> = {
         id: 'bank-bin-system',
         heading: 'Bank BIN System – Finding Your Bank\'s Code',
         content:
-          'A BIN (Bank Identification Number) is a 6-digit code uniquely assigned by NAPAS to each member bank. It is the primary routing identifier in VietQR — the recipient\'s bank app looks up the BIN to determine which institution to route the transfer to, without needing bilateral agreements between every pair of banks. The BIN is encoded in tag 01 within the NAPAS merchant account field (field ID 38) of the EMV payload. Major Vietnamese bank BINs: Vietcombank (970436), BIDV (970418), Agribank (970405), Vietinbank (970415), Techcombank (970407), MB Bank (970422), VPBank (970432), TPBank (970423), Sacombank (970403), ACB (970416), HDBank (970437).',
+          'A BIN (Bank Identification Number) is a 6-digit code uniquely assigned by NAPAS to each member bank. It is the primary routing identifier in VietQR — the recipient\'s bank app looks up the BIN to determine which institution to route the transfer to, without needing bilateral agreements between every pair of banks. The BIN is encoded in the beneficiary template (sub-tag 01 › 00) within the NAPAS merchant account field (field ID 38) of the EMV payload. Major Vietnamese bank BINs: Vietcombank (970436), BIDV (970418), Agribank (970405), Vietinbank (970415), Techcombank (970407), MB Bank (970422), VPBank (970432), TPBank (970423), Sacombank (970403), ACB (970416), HDBank (970437).',
       },
       {
         id: 'payload-emv',
         heading: 'The VietQR EMV Payload (Tag ID 38 – not ID 26!)',
         content:
-          'VietQR is built on the EMV QR Code Merchant Presented Mode specification, but with a critical distinction: NAPAS uses field ID 38 for the merchant account information, whereas most other standards (PromptPay, PayNow, DuitNow) use ID 26. Any VietQR parser must look for the NAPAS AID A000000727 in tag 38, not tag 26. Within tag 38: sub-tag 00 holds the NAPAS Application ID (A000000727), sub-tag 01 holds the Bank BIN (6 digits), sub-tag 02 holds the account number. Tag 53 contains 704 (VND currency code). VND amounts are whole numbers — no decimals, as VND has no subdivisions.',
+          'VietQR is built on the EMV QR Code Merchant Presented Mode specification, but with a critical distinction: NAPAS uses field ID 38 for the merchant account information, whereas most other standards (PromptPay, PayNow, DuitNow) use ID 26. Any VietQR parser must look for the NAPAS AID A000000727 in tag 38, not tag 26. Within tag 38: sub-tag 00 holds the NAPAS Application ID (A000000727); sub-tag 01 is a nested beneficiary template whose sub-tag 00 is the Bank BIN (6 digits) and sub-tag 01 the account number; sub-tag 02 holds the service code QRIBFTTA (transfer to an account). Tag 53 contains 704 (VND currency code). VND amounts are whole numbers — no decimals, as VND has no subdivisions.',
       },
       {
         id: 'account-name-rules',
@@ -77,13 +77,13 @@ export const vietqrGuideContent: LocalizedContent<GuideContent> = {
         id: 'bank-bin-system',
         heading: 'Das Bank-BIN-System',
         content:
-          'Ein BIN (Bank Identification Number) ist ein 6-stelliger Code, der von NAPAS jedem Mitgliedsinstitut eindeutig zugewiesen wird. Er ist der primäre Routing-Identifier in VietQR – die Banking-App des Empfängers sucht den BIN, um zu bestimmen, an welches Institut die Überweisung weiterzuleiten ist, ohne bilaterale Vereinbarungen zwischen jedem Bankenpaar zu benötigen. Der BIN wird in Sub-Tag 01 des NAPAS-Händlerkonto-Felds (Feld-ID 38) des EMV-Payloads kodiert. Wichtige vietnamesische Bank-BINs: Vietcombank (970436), BIDV (970418), Agribank (970405), Vietinbank (970415), Techcombank (970407), MB Bank (970422), VPBank (970432), TPBank (970423), Sacombank (970403), ACB (970416), HDBank (970437).',
+          'Ein BIN (Bank Identification Number) ist ein 6-stelliger Code, der von NAPAS jedem Mitgliedsinstitut eindeutig zugewiesen wird. Er ist der primäre Routing-Identifier in VietQR – die Banking-App des Empfängers sucht den BIN, um zu bestimmen, an welches Institut die Überweisung weiterzuleiten ist, ohne bilaterale Vereinbarungen zwischen jedem Bankenpaar zu benötigen. Der BIN wird im Empfänger-Template (Sub-Tag 01 › 00) des NAPAS-Händlerkonto-Felds (Feld-ID 38) des EMV-Payloads kodiert. Wichtige vietnamesische Bank-BINs: Vietcombank (970436), BIDV (970418), Agribank (970405), Vietinbank (970415), Techcombank (970407), MB Bank (970422), VPBank (970432), TPBank (970423), Sacombank (970403), ACB (970416), HDBank (970437).',
       },
       {
         id: 'payload-emv',
         heading: 'Der VietQR EMV-Payload (Tag ID 38 – nicht ID 26!)',
         content:
-          'VietQR basiert auf der EMV QR Code Merchant Presented Mode-Spezifikation, mit einem entscheidenden Unterschied: NAPAS verwendet Feld-ID 38 für die Händlerkonoinformationen, während die meisten anderen Standards (PromptPay, PayNow, DuitNow) ID 26 verwenden. Jeder VietQR-Parser muss nach der NAPAS-AID A000000727 in Tag 38 suchen, nicht in Tag 26. Innerhalb von Tag 38: Sub-Tag 00 enthält die NAPAS-Anwendungs-ID (A000000727), Sub-Tag 01 den Bank-BIN (6 Stellen), Sub-Tag 02 die Kontonummer. Tag 53 enthält 704 (VND-Währungscode). VND-Beträge sind ganze Zahlen – keine Dezimalstellen, da VND keine Untereinheiten hat.',
+          'VietQR basiert auf der EMV QR Code Merchant Presented Mode-Spezifikation, mit einem entscheidenden Unterschied: NAPAS verwendet Feld-ID 38 für die Händlerkonoinformationen, während die meisten anderen Standards (PromptPay, PayNow, DuitNow) ID 26 verwenden. Jeder VietQR-Parser muss nach der NAPAS-AID A000000727 in Tag 38 suchen, nicht in Tag 26. Innerhalb von Tag 38: Sub-Tag 00 enthält die NAPAS-Anwendungs-ID (A000000727); Sub-Tag 01 ist ein verschachteltes Empfänger-Template, dessen Sub-Tag 00 den Bank-BIN (6 Stellen) und Sub-Tag 01 die Kontonummer enthält; Sub-Tag 02 enthält den Service-Code QRIBFTTA (Überweisung auf ein Konto). Tag 53 enthält 704 (VND-Währungscode). VND-Beträge sind ganze Zahlen – keine Dezimalstellen, da VND keine Untereinheiten hat.',
       },
       {
         id: 'account-name-rules',

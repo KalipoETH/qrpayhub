@@ -213,11 +213,11 @@ const VIETNAM_GUIDES: SubPage[] = [
   { icon: '🇻🇳', title: 'Vietnam Hub',                      description: 'Start here — everything about paying in Vietnam',  href: '/guides/vietnam' },
   { icon: '📖', title: 'How to Use VietQR',                description: 'Scan to transfer, receive with your own QR',       href: '/guides/vietnam/how-to-use-vietqr' },
   { icon: '🌍', title: 'Vietnam Tourist Payment Guide',    description: 'The honest guide for visitors',                    href: '/guides/vietnam/vietnam-tourist-payment-guide' },
-  { icon: '📱', title: 'VietQR Explained',                 description: 'The NAPAS QR standard',                            href: '/guides/vietnam/vietqr-explained',          comingSoon: true },
-  { icon: '👛', title: 'MoMo & ZaloPay for Tourists',      description: 'What the big e-wallets mean for visitors',         href: '/guides/vietnam/momo-zalopay-for-tourists', comingSoon: true },
-  { icon: '🤳', title: 'VietQR for Foreigners',            description: 'Bank accounts, requirements and alternatives',     href: '/guides/vietnam/vietqr-for-foreigners',     comingSoon: true },
-  { icon: '✈️', title: 'Cashless Travel',                  description: 'Going (more) cash-free in Vietnam',                href: '/guides/vietnam/cashless-travel-vietnam',   comingSoon: true },
-  { icon: '📷', title: 'Scan a VietQR Code',               description: 'Scan and pay step by step',                        href: '/guides/vietnam/scan-vietqr-code',          comingSoon: true },
+  { icon: '📱', title: 'VietQR Explained',                 description: 'The NAPAS QR standard',                            href: '/guides/vietnam/vietqr-explained' },
+  { icon: '👛', title: 'MoMo & ZaloPay for Tourists',      description: 'What the big e-wallets mean for visitors',         href: '/guides/vietnam/momo-zalopay-for-tourists' },
+  { icon: '🤳', title: 'VietQR for Foreigners',            description: 'Bank accounts, requirements and alternatives',     href: '/guides/vietnam/vietqr-for-foreigners' },
+  { icon: '✈️', title: 'Cashless Travel',                  description: 'Going (more) cash-free in Vietnam',                href: '/guides/vietnam/cashless-travel-vietnam' },
+  { icon: '📷', title: 'Scan a VietQR Code',               description: 'Scan and pay step by step',                        href: '/guides/vietnam/scan-vietqr-code' },
 ];
 
 const VIETNAM_GUIDES_DE: SubPage[] = [
@@ -394,7 +394,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         <SubPageGrid pages={philippinesGuides} />
       </section>
 
-      {/* Vietnam — in progress (hub + 2 live, 5 coming soon) */}
+      {/* Vietnam — live */}
       <section className="space-y-5">
         <div className="flex items-center gap-2">
           <Flag code="vn" className="text-2xl" />

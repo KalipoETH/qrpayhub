@@ -58,29 +58,40 @@ export function normalizeVietQRAccountName(name: string): string {
  * Field reference:
  *   ID 00 – Payload Format Indicator ("01")
  *   ID 01 – Point of Initiation Method ("11" static | "12" dynamic)
- *   ID 38 – VietQR Merchant Account Information (NAPAS AID: A000000727)
+ *   ID 38 – VietQR Merchant Account Information
+ *     ID 00 – NAPAS AID: A000000727
+ *     ID 01 – Beneficiary organisation: 00 = bank BIN, 01 = account number
+ *     ID 02 – Service code: QRIBFTTA (transfer to account)
  *   ID 52 – Merchant Category Code ("0000")
  *   ID 53 – Transaction Currency ("704" = VND)
  *   ID 54 – Transaction Amount (optional, no decimal places — VND is indivisible)
  *   ID 58 – Country Code ("VN")
  *   ID 59 – Account Name (max 50 chars, uppercase ASCII — diacritics stripped)
  *   ID 60 – Merchant City ("Vietnam")
- *   ID 62 – Additional Data Field Template (sub-ID 08: description)
+ *   ID 62 – Additional Data Field Template (sub-ID 08: description; omitted if empty)
  *   ID 63 – CRC16-CCITT checksum
  */
 export function generateVietQRPayload(data: VietQRData): string {
   const accountName = normalizeVietQRAccountName(data.accountName.trim()).slice(0, 50);
   const isDynamic   = data.amount !== undefined && data.amount > 0;
 
-  // ID 38 – VietQR Merchant Account Information
+  // ID 38 – VietQR Merchant Account Information (NAPAS layout)
+  //   00 – GUID / AID "A000000727"
+  //   01 – Beneficiary organisation (nested template)
+  //          00 – Acquirer ID = bank BIN
+  //          01 – Consumer ID = account number
+  //   02 – Service code "QRIBFTTA" (interbank fund transfer to account)
+  const beneficiaryOrg =
+    buildTLV('00', data.bankBin.trim()) +
+    buildTLV('01', data.accountNumber.trim());
   const mchAcct =
     buildTLV('00', 'A000000727') +
-    buildTLV('01', data.bankBin.trim()) +
-    buildTLV('02', data.accountNumber.trim());
+    buildTLV('01', beneficiaryOrg) +
+    buildTLV('02', 'QRIBFTTA');
 
   // ID 62 – Additional Data Field Template
+  // Omitted entirely when there is no description (no zero-length data objects).
   const descLabel = (data.description?.trim() ?? '').slice(0, 50);
-  const addlData  = buildTLV('08', descLabel);
 
   const parts: string[] = [
     buildTLV('00', '01'),
@@ -99,8 +110,11 @@ export function generateVietQRPayload(data: VietQRData): string {
     buildTLV('58', 'VN'),
     buildTLV('59', accountName),
     buildTLV('60', 'Vietnam'),
-    buildTLV('62', addlData),
   );
+
+  if (descLabel) {
+    parts.push(buildTLV('62', buildTLV('08', descLabel)));
+  }
 
   const payloadBeforeCRC = parts.join('') + '6304';
   const crc = crc16CCITT(payloadBeforeCRC);

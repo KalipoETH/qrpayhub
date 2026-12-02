@@ -14,7 +14,8 @@ Tourist payment guides: Thailand (PromptPay), Indonesia (QRIS),
 India (UPI), Brazil (PIX), Singapore (PayNow/SGQR),
 Malaysia (DuitNow/Touch 'n Go),
 Mexico (cards/Mercado Pago/CoDi),
-Philippines (QR Ph/GCash/Maya) – https://www.qrpayhub.com/en/guides
+Philippines (QR Ph/GCash/Maya),
+Vietnam (VietQR/MoMo) – https://www.qrpayhub.com/en/guides
 
 Languages: English, German.
 Operator: Kaleb Jahnke, Germany.

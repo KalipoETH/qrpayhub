@@ -66,11 +66,11 @@ function Flag({ code, className = '' }: { code: string; className?: string }) {
 const SUB_PAGES: SubPage[] = [
   { icon: '📖', title: 'How to Use VietQR',              description: 'Scan to transfer, receive with your own QR',   href: '/guides/vietnam/how-to-use-vietqr' },
   { icon: '🌍', title: 'Vietnam Tourist Payment Guide',  description: 'The honest guide for international visitors',  href: '/guides/vietnam/vietnam-tourist-payment-guide' },
-  { icon: '📱', title: 'VietQR Explained',               description: 'How the NAPAS QR standard works',              href: '/guides/vietnam/vietqr-explained',          comingSoon: true },
-  { icon: '👛', title: 'MoMo & ZaloPay for Tourists',    description: 'What the big e-wallets mean for visitors',     href: '/guides/vietnam/momo-zalopay-for-tourists', comingSoon: true },
-  { icon: '🤳', title: 'VietQR for Foreigners',          description: 'Bank accounts, requirements and alternatives', href: '/guides/vietnam/vietqr-for-foreigners',     comingSoon: true },
-  { icon: '✈️', title: 'Cashless Travel Vietnam',        description: 'From Hanoi to the Mekong with less cash',      href: '/guides/vietnam/cashless-travel-vietnam',   comingSoon: true },
-  { icon: '📷', title: 'Scan a VietQR Code',             description: 'Scan and pay step by step',                    href: '/guides/vietnam/scan-vietqr-code',          comingSoon: true },
+  { icon: '📱', title: 'VietQR Explained',               description: 'How the NAPAS QR standard works',              href: '/guides/vietnam/vietqr-explained' },
+  { icon: '👛', title: 'MoMo & ZaloPay for Tourists',    description: 'What the big e-wallets mean for visitors',     href: '/guides/vietnam/momo-zalopay-for-tourists' },
+  { icon: '🤳', title: 'VietQR for Foreigners',          description: 'Bank accounts, requirements and alternatives', href: '/guides/vietnam/vietqr-for-foreigners' },
+  { icon: '✈️', title: 'Cashless Travel Vietnam',        description: 'From Hanoi to the Mekong with less cash',      href: '/guides/vietnam/cashless-travel-vietnam' },
+  { icon: '📷', title: 'Scan a VietQR Code',             description: 'Scan and pay step by step',                    href: '/guides/vietnam/scan-vietqr-code' },
 ];
 
 const SUB_PAGES_DE: SubPage[] = [

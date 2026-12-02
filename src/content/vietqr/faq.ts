@@ -19,7 +19,7 @@ export const vietqrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is a Bank BIN in VietQR?',
         answer:
-          "BIN (Bank Identification Number) is a 6-digit code that identifies the bank in VietQR. For example: 970436 = Vietcombank, 970418 = BIDV, 970405 = Agribank. The BIN is the first 6 digits of the VietQR payload's merchant account field.",
+          "BIN (Bank Identification Number) is a 6-digit code that identifies the bank in VietQR. For example: 970436 = Vietcombank, 970418 = BIDV, 970405 = Agribank. In the payload, the BIN sits inside the merchant account field (tag 38), in the nested beneficiary template right before the account number.",
       },
       {
         question: 'Which banks support VietQR?',
@@ -54,7 +54,7 @@ export const vietqrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'How does the VietQR payload work technically?',
         answer:
-          'VietQR uses EMV QR format with NAPAS AID "A000000727" in tag ID 38 (not ID 26 like other standards). The payload contains the bank BIN (tag 01) and account number (tag 02) within the merchant account field, plus CRC16 checksum.',
+          'VietQR uses EMV QR format with NAPAS AID "A000000727" in tag ID 38 (not ID 26 like other standards). Inside tag 38, sub-tag 01 is a nested template holding the bank BIN (01 › 00) and the account number (01 › 01), and sub-tag 02 holds the service code QRIBFTTA. The payload ends with a CRC16 checksum.',
       },
       {
         question: 'What is NAPAS and its role in VietQR?',
@@ -151,7 +151,7 @@ export const vietqrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Was ist ein Bank-BIN in VietQR?',
         answer:
-          'BIN (Bank Identification Number) ist ein 6-stelliger Code, der die Bank in VietQR identifiziert. Beispiele: 970436 = Vietcombank, 970418 = BIDV, 970405 = Agribank. Der BIN ist die ersten 6 Stellen des Händlerkonto-Felds im VietQR-Payload.',
+          'BIN (Bank Identification Number) ist ein 6-stelliger Code, der die Bank in VietQR identifiziert. Beispiele: 970436 = Vietcombank, 970418 = BIDV, 970405 = Agribank. Im Payload steht der BIN im Händlerkonto-Feld (Tag 38), im verschachtelten Empfänger-Template direkt vor der Kontonummer.',
       },
       {
         question: 'Welche Banken unterstützen VietQR?',
@@ -186,7 +186,7 @@ export const vietqrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Wie funktioniert der VietQR-Payload technisch?',
         answer:
-          'VietQR verwendet das EMV QR-Format mit NAPAS-AID „A000000727" in Tag-ID 38 (nicht ID 26 wie andere Standards). Der Payload enthält den Bank-BIN (Tag 01) und die Kontonummer (Tag 02) im Händlerkonto-Feld, plus CRC16-Prüfsumme.',
+          'VietQR verwendet das EMV QR-Format mit NAPAS-AID „A000000727" in Tag-ID 38 (nicht ID 26 wie andere Standards). In Tag 38 ist Sub-Tag 01 ein verschachteltes Template mit dem Bank-BIN (01 › 00) und der Kontonummer (01 › 01), Sub-Tag 02 enthält den Service-Code QRIBFTTA. Am Ende steht eine CRC16-Prüfsumme.',
       },
       {
         question: 'Was ist NAPAS und welche Rolle spielt es bei VietQR?',
