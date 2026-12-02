@@ -111,7 +111,8 @@ function PageContent() {
           <strong>SPEI</strong>, Mexico&apos;s 24/7 real-time interbank network.
           CLABE numbers are validated using the official Banxico weighted checksum algorithm.
           Compatible with BBVA México, Santander MX, Banorte, HSBC México, Citibanamex, Mercado Pago MX
-          and any other CoDi-enabled banking app.
+          and any other CoDi-enabled banking app. Note: the payer needs a Mexican bank account, and
+          everyday CoDi adoption is limited — many customers still pay by card, cash or Mercado Pago.
         </p>
       </div>
 

@@ -72,9 +72,9 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
           "The Concepto (concept/description) is a required 1–35 character text field describing the purpose of the payment (e.g., 'Pago factura 001', 'Servicio mensual'). It appears in the payer's SPEI transfer record.",
       },
       {
-        question: 'What replaced CoDi payments in everyday use?',
+        question: 'What do Mexicans use instead of CoDi day to day?',
         answer:
-          "While CoDi remains the official Banxico standard, DiMo (Dinero Móvil) was launched by Banxico in 2023 as a complementary system allowing transfers using phone numbers as proxies, similar to PIX in Brazil. CoDi and DiMo coexist in Mexico's payment ecosystem.",
+          "CoDi remains the official Banxico QR standard, but its everyday adoption has stayed limited. In practice, most payments in Mexico are made by card, cash or Mercado Pago. For person-to-person transfers, Banxico launched DiMo (Dinero Móvil) in 2023, which uses phone numbers as proxies, similar to PIX in Brazil. CoDi and DiMo coexist in Mexico's payment ecosystem.",
       },
       {
         question: 'What is DiMo and how does it relate to CoDi?',
@@ -94,17 +94,17 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Can tourists use CoDi in Mexico?',
         answer:
-          'CoDi requires a Mexican bank account enrolled in SPEI. Foreign tourists cannot use CoDi directly. However, Mercado Pago México and other fintech wallets allow foreign cards to be used for payments at merchants, processing through different infrastructure.',
+          'CoDi requires a Mexican bank account enrolled in SPEI. Foreign tourists cannot use CoDi directly. Tourists pay with contactless cards (accepted almost everywhere in cities and tourist areas), Mercado Pago (foreign-card acceptance varies — check current eligibility) and cash for street food and markets.',
       },
       {
         question: 'What is the adoption rate of CoDi in Mexico?',
         answer:
-          'CoDi adoption has been slower than anticipated. As of 2025, approximately 40 million Mexicans have CoDi-enabled accounts, but transaction volumes remain lower than targets. DiMo and Mercado Pago QR have captured significant market share in digital payments.',
+          'CoDi adoption has been much slower than anticipated. As of 2025, roughly 40 million CoDi-enabled accounts are registered — that counts enrolled accounts, not active users, and actual transaction volumes have stayed low. Cards, cash and Mercado Pago dominate everyday payments, and DiMo is growing for phone-number transfers.',
       },
       {
         question: 'How does Mercado Pago QR relate to CoDi?',
         answer:
-          "Mercado Pago is Latin America's largest fintech, with its own QR payment system widely used in Mexico. Mercado Pago QR is separate from CoDi but serves similar use cases. Many Mexican merchants accept both Mercado Pago QR and CoDi.",
+          "Mercado Pago is Latin America's largest fintech, with its own QR payment system widely used in Mexico. Mercado Pago QR is separate from CoDi but serves similar use cases — and at Mexican merchants it is far more commonly seen than CoDi.",
       },
       {
         question: 'Is there an API for CoDi QR generation?',
@@ -124,7 +124,7 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is the future of CoDi?',
         answer:
-          "Banxico continues to develop CoDi alongside DiMo. Future plans include cross-border QR payment linkages with other Latin American countries, particularly as Brazil's PIX has shown the potential for instant payment systems in the region.",
+          "Banxico continues to develop CoDi alongside DiMo. Whether CoDi gains wider everyday adoption remains to be seen. There is currently no cross-border QR linkage that lets foreign visitors pay CoDi codes with their home apps.",
       },
       {
         question: 'How secure is CoDi?',
@@ -204,9 +204,9 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
           'Das Concepto (Konzept/Beschreibung) ist ein erforderliches 1–35-Zeichen-Textfeld, das den Zahlungszweck beschreibt (z.B. „Pago factura 001", „Servicio mensual"). Es erscheint im SPEI-Überweisungsdatensatz des Zahlenden.',
       },
       {
-        question: 'Was ersetzte CoDi-Zahlungen im Alltag?',
+        question: 'Was nutzen Mexikaner im Alltag statt CoDi?',
         answer:
-          'Während CoDi der offizielle Banxico-Standard bleibt, startete Banxico 2023 DiMo (Dinero Móvil) als ergänzendes System, das Überweisungen über Telefonnummern als Proxys ermöglicht, ähnlich wie PIX in Brasilien. CoDi und DiMo koexistieren in Mexikos Zahlungsökosystem.',
+          'CoDi bleibt der offizielle QR-Standard der Banxico, die Nutzung im Alltag ist aber begrenzt geblieben. In der Praxis wird in Mexiko meist mit Karte, Bargeld oder Mercado Pago bezahlt. Für Überweisungen zwischen Personen startete Banxico 2023 DiMo (Dinero Móvil), das Telefonnummern als Proxys nutzt, ähnlich wie PIX in Brasilien. CoDi und DiMo koexistieren in Mexikos Zahlungsökosystem.',
       },
       {
         question: 'Was ist DiMo und wie verhält es sich zu CoDi?',
@@ -226,17 +226,17 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Können Touristen CoDi in Mexiko nutzen?',
         answer:
-          'CoDi erfordert ein in SPEI registriertes mexikanisches Bankkonto. Ausländische Touristen können CoDi nicht direkt nutzen. Jedoch ermöglichen Mercado Pago México und andere Fintech-Wallets die Verwendung ausländischer Karten für Zahlungen bei Händlern über eine andere Infrastruktur.',
+          'CoDi erfordert ein in SPEI registriertes mexikanisches Bankkonto. Ausländische Touristen können CoDi nicht direkt nutzen. Touristen bezahlen mit kontaktlosen Karten (in Städten und Urlaubsregionen fast überall akzeptiert), mit Mercado Pago (Akzeptanz ausländischer Karten variiert — aktuelle Voraussetzungen prüfen) und bar an Straßenständen und auf Märkten.',
       },
       {
         question: 'Wie hoch ist die CoDi-Adoption in Mexiko?',
         answer:
-          'CoDi-Adoption verlief langsamer als erwartet. Stand 2025 haben etwa 40 Millionen Mexikaner CoDi-fähige Konten, aber das Transaktionsvolumen bleibt unter den Zielen. DiMo und Mercado Pago QR haben erhebliche Marktanteile im digitalen Zahlungsverkehr gewonnen.',
+          'CoDis Adoption verlief deutlich langsamer als erwartet. Stand 2025 sind rund 40 Millionen CoDi-fähige Konten registriert — das zählt angemeldete Konten, nicht aktive Nutzer, und das tatsächliche Transaktionsvolumen ist gering geblieben. Im Alltag dominieren Karten, Bargeld und Mercado Pago, und DiMo wächst bei Überweisungen per Telefonnummer.',
       },
       {
         question: 'Wie verhält sich Mercado Pago QR zu CoDi?',
         answer:
-          'Mercado Pago ist Lateinamerikas größtes Fintech mit einem eigenen, in Mexiko weit verbreiteten QR-Zahlungssystem. Mercado Pago QR ist von CoDi getrennt, bedient aber ähnliche Anwendungsfälle. Viele mexikanische Händler akzeptieren sowohl Mercado Pago QR als auch CoDi.',
+          'Mercado Pago ist Lateinamerikas größtes Fintech mit einem eigenen, in Mexiko weit verbreiteten QR-Zahlungssystem. Mercado Pago QR ist von CoDi getrennt, bedient aber ähnliche Anwendungsfälle — und ist bei mexikanischen Händlern deutlich häufiger zu sehen als CoDi.',
       },
       {
         question: 'Gibt es eine API zur CoDi QR-Generierung?',
@@ -256,7 +256,7 @@ export const codiFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Was ist die Zukunft von CoDi?',
         answer:
-          'Banxico entwickelt CoDi zusammen mit DiMo weiter. Zukunftspläne umfassen grenzüberschreitende QR-Zahlungsverbindungen mit anderen lateinamerikanischen Ländern, insbesondere da Brasiliens PIX das Potenzial von Sofortzahlungssystemen in der Region gezeigt hat.',
+          'Banxico entwickelt CoDi zusammen mit DiMo weiter. Ob CoDi eine breitere Alltagsnutzung erreicht, bleibt abzuwarten. Derzeit gibt es keine grenzüberschreitende QR-Verbindung, mit der ausländische Besucher CoDi-Codes mit ihrer heimischen App bezahlen könnten.',
       },
       {
         question: 'Wie sicher ist CoDi?',

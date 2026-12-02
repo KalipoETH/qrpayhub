@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 }
 
 const QUICK_FACTS = [
-  { icon: '👥', value: '9 Mio.', label: 'Active Users' },
+  { icon: '🌍', value: 'CH + LI', label: 'Coverage' },
   { icon: '🏦', value: 'All', label: 'Swiss Banks' },
   { icon: '💱', value: 'CHF + EUR', label: 'Currencies' },
   { icon: '📅', value: 'Since 2020', label: 'Established' },

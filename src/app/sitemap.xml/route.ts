@@ -145,6 +145,11 @@ const PAGES: PageDef[] = [
   { path: '/guides/malaysia/cashless-travel-malaysia',      priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/malaysia/touch-n-go-guide',              priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/malaysia/scan-duitnow-qr',               priority: 0.7, changeFreq: 'monthly' },
+
+  // Travel Guides — Mexico (Phase 7 – in progress)
+  { path: '/guides/mexico',                                 priority: 0.8, changeFreq: 'weekly' },
+  { path: '/guides/mexico/how-to-pay-in-mexico',            priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/mexico/mexico-tourist-payment-guide',    priority: 0.7, changeFreq: 'monthly' },
 ];
 
 export async function GET() {

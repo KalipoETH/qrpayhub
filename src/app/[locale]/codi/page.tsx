@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 }
 
 const QUICK_FACTS = [
-  { icon: '👥', value: '40M+',     label: 'Active Users' },
+  { icon: '🏛️', value: 'Banxico',  label: 'Official Standard' },
   { icon: '🏦', value: 'All MX',   label: 'Banks' },
   { icon: '⚡', value: 'MXN Instant', label: 'via SPEI' },
   { icon: '📅', value: 'Since 2019', label: 'Established' },
@@ -98,8 +98,9 @@ function PageContent() {
           CoDi – Mexico&apos;s Digital Payment System
         </h1>
         <p className="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto">
-          40 million Mexicans use CoDi for instant SPEI transfers — every major bank from BBVA
-          to Banorte supports it, 24/7, free of charge for consumers.
+          The official QR payment system launched by Banxico in 2019, built on SPEI. Available
+          in the banking apps of millions of Mexican accounts — though everyday adoption has
+          stayed limited.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -144,8 +145,8 @@ function PageContent() {
             <strong>Banxico (Banco de México)</strong>, the country&apos;s central bank. Launched in
             September 2019, CoDi was designed to extend the reach of{' '}
             <strong>SPEI</strong> (Sistema de Pagos Electrónicos Interbancarios) — Mexico&apos;s
-            established interbank electronic payment infrastructure — to everyday QR-code
-            transactions at the point of sale and online.
+            established interbank electronic payment infrastructure — to QR-code transactions
+            at the point of sale and online.
           </p>
           <p>
             SPEI has been Mexico&apos;s backbone for electronic bank transfers since 2004. It
@@ -165,28 +166,34 @@ function PageContent() {
             registered mobile phone number.
           </p>
           <p>
-            <strong>Who uses CoDi?</strong>
+            <strong>Who CoDi is designed for:</strong>
           </p>
           <ul className="list-disc pl-6 space-y-1">
             <li>
-              <strong>Retail merchants and restaurants</strong> accept CoDi as a no-terminal
+              <strong>Retail merchants and restaurants</strong> can accept CoDi as a no-terminal
               alternative to card payments — zero per-transaction fee for consumer payments,
               no card reader hardware required.
             </li>
             <li>
-              <strong>Small businesses and freelancers</strong> share CoDi QR codes on invoices
-              and WhatsApp to collect payments instantly from clients at any Mexican bank.
+              <strong>Small businesses and freelancers</strong> can share CoDi QR codes on
+              invoices and WhatsApp to collect payments from clients at any Mexican bank.
             </li>
             <li>
-              <strong>Online marketplaces</strong> integrate CoDi as a payment option for
-              customers who prefer bank transfers over cards.
+              <strong>Online merchants</strong> can offer CoDi as a payment option for customers
+              who prefer bank transfers over cards.
             </li>
             <li>
               <strong>Fintech apps</strong> such as Mercado Pago MX, Spin by OXXO and Cuenca
-              support CoDi alongside their own payment rails, bringing it to millions of users
-              who may not have traditional bank accounts.
+              support CoDi alongside their own payment rails.
             </li>
           </ul>
+          <p>
+            <strong>Adoption reality:</strong> despite broad bank support, everyday use of CoDi
+            has stayed limited. In practice most people in Mexico pay with cards, cash and Mercado
+            Pago, and person-to-person transfers increasingly use DiMo, Banxico&apos;s 2023
+            phone-number system. CoDi remains the official QR standard — useful for invoices and
+            collections from Mexican bank customers.
+          </p>
           <p>
             CoDi is <strong>free for consumers</strong> — Banxico mandated zero-fee retail
             payments to drive adoption. Businesses may incur a small fee depending on their
@@ -209,6 +216,20 @@ function PageContent() {
           CoDi Tools
         </h2>
         <SubPageGrid pages={SUB_PAGES} />
+      </section>
+
+      {/* ── Travel Guide Banner ──────────────────────────────────────────── */}
+      <section className="bg-green-50 border border-green-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-green-800 font-medium text-sm">
+          ✈️ Traveling to Mexico? Read our tourist payment guide →
+        </p>
+        <Link
+          href="/guides/mexico"
+          className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 text-white text-sm font-semibold rounded-xl transition-colors hover:opacity-90"
+          style={{ backgroundColor: '#006847' }}
+        >
+          Mexico Payment Guide →
+        </Link>
       </section>
 
       {/* ── Related Standards ────────────────────────────────────────────── */}

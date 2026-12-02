@@ -165,11 +165,32 @@ const MALAYSIA_GUIDES_DE: SubPage[] = [
   { ...MALAYSIA_GUIDES[7], title: 'DuitNow QR scannen',       description: 'Mit deiner heimischen Banking-App scannen' },
 ];
 
+const MEXICO_GUIDES: SubPage[] = [
+  { icon: '🇲🇽', title: 'Mexico Hub',                    description: 'Start here — everything about paying in Mexico', href: '/guides/mexico' },
+  { icon: '📖', title: 'How to Pay in Mexico',          description: 'Cards, Mercado Pago, CoDi and cash',             href: '/guides/mexico/how-to-pay-in-mexico' },
+  { icon: '🌍', title: 'Mexico Tourist Payment Guide',  description: 'The honest guide for visitors',                  href: '/guides/mexico/mexico-tourist-payment-guide' },
+  { icon: '📱', title: 'CoDi Explained',                description: "Banxico's official QR system",                   href: '/guides/mexico/codi-explained',            comingSoon: true },
+  { icon: '💙', title: 'Mercado Pago for Tourists',     description: 'The most useful app for visitors',               href: '/guides/mexico/mercado-pago-for-tourists', comingSoon: true },
+  { icon: '✈️', title: 'Cashless Travel',               description: 'Going (mostly) cash-free in Mexico',             href: '/guides/mexico/cashless-travel-mexico',    comingSoon: true },
+  { icon: '🏖️', title: 'Cancún & Riviera Maya',         description: 'Paying in Cancún, Playa del Carmen and Tulum',   href: '/guides/mexico/cashless-travel-cancun',    comingSoon: true },
+  { icon: '📷', title: 'Scan a QR Code in Mexico',      description: 'Mercado Pago and CoDi QR step by step',          href: '/guides/mexico/scan-qr-code-mexico',       comingSoon: true },
+];
+
+const MEXICO_GUIDES_DE: SubPage[] = [
+  { ...MEXICO_GUIDES[0], title: 'Mexiko Hub',                   description: 'Hier starten — alles über Bezahlen in Mexiko' },
+  { ...MEXICO_GUIDES[1], title: 'Wie man in Mexiko bezahlt',    description: 'Karten, Mercado Pago, CoDi und Bargeld' },
+  { ...MEXICO_GUIDES[2], title: 'Mexiko Reise-Zahlungsguide',   description: 'Der ehrliche Guide für Besucher' },
+  { ...MEXICO_GUIDES[3], title: 'CoDi erklärt',                 description: 'Das offizielle QR-System der Banxico' },
+  { ...MEXICO_GUIDES[4], title: 'Mercado Pago für Touristen',   description: 'Die nützlichste App für Besucher' },
+  { ...MEXICO_GUIDES[5], title: 'Bargeldlos reisen',            description: '(Fast) bargeldlos durch Mexiko' },
+  { ...MEXICO_GUIDES[6], title: 'Cancún & Riviera Maya',        description: 'Bezahlen in Cancún, Playa del Carmen und Tulum' },
+  { ...MEXICO_GUIDES[7], title: 'QR-Code in Mexiko scannen',    description: 'Mercado-Pago- und CoDi-QR Schritt für Schritt' },
+];
+
 const COMING_SOON = [
   { flag: 'hk', en: 'Hong Kong', de: 'Hongkong' },
   { flag: 'vn', en: 'Vietnam', de: 'Vietnam' },
   { flag: 'ph', en: 'Philippines', de: 'Philippinen' },
-  { flag: 'mx', en: 'Mexico', de: 'Mexiko' },
   { flag: 'eu', en: 'Europe', de: 'Europa' },
   { flag: 'ch', en: 'Switzerland', de: 'Schweiz' },
 ];
@@ -200,6 +221,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
   const brazilGuides    = locale === 'de' ? BRAZIL_GUIDES_DE   : BRAZIL_GUIDES;
   const singaporeGuides = locale === 'de' ? SINGAPORE_GUIDES_DE : SINGAPORE_GUIDES;
   const malaysiaGuides  = locale === 'de' ? MALAYSIA_GUIDES_DE  : MALAYSIA_GUIDES;
+  const mexicoGuides    = locale === 'de' ? MEXICO_GUIDES_DE    : MEXICO_GUIDES;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
@@ -298,6 +320,20 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </span>
         </div>
         <SubPageGrid pages={malaysiaGuides} />
+      </section>
+
+      {/* Mexico — in progress (3 live, 5 coming soon) */}
+      <section className="space-y-5">
+        <div className="flex items-center gap-2">
+          <Flag code="mx" className="text-2xl" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            {locale === 'de' ? 'Mexiko' : 'Mexico'}
+          </h2>
+          <span className="text-xs font-medium bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">
+            Live
+          </span>
+        </div>
+        <SubPageGrid pages={mexicoGuides} />
       </section>
 
       {/* Coming soon */}
