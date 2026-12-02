@@ -125,7 +125,8 @@ function PageContent() {
           </code>{' '}
           (VND — Vietnamese Đồng), and a <strong>CRC16-CCITT</strong> checksum.
           VND has no decimal subdivision — all amounts are whole đồng only.
-          Account names should be entered in <strong>UPPERCASE without Vietnamese diacritics</strong>.
+          Account names are encoded in <strong>UPPERCASE ASCII without Vietnamese diacritics</strong> —
+          the generator removes accents automatically (e.g. &ldquo;Nguyễn Văn A&rdquo; → NGUYEN VAN A).
         </p>
       </div>
     </div>

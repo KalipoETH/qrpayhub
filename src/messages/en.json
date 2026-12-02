@@ -215,7 +215,7 @@
     "bankBinLabel": "Bank BIN",
     "accountNumberLabel": "Account Number",
     "accountNameLabel": "Account Name",
-    "accountNameHelp": "Use UPPERCASE without Vietnamese accents",
+    "accountNameHelp": "Vietnamese accents are removed automatically (e.g. Nguyễn Văn A → NGUYEN VAN A) — use the name as your bank holds it",
     "amountLabel": "Amount (VND)",
     "descriptionLabel": "Payment Description",
     "advancedSettings": "Advanced Settings",

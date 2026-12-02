@@ -215,7 +215,7 @@
     "bankBinLabel": "Bank-BIN",
     "accountNumberLabel": "Kontonummer",
     "accountNameLabel": "Kontoinhaber",
-    "accountNameHelp": "GROSSBUCHSTABEN, ohne vietnamesische Akzente",
+    "accountNameHelp": "Vietnamesische Akzente werden automatisch entfernt (z. B. Nguyễn Văn A → NGUYEN VAN A) — Namen so eingeben, wie ihn deine Bank führt",
     "amountLabel": "Betrag (VND)",
     "descriptionLabel": "Verwendungszweck",
     "advancedSettings": "Erweiterte Einstellungen",

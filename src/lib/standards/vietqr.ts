@@ -31,6 +31,24 @@ function crc16CCITT(data: string): string {
   return crc.toString(16).toUpperCase().padStart(4, '0');
 }
 
+// ── Account name normalisation ────────────────────────────────────────────────
+
+/**
+ * Converts a Vietnamese name to the ASCII uppercase form banks use in VietQR,
+ * e.g. "Nguyễn Văn A" → "NGUYEN VAN A".
+ * NFD splits precomposed letters into base letter + combining marks, which are
+ * then removed. đ/Đ are separate letters (not decomposed by NFD), so they are
+ * mapped explicitly.
+ */
+export function normalizeVietQRAccountName(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toUpperCase();
+}
+
 // ── Payload generator ─────────────────────────────────────────────────────────
 
 /**
@@ -45,13 +63,13 @@ function crc16CCITT(data: string): string {
  *   ID 53 – Transaction Currency ("704" = VND)
  *   ID 54 – Transaction Amount (optional, no decimal places — VND is indivisible)
  *   ID 58 – Country Code ("VN")
- *   ID 59 – Account Name (max 50 chars, uppercase)
+ *   ID 59 – Account Name (max 50 chars, uppercase ASCII — diacritics stripped)
  *   ID 60 – Merchant City ("Vietnam")
  *   ID 62 – Additional Data Field Template (sub-ID 08: description)
  *   ID 63 – CRC16-CCITT checksum
  */
 export function generateVietQRPayload(data: VietQRData): string {
-  const accountName = data.accountName.trim().toUpperCase().slice(0, 50);
+  const accountName = normalizeVietQRAccountName(data.accountName.trim()).slice(0, 50);
   const isDynamic   = data.amount !== undefined && data.amount > 0;
 
   // ID 38 – VietQR Merchant Account Information

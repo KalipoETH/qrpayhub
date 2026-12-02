@@ -165,6 +165,11 @@ const PAGES: PageDef[] = [
   { path: '/guides/philippines/cashless-travel-philippines',         priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/philippines/gcash-vs-maya',                       priority: 0.7, changeFreq: 'monthly' },
   { path: '/guides/philippines/scan-qr-ph-code',                     priority: 0.7, changeFreq: 'monthly' },
+
+  // Travel Guides — Vietnam (Phase 9 – in progress)
+  { path: '/guides/vietnam',                                         priority: 0.8, changeFreq: 'weekly' },
+  { path: '/guides/vietnam/how-to-use-vietqr',                       priority: 0.7, changeFreq: 'monthly' },
+  { path: '/guides/vietnam/vietnam-tourist-payment-guide',           priority: 0.7, changeFreq: 'monthly' },
 ];
 
 export async function GET() {

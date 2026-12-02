@@ -209,9 +209,30 @@ const PHILIPPINES_GUIDES_DE: SubPage[] = [
   { ...PHILIPPINES_GUIDES[7], title: 'QR-Ph-Code scannen',              description: 'Scannen und bezahlen Schritt für Schritt' },
 ];
 
+const VIETNAM_GUIDES: SubPage[] = [
+  { icon: '🇻🇳', title: 'Vietnam Hub',                      description: 'Start here — everything about paying in Vietnam',  href: '/guides/vietnam' },
+  { icon: '📖', title: 'How to Use VietQR',                description: 'Scan to transfer, receive with your own QR',       href: '/guides/vietnam/how-to-use-vietqr' },
+  { icon: '🌍', title: 'Vietnam Tourist Payment Guide',    description: 'The honest guide for visitors',                    href: '/guides/vietnam/vietnam-tourist-payment-guide' },
+  { icon: '📱', title: 'VietQR Explained',                 description: 'The NAPAS QR standard',                            href: '/guides/vietnam/vietqr-explained',          comingSoon: true },
+  { icon: '👛', title: 'MoMo & ZaloPay for Tourists',      description: 'What the big e-wallets mean for visitors',         href: '/guides/vietnam/momo-zalopay-for-tourists', comingSoon: true },
+  { icon: '🤳', title: 'VietQR for Foreigners',            description: 'Bank accounts, requirements and alternatives',     href: '/guides/vietnam/vietqr-for-foreigners',     comingSoon: true },
+  { icon: '✈️', title: 'Cashless Travel',                  description: 'Going (more) cash-free in Vietnam',                href: '/guides/vietnam/cashless-travel-vietnam',   comingSoon: true },
+  { icon: '📷', title: 'Scan a VietQR Code',               description: 'Scan and pay step by step',                        href: '/guides/vietnam/scan-vietqr-code',          comingSoon: true },
+];
+
+const VIETNAM_GUIDES_DE: SubPage[] = [
+  { ...VIETNAM_GUIDES[0], title: 'Vietnam Hub',                  description: 'Hier starten — alles über Bezahlen in Vietnam' },
+  { ...VIETNAM_GUIDES[1], title: 'Wie man VietQR benutzt',       description: 'Scannen und überweisen, mit eigenem QR empfangen' },
+  { ...VIETNAM_GUIDES[2], title: 'Vietnam Reise-Zahlungsguide',  description: 'Der ehrliche Guide für Besucher' },
+  { ...VIETNAM_GUIDES[3], title: 'VietQR erklärt',               description: 'Der NAPAS-QR-Standard' },
+  { ...VIETNAM_GUIDES[4], title: 'MoMo & ZaloPay für Touristen', description: 'Was die großen E-Wallets für Besucher bedeuten' },
+  { ...VIETNAM_GUIDES[5], title: 'VietQR für Ausländer',         description: 'Bankkonto, Voraussetzungen und Alternativen' },
+  { ...VIETNAM_GUIDES[6], title: 'Bargeldlos reisen',            description: '(Mehr) bargeldlos durch Vietnam' },
+  { ...VIETNAM_GUIDES[7], title: 'VietQR-Code scannen',          description: 'Scannen und bezahlen Schritt für Schritt' },
+];
+
 const COMING_SOON = [
   { flag: 'hk', en: 'Hong Kong', de: 'Hongkong' },
-  { flag: 'vn', en: 'Vietnam', de: 'Vietnam' },
   { flag: 'eu', en: 'Europe', de: 'Europa' },
   { flag: 'ch', en: 'Switzerland', de: 'Schweiz' },
 ];
@@ -244,6 +265,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
   const malaysiaGuides  = locale === 'de' ? MALAYSIA_GUIDES_DE  : MALAYSIA_GUIDES;
   const mexicoGuides    = locale === 'de' ? MEXICO_GUIDES_DE    : MEXICO_GUIDES;
   const philippinesGuides = locale === 'de' ? PHILIPPINES_GUIDES_DE : PHILIPPINES_GUIDES;
+  const vietnamGuides   = locale === 'de' ? VIETNAM_GUIDES_DE   : VIETNAM_GUIDES;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
@@ -370,6 +392,18 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </span>
         </div>
         <SubPageGrid pages={philippinesGuides} />
+      </section>
+
+      {/* Vietnam — in progress (hub + 2 live, 5 coming soon) */}
+      <section className="space-y-5">
+        <div className="flex items-center gap-2">
+          <Flag code="vn" className="text-2xl" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Vietnam</h2>
+          <span className="text-xs font-medium bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">
+            Live
+          </span>
+        </div>
+        <SubPageGrid pages={vietnamGuides} />
       </section>
 
       {/* Coming soon */}
