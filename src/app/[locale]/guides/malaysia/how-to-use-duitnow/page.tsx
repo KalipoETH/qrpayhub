@@ -251,8 +251,8 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </div>
           <p className="text-sm text-slate-500">
             {locale === 'de'
-              ? 'Hinweis: Bei Händler-QR-Codes sind Handynummer und Unternehmensregistrierung die gängigen Proxys.'
-              : 'Note: for merchant QR codes, mobile number and business registration are the common proxies.'}
+              ? 'Hinweis: Diese IDs gelten für Überweisungen per ID. Ein DuitNow-QR-Code enthält keine Handy- oder Ausweisnummer, sondern eine Acquirer-ID und eine QR-ID, die die Bank oder das E-Wallet vergibt.'
+              : "Note: these IDs are for transfers by ID. A DuitNow QR code doesn't contain a phone or IC number — it carries an acquirer ID and a QR ID issued by the bank or e-wallet."}
           </p>
         </section>
 
@@ -288,14 +288,19 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* CTA */}
         <div className="rounded-2xl p-6 text-center space-y-3" style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca' }}>
           <p className="font-semibold text-lg" style={{ color: '#991b1b' }}>
-            {locale === 'de' ? 'Bereit, deinen DuitNow-QR-Code zu erstellen?' : 'Ready to generate your DuitNow QR code?'}
+            {locale === 'de' ? 'Einen festen Betrag zu deinem DuitNow QR hinzufügen?' : 'Add a fixed amount to your DuitNow QR?'}
+          </p>
+          <p className="text-sm text-slate-600">
+            {locale === 'de'
+              ? 'Wir erstellen keine DuitNow-QR-Codes von Grund auf — deine Bank oder dein E-Wallet stellt sie aus. Unser Tool fügt deinem vorhandenen Code einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+              : 'We don\'t create DuitNow QR codes from scratch — your bank or e-wallet issues them. Our tool adds a fixed amount to the code you already have. Test with a small amount first.'}
           </p>
           <Link
             href="/duitnow/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#CC0001' }}
           >
-            {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+            {locale === 'de' ? 'Betrag zu deinem DuitNow QR hinzufügen →' : 'Add an amount to your DuitNow QR →'}
           </Link>
         </div>
 

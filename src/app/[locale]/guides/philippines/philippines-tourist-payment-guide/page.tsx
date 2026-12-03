@@ -263,12 +263,17 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           <p className="font-semibold text-lg" style={{ color: '#1e3a8a' }}>
             {de ? 'Bist du Händler auf den Philippinen?' : 'Are you a merchant in the Philippines?'}
           </p>
+          <p className="text-sm text-slate-600">
+            {de
+              ? 'Wir erstellen keine QR-Ph-Codes von Grund auf — deine Bank oder dein E-Wallet stellt sie aus (in GCash oder Maya: „Receive“ / „My QR“). Unser Tool fügt deinem vorhandenen Code einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+              : 'We don\'t create QR Ph codes from scratch — your bank or e-wallet issues them (in GCash or Maya: "Receive" / "My QR"). Our tool adds a fixed amount to the code you already have. Test with a small amount first.'}
+          </p>
           <Link
             href="/qr-ph/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#0038A8' }}
           >
-            {de ? 'QR-Ph-Code erstellen →' : 'Generate QR Ph Code →'}
+            {de ? 'Betrag zu deinem QR Ph hinzufügen →' : 'Add an amount to your QR Ph →'}
           </Link>
         </div>
 

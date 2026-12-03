@@ -340,12 +340,17 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           <p className="font-semibold text-lg" style={{ color: '#991b1b' }}>
             {locale === 'de' ? 'Du willst selbst Zahlungen empfangen?' : 'Want to receive payments yourself?'}
           </p>
+          <p className="text-sm text-slate-600">
+            {locale === 'de'
+              ? 'Wir erstellen keine DuitNow-QR-Codes von Grund auf — deine Bank oder dein E-Wallet stellt sie aus. Unser Tool fügt deinem vorhandenen Code einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+              : 'We don\'t create DuitNow QR codes from scratch — your bank or e-wallet issues them. Our tool adds a fixed amount to the code you already have. Test with a small amount first.'}
+          </p>
           <Link
             href="/duitnow/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#CC0001' }}
           >
-            {locale === 'de' ? 'DuitNow-QR-Code erstellen →' : 'Generate DuitNow QR Code →'}
+            {locale === 'de' ? 'Betrag zu deinem DuitNow QR hinzufügen →' : 'Add an amount to your DuitNow QR →'}
           </Link>
         </div>
 

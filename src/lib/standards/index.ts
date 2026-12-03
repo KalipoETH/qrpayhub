@@ -75,7 +75,7 @@ export const PAYMENT_STANDARDS: PaymentStandard[] = [
   },
   {
     id: 'duitnow',
-    name: 'DuitNow QR',
+    name: 'DuitNow (Amount Converter)',
     countries: ['MY'],
     flag: 'my',
     region: 'asia',
@@ -115,7 +115,7 @@ export const PAYMENT_STANDARDS: PaymentStandard[] = [
   },
   {
     id: 'qr-ph',
-    name: 'QR Ph',
+    name: 'QR Ph (Amount Converter)',
     countries: ['PH'],
     flag: 'ph',
     region: 'asia',

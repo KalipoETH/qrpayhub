@@ -96,8 +96,8 @@ export default function DuitNowFAQPage({ params }: { params: { locale: string } 
             </p>
             <p className="text-sm mt-0.5" style={{ color: '#991b1b' }}>
               {locale === 'de'
-                ? 'Oder bereit für Ihren ersten DuitNow QR-Code?'
-                : 'Or ready to generate your first DuitNow QR Code?'}
+                ? 'Oder einen Betrag zu deinem vorhandenen DuitNow QR hinzufügen?'
+                : 'Or add an amount to the DuitNow QR you already have?'}
             </p>
           </div>
           <Link
@@ -105,7 +105,7 @@ export default function DuitNowFAQPage({ params }: { params: { locale: string } 
             className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-colors"
             style={{ backgroundColor: '#CC0001' }}
           >
-            {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+            {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
           </Link>
         </div>
 
@@ -116,15 +116,15 @@ export default function DuitNowFAQPage({ params }: { params: { locale: string } 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <RelatedToolCard
               icon="⚡"
-              name="DuitNow Generator"
+              name={locale === 'de' ? 'DuitNow-QR-Betrag einfügen' : 'DuitNow QR Amount Converter'}
               url="/duitnow/generator"
               description={
                 locale === 'de'
-                  ? "DuitNow QR-Codes sofort erstellen – funktioniert mit Maybank, CIMB, Touch 'n Go, Boost und allen DuitNow-Apps. Kostenlos, ohne Registrierung."
-                  : "Generate DuitNow QR codes instantly — works with Maybank, CIMB, Touch 'n Go, Boost and all DuitNow-enabled apps. Free, no registration."
+                  ? 'Füge deinem vorhandenen statischen DuitNow QR einen festen Betrag hinzu — Payload einfügen oder Foto hochladen, Verarbeitung im Browser.'
+                  : 'Add a fixed amount to your existing static DuitNow QR — paste the payload or upload a photo, processed in your browser.'
               }
               badge="Free"
-              visitLabel={locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              visitLabel={locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
               external={false}
             />
             <RelatedToolCard

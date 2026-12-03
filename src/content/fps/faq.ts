@@ -62,14 +62,14 @@ export const fpsFAQContent: LocalizedContent<FAQContent> = {
           "FPS can process CNY transactions directly within Hong Kong. This is used for cross-border payments with Mainland China and for CNY-denominated business transactions in Hong Kong. The HKMA and People's Bank of China collaborate on CNY settlement infrastructure.",
       },
       {
-        question: 'What is the AID for FPS QR codes?',
+        question: 'What identifier do FPS QR codes use?',
         answer:
-          'The FPS Application Identifier is "hk.edu.hkma.fps", placed in EMV tag ID 26. This uniquely identifies the QR code as a Hong Kong FPS payment.',
+          'FPS QR codes (HKICL Common QR Code) carry the identifier "hk.com.hkicl" in sub-tag 00 of EMV tag 26. The same template holds exactly one proxy: sub-tag 02 = FPS ID, 03 = mobile number, 04 = email. An optional sub-tag 01 holds the 3-digit bank (participant) code.',
       },
       {
         question: 'How is an FPS mobile number formatted in QR codes?',
         answer:
-          'Hong Kong mobile numbers are normalized to international format in FPS QR codes: +852XXXXXXXX (country code 852 followed by 8-digit number). Example: 91234567 becomes +85291234567.',
+          'In FPS QR codes the mobile number is written as +852-XXXXXXXX (country code, hyphen, 8-digit number) in sub-tag 03 of tag 26. Example: 91234567, +85291234567 and 852 9123 4567 all become +852-91234567.',
       },
       {
         question: "What is AlipayHK's relationship with FPS?",
@@ -194,14 +194,14 @@ export const fpsFAQContent: LocalizedContent<FAQContent> = {
           'FPS kann CNY-Transaktionen direkt in Hongkong verarbeiten. Dies wird für grenzüberschreitende Zahlungen mit Festlandchina und CNY-denominierte Geschäftstransaktionen in Hongkong genutzt. HKMA und die Volksbank von China arbeiten bei der CNY-Abwicklungsinfrastruktur zusammen.',
       },
       {
-        question: 'Was ist die AID für FPS QR-Codes?',
+        question: 'Welche Kennung verwenden FPS QR-Codes?',
         answer:
-          'Der FPS Application Identifier ist „hk.edu.hkma.fps", platziert in EMV-Tag-ID 26. Dieser identifiziert den QR-Code eindeutig als Hongkonger FPS-Zahlung.',
+          'FPS QR-Codes (HKICL Common QR Code) tragen die Kennung „hk.com.hkicl" in Sub-Tag 00 von EMV-Tag 26. Dasselbe Template enthält genau einen Proxy: Sub-Tag 02 = FPS ID, 03 = Mobilnummer, 04 = E-Mail. Ein optionaler Sub-Tag 01 enthält den 3-stelligen Bank-(Teilnehmer-)Code.',
       },
       {
         question: 'Wie wird eine FPS-Mobiltelefonnummer in QR-Codes formatiert?',
         answer:
-          'Hongkonger Mobiltelefonnummern werden in FPS QR-Codes ins internationale Format normalisiert: +852XXXXXXXX (Landesvorwahl 852, gefolgt von 8-stelliger Nummer). Beispiel: 91234567 wird zu +85291234567.',
+          'In FPS QR-Codes steht die Mobilnummer als +852-XXXXXXXX (Landesvorwahl, Bindestrich, 8-stellige Nummer) in Sub-Tag 03 von Tag 26. Beispiel: 91234567, +85291234567 und 852 9123 4567 werden alle zu +852-91234567.',
       },
       {
         question: 'Was ist AlipayHKs Verhältnis zu FPS?',

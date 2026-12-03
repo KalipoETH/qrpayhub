@@ -4,7 +4,7 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
   en: {
     title: 'QR Ph FAQ',
     description:
-      '25 questions answered — from BSP and InstaPay to GCash, Maya, proxy types and financial inclusion in the Philippines.',
+      '25 questions answered — from BSP and InstaPay to GCash, Maya, personal and merchant codes and financial inclusion in the Philippines.',
     items: [
       {
         question: 'What is QR Ph?',
@@ -22,9 +22,9 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
           "InstaPay is the Philippines' real-time low-value electronic fund transfer service, operated by BancNet and supervised by BSP. QR Ph uses InstaPay as its underlying transfer network. InstaPay allows transfers up to ₱50,000 per transaction, available 24/7, 365 days a year.",
       },
       {
-        question: 'What proxy types does QR Ph support?',
+        question: 'What is inside a QR Ph code?',
         answer:
-          'QR Ph supports three proxy types: mobile number (Philippine format, 09XX-XXX-XXXX), bank account number (10–16 digits), and email address. The MSISDN (mobile), ACCT (account), and EMAIL proxy types are encoded in the EMV payload.',
+          'A QR Ph code is an EMV payload. Personal (P2P) codes carry the template com.p2pqrpay in tag 27, merchant (P2M) codes carry ph.ppmi.p2m in tag 28. Sub-tag 01 holds the BIC of the issuing bank or e-wallet (e.g. GXCHPHM2XXX for GCash), followed by an account reference only that institution can create. That is why your QR Ph comes from your bank or e-wallet, not from a phone number.',
       },
       {
         question: 'Which apps support QR Ph?',
@@ -54,12 +54,12 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is the Philippine mobile number format?',
         answer:
-          'Philippine mobile numbers are 11 digits starting with 09 (e.g., 09171234567). In QR Ph, they are normalized to international format: +639171234567 (replace leading 0 with +63). Valid prefixes include 0905–0907, 0908–0919, 0920–0930, and many more assigned to Globe, Smart, and DITO networks.',
+          'Philippine mobile numbers are 11 digits starting with 09 (e.g. 0917 123 4567), or +63 917 123 4567 in international format. Your number links your GCash or Maya account, but you don\'t type it into a QR Ph code: the app creates your personal QR with its own account reference.',
       },
       {
-        question: 'What is the AID for QR Ph?',
+        question: 'Which identifiers does a QR Ph code use?',
         answer:
-          'The QR Ph Application Identifier is "PH.INSTAPAY.ME", placed in EMV tag ID 26. This identifies the QR code as a Philippine InstaPay payment.',
+          'Personal (P2P) codes use "com.p2pqrpay" in sub-tag 00 of EMV tag 27; merchant (P2M) codes use "ph.ppmi.p2m" in sub-tag 00 of tag 28. Tag 58 is PH and tag 53 is 608 (PHP).',
       },
       {
         question: 'What is PESONet?',
@@ -92,9 +92,9 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
           'QR Ph uses Philippine Peso (PHP), currency code 608 in the EMV payload. Amounts include 2 decimal places.',
       },
       {
-        question: 'Is there an API for QR Ph generation?',
+        question: 'Can I create a QR Ph code without a bank or e-wallet?',
         answer:
-          'qrpayhub.com will offer a REST API for QR Ph generation as part of the API plan (coming soon).',
+          'No. A working QR Ph contains your bank\'s or e-wallet\'s BIC and an account reference only it can issue. Download your code from your app (in GCash or Maya: "Receive" / "My QR"). The QRPayHub QR Ph Amount Converter can then add a fixed amount to that code.',
       },
       {
         question: 'What happened before QR Ph standardization?',
@@ -107,9 +107,9 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
           'Philippine digital payment volumes have grown significantly since QR Ph launch. BSP reports hundreds of millions of monthly InstaPay transactions, with QR-based transactions representing a growing share.',
       },
       {
-        question: 'What is the purpose field in QR Ph?',
+        question: 'Can a QR Ph code carry a reference?',
         answer:
-          'The purpose field (up to 35 characters) allows the payer or merchant to specify the reason for payment (e.g., "Grocery payment", "Rent", "Service fee"). It is optional but helps with transaction reconciliation.',
+          'Merchant codes can carry additional data in tag 62 (for example a reference label), set by the issuer. Personal codes usually don\'t. Our amount converter leaves tag 62 unchanged.',
       },
       {
         question: 'Can QR Ph be used for bill payments?',
@@ -136,7 +136,7 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
   de: {
     title: 'QR Ph FAQ',
     description:
-      '25 Fragen beantwortet – von BSP und InstaPay bis GCash, Maya, Proxy-Typen und finanzieller Inklusion auf den Philippinen.',
+      '25 Fragen beantwortet – von BSP und InstaPay bis GCash, Maya, Privat- und Händler-Codes und finanzieller Inklusion auf den Philippinen.',
     items: [
       {
         question: 'Was ist QR Ph?',
@@ -154,9 +154,9 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
           'InstaPay ist der Echtzeit-Kleintransfer-Dienst der Philippinen, betrieben von BancNet und beaufsichtigt von BSP. QR Ph nutzt InstaPay als zugrunde liegendes Überweisungsnetzwerk. InstaPay ermöglicht Überweisungen bis zu ₱50.000 pro Transaktion, 24/7, 365 Tage im Jahr.',
       },
       {
-        question: 'Welche Proxy-Typen unterstützt QR Ph?',
+        question: 'Was steckt in einem QR Ph-Code?',
         answer:
-          'QR Ph unterstützt drei Proxy-Typen: Mobiltelefonnummer (philippinisches Format, 09XX-XXX-XXXX), Bankkontonummer (10–16 Stellen) und E-Mail-Adresse. Die Proxy-Typen MSISDN (Mobil), ACCT (Konto) und EMAIL werden im EMV-Payload kodiert.',
+          'Ein QR Ph-Code ist ein EMV-Payload. Privat-Codes (P2P) tragen das Template com.p2pqrpay in Tag 27, Händler-Codes (P2M) ph.ppmi.p2m in Tag 28. Sub-Tag 01 enthält den BIC der ausgebenden Bank oder des E-Wallets (z. B. GXCHPHM2XXX für GCash), gefolgt von einer Kontoreferenz, die nur dieses Institut erzeugen kann. Deshalb kommt dein QR Ph von deiner Bank oder deinem E-Wallet, nicht aus einer Telefonnummer.',
       },
       {
         question: 'Welche Apps unterstützen QR Ph?',
@@ -186,12 +186,12 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Was ist das philippinische Mobiltelefonnummernformat?',
         answer:
-          'Philippinische Mobiltelefonnummern haben 11 Stellen, beginnend mit 09 (z.B. 09171234567). In QR Ph werden sie ins internationale Format normalisiert: +639171234567 (führende 0 durch +63 ersetzen). Gültige Präfixe umfassen 0905–0907, 0908–0919, 0920–0930 und viele weitere für Globe, Smart und DITO-Netze.',
+          'Philippinische Mobiltelefonnummern haben 11 Stellen, beginnend mit 09 (z. B. 0917 123 4567), international +63 917 123 4567. Die Nummer verknüpft dein GCash- oder Maya-Konto, wird aber nicht in einen QR Ph-Code eingetippt: Die App erstellt deinen persönlichen QR mit ihrer eigenen Kontoreferenz.',
       },
       {
-        question: 'Was ist die AID für QR Ph?',
+        question: 'Welche Kennungen verwendet ein QR Ph-Code?',
         answer:
-          'Der QR Ph Application Identifier ist „PH.INSTAPAY.ME", platziert in EMV-Tag-ID 26. Dieser identifiziert den QR-Code als philippinische InstaPay-Zahlung.',
+          'Privat-Codes (P2P) verwenden „com.p2pqrpay“ in Sub-Tag 00 von EMV-Tag 27; Händler-Codes (P2M) „ph.ppmi.p2m“ in Sub-Tag 00 von Tag 28. Tag 58 ist PH und Tag 53 ist 608 (PHP).',
       },
       {
         question: 'Was ist PESONet?',
@@ -224,9 +224,9 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
           'QR Ph verwendet Philippinischen Peso (PHP), Währungscode 608 im EMV-Payload. Beträge enthalten 2 Dezimalstellen.',
       },
       {
-        question: 'Gibt es eine API zur QR Ph-Generierung?',
+        question: 'Kann ich einen QR Ph-Code ohne Bank oder E-Wallet erstellen?',
         answer:
-          'qrpayhub.com wird eine REST-API zur QR Ph-Generierung als Teil des API-Plans anbieten (demnächst verfügbar).',
+          'Nein. Ein funktionierender QR Ph enthält den BIC deiner Bank oder deines E-Wallets und eine Kontoreferenz, die nur dieses Institut ausstellen kann. Lade deinen Code in deiner App herunter (in GCash oder Maya: „Receive“ / „My QR“). Der QRPayHub-Betragskonverter für QR Ph kann diesem Code dann einen festen Betrag hinzufügen.',
       },
       {
         question: 'Was geschah vor der QR Ph-Standardisierung?',
@@ -239,9 +239,9 @@ export const qrPhFAQContent: LocalizedContent<FAQContent> = {
           'Das philippinische digitale Zahlungsvolumen ist seit dem QR Ph-Start erheblich gewachsen. BSP berichtet von Hunderten von Millionen monatlicher InstaPay-Transaktionen, wobei QR-basierte Transaktionen einen wachsenden Anteil darstellen.',
       },
       {
-        question: 'Was ist das Verwendungszweck-Feld in QR Ph?',
+        question: 'Kann ein QR Ph-Code eine Referenz enthalten?',
         answer:
-          'Das Verwendungszweck-Feld (bis zu 35 Zeichen) ermöglicht dem Zahler oder Händler, den Grund für die Zahlung anzugeben (z.B. „Lebensmitteleinkauf", „Miete", „Servicegebühr"). Es ist optional, hilft aber bei der Transaktionsabstimmung.',
+          'Händler-Codes können zusätzliche Daten in Tag 62 enthalten (z. B. ein Referenz-Label), festgelegt vom Aussteller. Privat-Codes meist nicht. Unser Betragskonverter lässt Tag 62 unverändert.',
       },
       {
         question: 'Kann QR Ph für Rechnungszahlungen verwendet werden?',

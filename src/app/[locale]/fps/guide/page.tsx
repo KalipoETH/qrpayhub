@@ -29,15 +29,15 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 const PROXY_TYPES = [
   {
     type: 'Mobile Number',
-    tag: '2',
-    format: '+852XXXXXXXX',
-    example: '91234567 → +85291234567',
+    tag: '03',
+    format: '+852-XXXXXXXX',
+    example: '91234567 → +852-91234567',
     useCase: 'Most common for P2P transfers',
     color: 'bg-red-50 text-red-700 border-red-200',
   },
   {
     type: 'Email Address',
-    tag: '3',
+    tag: '04',
     format: 'user@example.com',
     example: 'john@company.hk',
     useCase: 'Business and privacy-conscious users',
@@ -45,7 +45,7 @@ const PROXY_TYPES = [
   },
   {
     type: 'FPS ID',
-    tag: '4',
+    tag: '02',
     format: '7–9 digit number',
     example: '1234567',
     useCase: 'Bank-assigned identifier; extra privacy layer',
@@ -55,15 +55,15 @@ const PROXY_TYPES = [
 
 const EMV_TAGS = [
   { id: '00', name: 'Payload Format Indicator',   value: '01',               required: true,  description: 'Always "01" – EMV Merchant Presented Mode version' },
-  { id: '01', name: 'Initiation Method',           value: '11 or 12',         required: true,  description: '11 = static (payer enters amount), 12 = dynamic (amount in QR)' },
-  { id: '26', name: 'Merchant Account – FPS',      value: 'AID + proxy',      required: true,  description: 'AID: hk.edu.hkma.fps; sub-tags 00 = AID, 01 = proxy type, 02 = proxy value' },
+  { id: '01', name: 'Initiation Method',           value: '11',               required: true,  description: '11 = reusable code (also with a fixed amount); 12 = single-use dynamic code, issued by a bank or PSP per transaction' },
+  { id: '26', name: 'Merchant Account – FPS',      value: 'GUID + proxy',     required: true,  description: '00 = "hk.com.hkicl"; 01 = bank code (3 digits, optional); then exactly one of 02 = FPS ID, 03 = mobile "+852-XXXXXXXX", 04 = email' },
   { id: '52', name: 'Merchant Category Code',      value: '0000',             required: true,  description: 'ISO 18245 MCC – 0000 for general/not assigned' },
   { id: '53', name: 'Transaction Currency',        value: '344 or 156',       required: true,  description: '344 = HKD, 156 = CNY – unique dual-currency feature of FPS' },
-  { id: '54', name: 'Transaction Amount',          value: '88.50',            required: false, description: 'Present in dynamic QR only; omitted in static codes' },
+  { id: '54', name: 'Transaction Amount',          value: '88.5',             required: false, description: 'Optional fixed amount; without it the payer enters the amount' },
   { id: '58', name: 'Country Code',               value: 'HK',               required: true,  description: 'ISO 3166-1 alpha-2 – Hong Kong' },
   { id: '59', name: 'Merchant Name',              value: "Cheung's Store",    required: true,  description: 'Displayed to payer on confirmation screen, max 25 chars' },
   { id: '60', name: 'Merchant City',              value: 'Hong Kong',         required: true,  description: 'City of the merchant' },
-  { id: '62', name: 'Additional Data Field',      value: 'reference / memo',  required: false, description: 'Optional reference ID, memo, or terminal ID' },
+  { id: '62', name: 'Additional Data Field',      value: 'bill no. / ref.',   required: false, description: 'Only present if filled: 01 = bill number, 05 = reference label (max 25 each)' },
   { id: '63', name: 'CRC',                        value: '4-digit hex',       required: true,  description: 'CRC16-CCITT checksum of entire payload including "6304"' },
 ];
 
@@ -184,7 +184,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                 { step: 1, title: 'Händler zeigt FPS QR-Code an', body: 'Statische QR-Codes (offener Betrag) werden an der Kasse ausgedruckt. Dynamische Codes mit vorab kodierten Beträgen werden pro Transaktion für Restaurants, Automaten und E-Commerce generiert.' },
                 { step: 2, title: 'Kunde öffnet eine FPS-fähige App', body: 'HSBC HK, Hang Seng, Bank of China HK, PayMe, AlipayHK, WeChat Pay HK, Tap & Go – alle Apps sind über HKICLs FPS-Vermittlungsinfrastruktur interoperabel.' },
                 { step: 3, title: 'Kunde wählt Währung (HKD oder CNY)', body: 'Bei Händlern, die beide Währungen akzeptieren, kann die App des Kunden zur Währungsauswahl auffordern. Der FPS QR-Payload gibt die bevorzugte Währung des Händlers über EMV-Tag 53 an.' },
-                { step: 4, title: 'Kunde scannt den FPS QR-Code', body: 'Die App analysiert den EMV-Payload, extrahiert die AID (hk.edu.hkma.fps), Proxy-Typ, Proxy-Wert und Betrag. Händlername und Stadt werden zur Bestätigung angezeigt.' },
+                { step: 4, title: 'Kunde scannt den FPS QR-Code', body: 'Die App analysiert den EMV-Payload, erkennt die Kennung hk.com.hkicl in Tag 26, liest den Proxy (FPS ID, Mobilnummer oder E-Mail) und den Betrag. Händlername und Stadt werden zur Bestätigung angezeigt.' },
                 { step: 5, title: 'Kunde gibt Betrag ein (bei statischem QR)', body: 'Bei statischen QR-Codes gibt der Kunde den Zahlungsbetrag ein. Bei dynamischen QR ist der Betrag aus dem Payload vorausgefüllt.' },
                 { step: 6, title: 'Kunde authentifiziert die Zahlung', body: 'Authentifizierung (PIN, Biometrie oder In-App-Passwort) erfolgt in der Banking-App des Kunden. Keine Zugangsdaten werden im QR-Code gespeichert.' },
                 { step: 7, title: 'HKICL leitet und wickelt in Echtzeit ab', body: 'HKICLs FPS-Infrastruktur verarbeitet und wickelt die Zahlung innerhalb von Sekunden ab. Zahler und Händler erhalten sofortige Bestätigung.' },
@@ -192,7 +192,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                 { step: 1, title: 'Merchant displays FPS QR code', body: 'Static QR codes (open amount, payer enters value) are printed at the counter. Dynamic codes with pre-encoded amounts are generated per transaction for restaurants, vending machines, and e-commerce.' },
                 { step: 2, title: 'Customer opens any FPS-enabled app', body: "HSBC HK, Hang Seng, Bank of China HK, PayMe, AlipayHK, WeChat Pay HK, Tap & Go — all apps are interoperable through HKICL's FPS switching infrastructure." },
                 { step: 3, title: 'Customer selects currency (HKD or CNY)', body: "For merchants that accept both currencies, the customer's app may prompt currency selection. The FPS QR payload specifies the merchant's preferred currency via EMV tag 53." },
-                { step: 4, title: 'Customer scans the FPS QR code', body: 'The app parses the EMV payload, extracts the AID (hk.edu.hkma.fps), proxy type, proxy value, and amount. Merchant name and city are shown for confirmation.' },
+                { step: 4, title: 'Customer scans the FPS QR code', body: 'The app parses the EMV payload, recognises the identifier hk.com.hkicl in tag 26, reads the proxy (FPS ID, mobile or email) and the amount. Merchant name and city are shown for confirmation.' },
                 { step: 5, title: 'Customer enters amount (if static QR)', body: 'For static QR codes, the customer enters the payment amount. For dynamic QR, the amount is pre-filled from the payload.' },
                 { step: 6, title: 'Customer authenticates the payment', body: "Authentication (PIN, biometrics, or in-app password) is completed in the customer's banking app. No credentials are stored in the QR code." },
                 { step: 7, title: 'HKICL routes and settles in real time', body: "HKICL's FPS infrastructure processes and settles the payment within seconds. Both payer and merchant receive immediate confirmation." },
@@ -308,18 +308,18 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
               <p>{sectionMap['payload-emv'].content}</p>
             </Prose>
             <pre className="bg-slate-900 text-emerald-400 text-xs font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4 whitespace-pre-wrap break-all">
-{`000201
-010211
-3162
-  0019hk.edu.hkma.fps
-  02  +85291234567
-  0124Mobile Number
-52040000
-5303344
-5802HK
-5912Cheungs Store
-6009Hong Kong
-630412CD`}
+{`000201                       00 Payload format
+010211                       01 Initiation method
+2633                         26 FPS account (33 chars)
+  0012hk.com.hkicl             00 GUID
+  0313+852-91234567            03 Mobile
+52040000                     52 MCC
+5303344                      53 HKD
+540488.5                     54 Amount
+5802HK                       58 Country
+5913CHEUNGS STORE            59 Name
+6009Hong Kong                60 City
+630489C3                     63 CRC`}
             </pre>
             <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-4">
               <table className="min-w-full text-sm">
@@ -362,9 +362,9 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
             <div className="overflow-x-auto rounded-2xl border border-slate-100 mt-3 bg-slate-50 p-4">
               <div className="space-y-2 text-sm font-mono">
                 {[
-                  { input: '91234567', output: '+85291234567' },
-                  { input: '+85291234567', output: '+85291234567', note: locale === 'de' ? '(bereits normalisiert)' : '(already normalized)' },
-                  { input: '85291234567', output: '+85291234567', note: locale === 'de' ? '(+ Präfix hinzufügen)' : '(add + prefix)' },
+                  { input: '91234567', output: '+852-91234567' },
+                  { input: '+85291234567', output: '+852-91234567', note: locale === 'de' ? '(Bindestrich ergänzt)' : '(hyphen added)' },
+                  { input: '852 9123 4567', output: '+852-91234567', note: locale === 'de' ? '(+ und Bindestrich ergänzt)' : '(+ and hyphen added)' },
                 ].map(({ input, output, note }) => (
                   <div key={input} className="flex items-center gap-3">
                     <span className="text-slate-400">{locale === 'de' ? 'Eingabe:' : 'Input:'}</span>

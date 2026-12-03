@@ -16,12 +16,12 @@ const AVAILABLE_STANDARDS = [
   { flag: '🇮🇳', name: 'UPI QR', href: '/upi' },
   { flag: '🇧🇷', name: 'PIX QR', href: '/pix' },
   { flag: '🇹🇭', name: 'PromptPay', href: '/promptpay' },
-  { flag: '🇮🇩', name: 'QRIS', href: '/qris' },
-  { flag: '🇲🇾', name: 'DuitNow', href: '/duitnow' },
+  { flag: '🇮🇩', name: 'QRIS (Amount Converter)', href: '/qris' },
+  { flag: '🇲🇾', name: 'DuitNow (Amount Converter)', href: '/duitnow' },
   { flag: '🇸🇬', name: 'PayNow', href: '/paynow' },
   { flag: '🇭🇰', name: 'FPS', href: '/fps' },
   { flag: '🇻🇳', name: 'VietQR', href: '/vietqr' },
-  { flag: '🇵🇭', name: 'QR Ph', href: '/qr-ph' },
+  { flag: '🇵🇭', name: 'QR Ph (Amount Converter)', href: '/qr-ph' },
   { flag: '🇲🇽', name: 'SPEI / CLABE (MX)', href: '/codi' },
 ] as const;
 

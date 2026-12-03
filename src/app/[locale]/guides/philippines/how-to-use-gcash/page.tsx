@@ -255,14 +255,19 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* CTA */}
         <div className="rounded-2xl p-6 text-center space-y-3" style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe' }}>
           <p className="font-semibold text-lg" style={{ color: '#1e3a8a' }}>
-            {de ? 'Bereit, deinen QR-Ph-Code zu erstellen?' : 'Ready to generate your QR Ph code?'}
+            {de ? 'Einen festen Betrag zu deinem GCash-QR hinzufügen?' : 'Add a fixed amount to your GCash QR?'}
+          </p>
+          <p className="text-sm text-slate-600">
+            {de
+              ? 'Wir erstellen keine QR-Ph-Codes von Grund auf — deine Bank oder dein E-Wallet stellt sie aus (in GCash oder Maya: „Receive“ / „My QR“). Unser Tool fügt deinem vorhandenen Code einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+              : 'We don\'t create QR Ph codes from scratch — your bank or e-wallet issues them (in GCash or Maya: "Receive" / "My QR"). Our tool adds a fixed amount to the code you already have. Test with a small amount first.'}
           </p>
           <Link
             href="/qr-ph/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#0038A8' }}
           >
-            {de ? 'Generator öffnen →' : 'Open Generator →'}
+            {de ? 'Betrag einfügen →' : 'Open Amount Converter →'}
           </Link>
         </div>
 

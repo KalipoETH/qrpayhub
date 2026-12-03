@@ -16,20 +16,20 @@ export async function generateMetadata({
   return {
     title: "DuitNow – Malaysia's National QR Payment Standard | QRPayHub",
     description:
-      "DuitNow is Malaysia's national QR payment standard by PayNet. Free generator compatible with Maybank, CIMB, Touch'n Go, Boost and all DuitNow-enabled apps.",
+      "DuitNow is Malaysia's national QR payment standard by PayNet. Free tool to add a fixed amount to your existing static DuitNow QR — in your browser.",
     keywords: [
       'duitnow',
       'duitnow qr',
       'malaysia qr payment',
       'paynet malaysia',
-      'duitnow generator',
+      'duitnow qr amount converter',
       'maybank duitnow',
       'touch n go duitnow',
     ],
     robots: { index: true, follow: true },
     alternates: buildAlternates(locale, '/duitnow'),
-    openGraph: buildOpenGraph(locale, '/duitnow', "DuitNow – Malaysia's National QR Payment Standard | QRPayHub", "DuitNow is Malaysia's national QR payment standard by PayNet. Free generator compatible with Maybank, CIMB, Touch'n Go, Boost and all DuitNow-enabled apps."),
-    twitter: buildTwitterCard("DuitNow – Malaysia's National QR Payment Standard | QRPayHub", "DuitNow is Malaysia's national QR payment standard by PayNet. Free generator compatible with Maybank, CIMB, Touch'n Go, Boost and all DuitNow-enabled apps."),
+    openGraph: buildOpenGraph(locale, '/duitnow', "DuitNow – Malaysia's National QR Payment Standard | QRPayHub", "DuitNow is Malaysia's national QR payment standard by PayNet. Free tool to add a fixed amount to your existing static DuitNow QR — in your browser."),
+    twitter: buildTwitterCard("DuitNow – Malaysia's National QR Payment Standard | QRPayHub", "DuitNow is Malaysia's national QR payment standard by PayNet. Free tool to add a fixed amount to your existing static DuitNow QR — in your browser."),
   };
 }
 
@@ -43,14 +43,14 @@ const QUICK_FACTS = [
 const SUB_PAGES: SubPage[] = [
   {
     icon: '⚡',
-    title: 'DuitNow Generator',
-    description: 'Create DuitNow QR codes instantly — works with all DuitNow-enabled apps',
+    title: 'DuitNow QR Amount Converter',
+    description: 'Add a fixed amount to the static DuitNow QR your bank or e-wallet issued',
     href: '/duitnow/generator',
   },
   {
     icon: '📖',
     title: 'Technical Guide',
-    description: 'DuitNow IDs, EMV payload format, mobile normalization and ASEAN cross-border docs',
+    description: 'DuitNow IDs, EMV payload format, DuitNow ID vs DuitNow QR and ASEAN cross-border docs',
     href: '/duitnow/guide',
   },
   {
@@ -127,7 +127,7 @@ function PageContent() {
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#CC0001' }}
           >
-            Generate DuitNow QR Code →
+            Add an Amount to Your DuitNow QR →
           </Link>
           <a
             href="#what-is-duitnow"
@@ -169,18 +169,22 @@ function PageContent() {
           <p>
             The DuitNow QR standard is built on the <strong>EMV Merchant Presented Mode (MPM)</strong>{' '}
             specification, the same technical foundation used by PromptPay in Thailand, PayNow in
-            Singapore, and QRIS in Indonesia. A merchant registers a DuitNow ID — typically their
-            mobile number, MyKad IC number, or business registration number — and receives a single
-            QR code that any participating bank app or e-wallet can scan to initiate payment.
+            Singapore, and QRIS in Indonesia. A merchant gets a single DuitNow QR code from their
+            bank or e-wallet that any participating bank app or e-wallet can scan. The code carries
+            PayNet&apos;s AID{' '}
+            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">A0000006150001</code>, the
+            acquirer ID and a QR ID — not a phone number. It also starts with{' '}
+            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">000202</code>: DuitNow uses
+            payload format indicator 02.
           </p>
           <p>
-            DuitNow supports five proxy key types for identifying payment recipients:
+            For transfers by ID (typed into a banking app, not scanned), DuitNow supports five ID types:
           </p>
           <ul className="list-disc pl-6 space-y-1">
             <li>
               <strong>Mobile Number</strong> — Malaysian mobile numbers beginning with 01X
               (011 through 019), registered with a participating bank. This is the most
-              common proxy type for personal payments.
+              common ID type for personal transfers.
             </li>
             <li>
               <strong>MyKad IC Number</strong> — Malaysia&apos;s 12-digit national identity card
@@ -223,16 +227,13 @@ function PageContent() {
             cross-border QR payment linkages with Singapore (PayNow), Thailand (PromptPay),
             Indonesia (QRIS), and the Philippines (InstaPay QR Ph) — enabling Malaysian
             travellers to pay abroad and foreign visitors to Malaysia to pay using their
-            home country payment apps at DuitNow-enabled merchants.
+            home country payment apps at participating merchants; a card is the reliable fallback.
           </p>
           <p>
-            QRPayHub&apos;s DuitNow generator produces fully spec-compliant EMV payloads with
-            an application identifier (AID){' '}
-            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">A000000693010011</code>
-            , currency code{' '}
-            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">458</code>
-            {' '}(MYR), and a CRC16-CCITT checksum — all computed instantly in your browser
-            without any server-side processing or data storage.
+            We don&apos;t create DuitNow QR codes from scratch — your bank or e-wallet issues them. Our{' '}
+            <strong>DuitNow QR Amount Converter</strong> takes the static code you already have, inserts a
+            fixed amount and recalculates the CRC16 checksum, entirely in your browser. Test with a
+            small amount first.
           </p>
         </div>
       </section>

@@ -303,15 +303,15 @@ export default function FPSGenerator() {
               <FormField
                 label={t('memoLabel')}
                 error={touched.memo ? errors.memo : undefined}
-                hint={<span className="text-slate-400 text-xs">{form.memo.length}/40</span>}
+                hint={<span className="text-slate-400 text-xs">{form.memo.length}/25</span>}
               >
                 <input
                   type="text"
                   value={form.memo}
                   onChange={(e) => setForm((f) => ({ ...f, memo: e.target.value }))}
                   onBlur={() => handleBlur('memo')}
-                  placeholder="Payment for invoice"
-                  maxLength={40}
+                  placeholder="BILL-0042"
+                  maxLength={25}
                   className={inputClass(!!touched.memo && !!errors.memo)}
                 />
               </FormField>

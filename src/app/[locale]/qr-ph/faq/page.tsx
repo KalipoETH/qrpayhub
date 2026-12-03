@@ -104,8 +104,8 @@ export default function QRPhFAQPage({ params }: { params: { locale: string } }) 
             </p>
             <p className="text-sm mt-0.5" style={{ color: '#1e40af' }}>
               {locale === 'de'
-                ? 'Oder bereit für Ihren ersten QR Ph-Code?'
-                : 'Or ready to generate your first QR Ph Code?'}
+                ? 'Oder einen Betrag zu deinem vorhandenen QR Ph hinzufügen?'
+                : 'Or add an amount to the QR Ph you already have?'}
             </p>
           </div>
           <Link
@@ -113,7 +113,7 @@ export default function QRPhFAQPage({ params }: { params: { locale: string } }) 
             className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-colors"
             style={{ backgroundColor: '#0038A8' }}
           >
-            {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+            {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
           </Link>
         </div>
 
@@ -124,15 +124,15 @@ export default function QRPhFAQPage({ params }: { params: { locale: string } }) 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <RelatedToolCard
               icon="🇵🇭"
-              name="QR Ph Generator"
+              name={locale === 'de' ? 'QR-Ph-Betrag einfügen' : 'QR Ph Amount Converter'}
               url="/qr-ph/generator"
               description={
                 locale === 'de'
-                  ? 'QR Ph-Codes sofort erstellen – funktioniert mit GCash, Maya, BDO, BPI und allen InstaPay-Apps. Kostenlos, ohne Registrierung.'
-                  : 'Generate QR Ph codes instantly — works with GCash, Maya, BDO, BPI and all InstaPay apps. Free, no registration.'
+                  ? 'Füge deinem vorhandenen statischen QR Ph (z. B. aus GCash oder Maya) einen festen Betrag hinzu — Payload einfügen oder Foto hochladen, Verarbeitung im Browser.'
+                  : 'Add a fixed amount to your existing static QR Ph (e.g. from GCash or Maya) — paste the payload or upload a photo, processed in your browser.'
               }
               badge="Free"
-              visitLabel={locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              visitLabel={locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
               external={false}
             />
             <RelatedToolCard

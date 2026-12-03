@@ -128,15 +128,15 @@ export default function PayNowFAQPage({ params }: { params: { locale: string } }
             />
             <RelatedToolCard
               icon="🇲🇾"
-              name="DuitNow Generator"
+              name={locale === 'de' ? 'DuitNow-QR-Betrag einfügen' : 'DuitNow QR Amount Converter'}
               url="/duitnow/generator"
               description={
                 locale === 'de'
-                  ? 'DuitNow QR-Codes für malaysische Zahlungen erstellen – über ASEAN-Grenzüberschreitung mit PayNow verbunden.'
-                  : 'Generate DuitNow QR codes for Malaysian payments — connected to PayNow via ASEAN cross-border linkage.'
+                  ? 'Füge deinem vorhandenen statischen DuitNow QR (Malaysia) einen festen Betrag hinzu — Verarbeitung im Browser.'
+                  : 'Add a fixed amount to your existing static DuitNow QR (Malaysia) — processed in your browser.'
               }
               badge="Free"
-              visitLabel={locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              visitLabel={locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
               external={false}
             />
           </div>

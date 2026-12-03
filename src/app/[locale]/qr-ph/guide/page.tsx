@@ -26,45 +26,38 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   };
 }
 
-const PROXY_TYPES = [
+const CODE_KINDS = [
   {
-    type: 'MSISDN (Mobile)',
-    code: 'MSISDN',
-    example: '09171234567',
-    normalized: '+639171234567',
-    usedBy: 'GCash, Maya, all mobile-linked accounts',
+    kind: { en: 'Personal (P2P)', de: 'Privat (P2P)' },
+    tag: '27',
+    guid: 'com.p2pqrpay',
+    issuedBy: { en: 'GCash, Maya or your bank app ("Receive" / "My QR")', de: 'GCash, Maya oder deine Bank-App („Receive“ / „My QR“)' },
+    name: { en: 'Often masked, e.g. "JU*N D."', de: 'Oft maskiert, z. B. „JU*N D.“' },
   },
   {
-    type: 'ACCT (Account)',
-    code: 'ACCT',
-    example: '1234567890',
-    normalized: '1234567890',
-    usedBy: 'BDO, BPI, Metrobank, Landbank, UnionBank',
-  },
-  {
-    type: 'EMAIL',
-    code: 'EMAIL',
-    example: 'juan@example.com',
-    normalized: 'juan@example.com',
-    usedBy: 'Banks supporting email-as-proxy registration',
+    kind: { en: 'Merchant (P2M)', de: 'Händler (P2M)' },
+    tag: '28',
+    guid: 'ph.ppmi.p2m',
+    issuedBy: { en: "The shop's acquiring bank or payment provider", de: 'Acquiring-Bank oder Zahlungsdienstleister des Geschäfts' },
+    name: { en: 'Business name', de: 'Geschäftsname' },
   },
 ];
 
 const EMV_TAGS = [
-  { tag: '00',      value: '01',               required: true,  description: 'Payload Format Indicator (always "01")' },
-  { tag: '01',      value: '11',               required: false, description: 'Point of Initiation (11=static, 12=dynamic)' },
-  { tag: '26',      value: '...',              required: true,  description: 'Merchant Account Information (BSP/InstaPay)' },
-  { tag: '26 › 00', value: 'PH.INSTAPAY.ME',  required: true,  description: 'QR Ph Application ID (AID)' },
-  { tag: '26 › 01', value: 'MSISDN',          required: true,  description: 'Proxy type: MSISDN, ACCT, or EMAIL' },
-  { tag: '26 › 02', value: '+639171234567',   required: true,  description: 'Proxy value (normalized phone, account, or email)' },
-  { tag: '52',      value: '0000',            required: false, description: 'Merchant Category Code (MCC)' },
-  { tag: '53',      value: '608',             required: true,  description: 'Transaction Currency (608 = PHP)' },
-  { tag: '54',      value: '500.00',          required: false, description: 'Transaction Amount (with 2 decimals)' },
-  { tag: '58',      value: 'PH',             required: true,  description: 'Country Code' },
-  { tag: '59',      value: 'Juan dela Cruz', required: true,  description: 'Merchant / Payee Name (max 25 chars)' },
-  { tag: '60',      value: 'Manila',         required: true,  description: 'Merchant City' },
-  { tag: '62 › 05', value: 'Grocery payment', required: false, description: 'Purpose / Reference (max 35 chars)' },
-  { tag: '63',      value: 'XXXX',           required: true,  description: 'CRC16-CCITT checksum (4 hex chars)' },
+  { tag: '00',      value: '01',               required: true,  description: { en: 'Payload Format Indicator', de: 'Payload Format Indicator' } },
+  { tag: '01',      value: '11',               required: false, description: { en: 'Point of Initiation (11 = static, 12 = with fixed amount)', de: 'Point of Initiation (11 = statisch, 12 = mit festem Betrag)' } },
+  { tag: '27 / 28', value: '...',              required: true,  description: { en: 'Account template: 27 = personal (P2P), 28 = merchant (P2M)', de: 'Konto-Template: 27 = privat (P2P), 28 = Händler (P2M)' } },
+  { tag: '› 00',    value: 'com.p2pqrpay',     required: true,  description: { en: 'Identifier: com.p2pqrpay (27) or ph.ppmi.p2m (28)', de: 'Kennung: com.p2pqrpay (27) oder ph.ppmi.p2m (28)' } },
+  { tag: '› 01',    value: 'GXCHPHM2XXX',      required: true,  description: { en: 'BIC of the issuing bank / e-wallet (here: GCash)', de: 'BIC der ausgebenden Bank / des E-Wallets (hier: GCash)' } },
+  { tag: '› 02…',   value: '…',                required: true,  description: { en: 'Account reference, set by the issuer', de: 'Kontoreferenz, vom Aussteller festgelegt' } },
+  { tag: '52',      value: '6016',             required: true,  description: { en: 'Merchant Category Code', de: 'Händlerkategorie (MCC)' } },
+  { tag: '53',      value: '608',              required: true,  description: { en: 'Currency (608 = PHP)', de: 'Währung (608 = PHP)' } },
+  { tag: '54',      value: '150.00',           required: false, description: { en: 'Amount with 2 decimals (optional)', de: 'Betrag mit 2 Nachkommastellen (optional)' } },
+  { tag: '58',      value: 'PH',               required: true,  description: { en: 'Country Code', de: 'Ländercode' } },
+  { tag: '59',      value: 'JU*N D.',          required: true,  description: { en: 'Account / merchant name (P2P names often masked)', de: 'Konto-/Händlername (P2P-Namen oft maskiert)' } },
+  { tag: '60',      value: 'Manila',           required: true,  description: { en: 'City', de: 'Stadt' } },
+  { tag: '62',      value: '...',              required: false, description: { en: 'Additional data, set by the issuer (merchant codes)', de: 'Zusatzdaten, vom Aussteller festgelegt (Händler-Codes)' } },
+  { tag: '63',      value: '0258',             required: true,  description: { en: 'CRC16-CCITT checksum (4 hex chars)', de: 'CRC16-CCITT-Prüfsumme (4 Hex-Zeichen)' } },
 ];
 
 const INSTAPAY_VS_PESONET = [
@@ -92,7 +85,7 @@ const JSON_LD_ARTICLE = {
   '@type': 'Article',
   headline: 'How QR Ph Works – Philippines Payment Guide',
   description:
-    "Complete guide to QR Ph: the Philippines' national QR payment standard. Proxy types, InstaPay, GCash, Maya, and financial inclusion.",
+    "Complete guide to QR Ph: the Philippines' national QR payment standard. Personal and merchant codes, InstaPay, GCash, Maya, and financial inclusion.",
   author: { '@type': 'Organization', name: 'QRPayHub' },
   publisher: { '@type': 'Organization', name: 'QRPayHub', url: 'https://qrpayhub.com' },
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://qrpayhub.com/en/qr-ph/guide' },
@@ -147,7 +140,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
             className="inline-flex items-center gap-1.5 px-4 py-2 text-white text-sm font-semibold rounded-xl transition-colors"
             style={{ backgroundColor: PH_BLUE }}
           >
-            {locale === 'de' ? 'Zum Generator →' : 'Try the Generator →'}
+            {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
           </Link>
           <Link
             href="/qr-ph/faq"
@@ -174,18 +167,18 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
           <Section id="how-it-works" title={sectionMap['how-it-works'].heading}>
             <ol className="space-y-4">
               {(locale === 'de' ? [
-                { step: 1, title: 'Empfänger generiert QR Ph-Code', body: 'Proxy-Typ (Mobil/Konto/E-Mail) wählen, Proxy-Wert, Empfängernamen und optional Betrag und Verwendungszweck eingeben. Der QR kodiert diese als EMV-Payload mit der PH.INSTAPAY.ME-AID.' },
+                { step: 1, title: 'Empfänger zeigt seinen QR Ph-Code', body: 'Der Code kommt von der eigenen Bank oder dem E-Wallet — in GCash oder Maya unter „Receive“ / „My QR“. Er enthält den BIC des Ausstellers und eine Kontoreferenz; optional kann ein fester Betrag eingefügt werden.' },
                 { step: 2, title: 'Zahler öffnet eine QR Ph-fähige App', body: 'GCash, Maya, BDO, BPI, Metrobank, Landbank, UnionBank oder jedes andere BSP-beaufsichtigte Institut – alle unterstützen QR Ph-Scanning mit voller Interoperabilität im InstaPay-Netzwerk.' },
-                { step: 3, title: 'Zahler scannt den QR-Code', body: 'Die App liest den EMV-Payload, extrahiert Proxy-Typ und -Wert und sucht das Zielkonto im BSP-Register.' },
-                { step: 4, title: 'Zahlungsdetails werden ausgefüllt', body: 'Empfängername, Betrag (falls eingebettet) und Verwendungszweck werden zur Überprüfung angezeigt. Der Zahler bestätigt die Details.' },
+                { step: 3, title: 'Zahler scannt den QR-Code', body: 'Die App liest den EMV-Payload, erkennt am BIC in Tag 27 bzw. 28 die Bank oder das E-Wallet des Empfängers und leitet die Zahlung dorthin.' },
+                { step: 4, title: 'Zahlungsdetails werden ausgefüllt', body: 'Empfängername und Betrag (falls eingebettet) werden zur Überprüfung angezeigt. Der Zahler bestätigt die Details.' },
                 { step: 5, title: 'Zahler authentifiziert', body: 'Zahler nutzt die Authentifizierungsmethode seiner App (PIN, Fingerabdruck oder Face ID). Keine Zugangsdaten werden an den Empfänger übertragen.' },
                 { step: 6, title: 'Überweisung über InstaPay abgewickelt', body: 'Die Transaktion wird in Echtzeit über BancNets InstaPay-Netzwerk verarbeitet. Gelder kommen innerhalb von Sekunden an, 24/7/365, auch an Feiertagen.' },
                 { step: 7, title: 'Bestätigung für beide Parteien', body: 'Zahler und Empfänger erhalten sofortige Transaktionsbenachrichtigungen. Das Limit von ₱50.000 pro Transaktion gilt; größere Beträge erfordern PESONet.' },
               ] : [
-                { step: 1, title: 'Payee generates a QR Ph code', body: 'Select proxy type (mobile/account/email), enter the proxy value, payee name, and optionally an amount and purpose. The QR encodes these as an EMV payload with the PH.INSTAPAY.ME AID.' },
+                { step: 1, title: 'Payee shows their QR Ph code', body: 'The code comes from their own bank or e-wallet — in GCash or Maya under "Receive" / "My QR". It carries the issuer\'s BIC and an account reference; a fixed amount can optionally be added.' },
                 { step: 2, title: 'Payer opens any QR Ph-enabled app', body: 'GCash, Maya, BDO, BPI, Metrobank, Landbank, UnionBank or any other BSP-supervised institution — all support QR Ph scanning. Full interoperability across the InstaPay network.' },
-                { step: 3, title: 'Payer scans the QR code', body: "The app reads the EMV payload, extracts the proxy type and value, and looks up the destination account through the BSP registry." },
-                { step: 4, title: 'Payment details are pre-filled', body: 'The payee name, amount (if embedded), and purpose are displayed for review. The payer confirms the details before proceeding.' },
+                { step: 3, title: 'Payer scans the QR code', body: "The app reads the EMV payload, recognises the payee's bank or e-wallet from the BIC in tag 27 or 28, and routes the payment there." },
+                { step: 4, title: 'Payment details are pre-filled', body: 'The payee name and amount (if embedded) are displayed for review. The payer confirms the details before proceeding.' },
                 { step: 5, title: 'Payer authenticates', body: "The payer uses their app's authentication method (PIN, fingerprint, or face ID). No credentials are transmitted to the payee." },
                 { step: 6, title: 'Transfer settles via InstaPay', body: "The transaction is processed through BancNet's InstaPay network in real time. Funds arrive within seconds, 24/7/365, including holidays." },
                 { step: 7, title: 'Confirmation for both parties', body: 'Both payer and payee receive instant transaction notifications. The ₱50,000 per-transaction limit applies; larger amounts require PESONet.' },
@@ -207,7 +200,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
           </Section>
         )}
 
-        {/* Section 3: Proxy Types */}
+        {/* Section 3: Personal vs merchant codes */}
         {sectionMap['proxy-types'] && (
           <Section id="proxy-types" title={sectionMap['proxy-types'].heading}>
             <Prose>
@@ -218,8 +211,8 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                 <thead className="bg-slate-50 text-left">
                   <tr>
                     {(locale === 'de'
-                      ? ['Proxy-Typ', 'Code', 'Eingabe', 'Normalisiert', 'Verwendet von']
-                      : ['Proxy Type', 'Code', 'Example Input', 'Normalized', 'Used By']
+                      ? ['Art', 'Tag', 'Sub-Tag 00', 'Ausgestellt von', 'Name (Tag 59)']
+                      : ['Kind', 'Tag', 'Sub-tag 00', 'Issued by', 'Name (tag 59)']
                     ).map((h) => (
                       <th key={h} className="px-4 py-3 font-semibold text-slate-700 border-b border-slate-200">
                         {h}
@@ -228,13 +221,13 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {PROXY_TYPES.map(({ type, code, example, normalized, usedBy }) => (
-                    <tr key={type} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 font-semibold text-slate-800">{type}</td>
-                      <td className="px-4 py-3 font-mono font-bold" style={{ color: PH_BLUE }}>{code}</td>
-                      <td className="px-4 py-3 font-mono text-slate-600 text-xs">{example}</td>
-                      <td className="px-4 py-3 font-mono text-emerald-700 text-xs">{normalized}</td>
-                      <td className="px-4 py-3 text-slate-500 text-xs">{usedBy}</td>
+                  {CODE_KINDS.map(({ kind, tag, guid, issuedBy, name }) => (
+                    <tr key={tag} className="hover:bg-slate-50">
+                      <td className="px-4 py-3 font-semibold text-slate-800">{kind[locale === 'de' ? 'de' : 'en']}</td>
+                      <td className="px-4 py-3 font-mono font-bold" style={{ color: PH_BLUE }}>{tag}</td>
+                      <td className="px-4 py-3 font-mono text-slate-600 text-xs">{guid}</td>
+                      <td className="px-4 py-3 text-slate-500 text-xs">{issuedBy[locale === 'de' ? 'de' : 'en']}</td>
+                      <td className="px-4 py-3 text-slate-500 text-xs">{name[locale === 'de' ? 'de' : 'en']}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -250,22 +243,24 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
               <p>{sectionMap['payload-emv'].content}</p>
             </Prose>
             <pre className="bg-slate-900 text-emerald-400 text-sm font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4">
-{`000201            ← Payload Format Indicator
-010211            ← Point of Initiation: 11 (static)
-2639              ← Merchant Account Information (ID 26)
-  0015PH.INSTAPAY.ME  ← QR Ph Application ID
-  0106MSISDN       ← Proxy type: MSISDN
-  020[len]+63...   ← Normalized phone number
-5204[mcc]         ← Merchant Category Code
-5303608           ← Currency: PHP (608)
-5406500.00        ← Amount: 500 PHP
-5802PH            ← Country Code
-5914Juan dela Cruz ← Payee Name
-6006Manila        ← City
-62[len]           ← Additional Data
-  0514Grocery payment ← Purpose
-6304XXXX          ← CRC16-CCITT checksum`}
+{`000201                 ← Payload Format Indicator
+010211                 ← Point of Initiation: 11 (static)
+2748                   ← Personal (P2P) template, tag 27
+  0012com.p2pqrpay     ← identifier
+  0111GXCHPHM2XXX      ← issuer BIC (GCash)
+  0213TEST000000001    ← account reference (synthetic)
+52046016               ← Merchant Category Code
+5303608                ← Currency: PHP (608)
+5802PH                 ← Country Code
+5907JU*N D.            ← masked name
+6006Manila             ← City
+63040258               ← CRC16-CCITT checksum`}
             </pre>
+            <p className="text-sm text-slate-500 mb-4">
+              {locale === 'de'
+                ? 'Synthetisches Beispiel. Mit ₱150.00 ändert unser Betragskonverter nur drei Stellen: 010211 → 010212, 5406150.00 wird vor 5802PH eingefügt, und die Prüfsumme wird neu berechnet (6304 9252). Alles andere bleibt Byte für Byte gleich.'
+                : 'Synthetic example. With ₱150.00 our amount converter changes only three things: 010211 → 010212, 5406150.00 is inserted before 5802PH, and the checksum is recalculated (6304 9252). Everything else stays byte for byte the same.'}
+            </p>
             <div className="overflow-x-auto rounded-2xl border border-slate-200">
               <table className="min-w-full text-sm">
                 <thead className="bg-slate-50 text-left">
@@ -289,7 +284,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                           {required ? (locale === 'de' ? 'Pflicht' : 'Required') : 'Optional'}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-slate-600">{description}</td>
+                      <td className="px-4 py-3 text-slate-600">{description[locale === 'de' ? 'de' : 'en']}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -376,12 +371,12 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
           style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe' }}
         >
           <p className="font-semibold text-lg" style={{ color: '#1e3a5f' }}>
-            {locale === 'de' ? 'Bereit, Ihren QR Ph-Code zu erstellen?' : 'Ready to generate your QR Ph Code?'}
+            {locale === 'de' ? 'Einen festen Betrag zu deinem QR Ph hinzufügen?' : 'Add a fixed amount to your QR Ph?'}
           </p>
           <p className="text-sm" style={{ color: '#1e40af' }}>
             {locale === 'de'
-              ? 'Kostenlos, sofort, funktioniert mit GCash, Maya und allen InstaPay-Apps.'
-              : 'Free, instant, works with GCash, Maya and all InstaPay apps.'}
+              ? 'Wir erstellen keine QR-Ph-Codes von Grund auf — wir erweitern den Code, den deine Bank oder dein E-Wallet ausgestellt hat. Teste zuerst mit einem kleinen Betrag.'
+              : "We don't create QR Ph codes from scratch — we extend the code your bank or e-wallet issued. Test with a small amount first."}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
@@ -389,7 +384,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
               className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
               style={{ backgroundColor: PH_BLUE }}
             >
-              {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
             </Link>
             <Link
               href="/qr-ph/faq"

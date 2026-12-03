@@ -272,19 +272,19 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* CTA */}
         <div className="rounded-2xl p-6 text-center space-y-3" style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe' }}>
           <p className="font-semibold text-lg" style={{ color: '#1e3a8a' }}>
-            {de ? 'Ein QR-Ph-Code für beide Apps' : 'One QR Ph code for both apps'}
+            {de ? 'Ein QR-Ph-Code für beide Apps — jetzt mit festem Betrag' : 'One QR Ph code for both apps — now with a fixed amount'}
           </p>
           <p className="text-sm text-slate-600">
             {de
-              ? 'Erstelle einen Code nach dem QR-Ph-Standard. Die Akzeptanz selbst erstellter Codes kann variieren — teste zuerst mit einem kleinen Betrag.'
-              : 'Create a code built to the QR Ph standard. Acceptance of self-generated codes can vary — test with a small amount first.'}
+              ? 'Wir erstellen keine QR-Ph-Codes von Grund auf — deine Bank oder dein E-Wallet stellt sie aus (in GCash oder Maya: „Receive“ / „My QR“). Unser Tool fügt deinem vorhandenen Code einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+              : 'We don\'t create QR Ph codes from scratch — your bank or e-wallet issues them (in GCash or Maya: "Receive" / "My QR"). Our tool adds a fixed amount to the code you already have. Test with a small amount first.'}
           </p>
           <Link
             href="/qr-ph/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#0038A8' }}
           >
-            {de ? 'QR-Ph-Code erstellen →' : 'Create QR Ph Code →'}
+            {de ? 'Betrag zu deinem QR Ph hinzufügen →' : 'Add an amount to your QR Ph →'}
           </Link>
         </div>
 

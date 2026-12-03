@@ -178,7 +178,7 @@
     "merchantNameLabel": "Empfänger",
     "currencyLabel": "Währung",
     "amountLabel": "Betrag",
-    "memoLabel": "Memo",
+    "memoLabel": "Rechnungsnummer",
     "referenceIdLabel": "Referenz-ID",
     "advancedSettings": "Erweiterte Einstellungen",
     "scanWith": "Mit HSBC HK, Hang Seng, PayMe oder jeder FPS-App scannen",
@@ -218,32 +218,12 @@
     }
   },
   "duitnow": {
-    "title": "DuitNow QR Generator",
-    "description": "DuitNow QR-Codes für malaysische Zahlungen erstellen",
+    "title": "DuitNow-QR-Betrag einfügen",
+    "description": "Festen Betrag in deinen vorhandenen statischen DuitNow QR einfügen",
     "guideTitle": "Wie DuitNow funktioniert",
     "guideDescription": "Vollständiger Guide zu Malaysias Echtzeit-Zahlungssystem",
     "faqTitle": "DuitNow FAQ",
-    "faqDescription": "25 Fragen zu DuitNow beantwortet",
-    "keyLabel": "DuitNow ID",
-    "keyPlaceholder": "01X-XXXXXXXX oder IC-Nummer",
-    "keyDetected": "Erkannt",
-    "merchantNameLabel": "Händlername",
-    "merchantCityLabel": "Stadt",
-    "amountLabel": "Betrag (MYR)",
-    "billDetailsLabel": "Rechnungsdetails",
-    "referenceIdLabel": "Referenz-ID",
-    "advancedSettings": "Erweiterte Einstellungen",
-    "scanWith": "Mit Maybank2u, CIMB, Touch 'n Go oder jeder DuitNow-App scannen",
-    "downloadPng": "PNG herunterladen",
-    "copyPayload": "Payload kopieren",
-    "copied": "Kopiert!",
-    "keyTypes": {
-      "mobile": "Mobilnummer",
-      "ic": "MyKad IC-Nummer",
-      "passport": "Reisepass",
-      "business": "Unternehmen (ROC/ROB)",
-      "others": "Sonstige"
-    }
+    "faqDescription": "25 Fragen zu DuitNow beantwortet"
   },
   "paynow": {
     "title": "PayNow QR Generator",
@@ -271,30 +251,12 @@
     }
   },
   "qrph": {
-    "title": "QR Ph Generator",
-    "description": "QR Ph-Codes für philippinische Zahlungen erstellen",
+    "title": "QR-Ph-Betrag einfügen",
+    "description": "Festen Betrag in deinen vorhandenen statischen QR Ph einfügen",
     "guideTitle": "Wie QR Ph funktioniert",
     "guideDescription": "Vollständiger Guide zum nationalen QR-Zahlungsstandard der Philippinen",
     "faqTitle": "QR Ph FAQ",
-    "faqDescription": "25 Fragen zu QR Ph beantwortet",
-    "keyLabel": "QR Ph-Schlüssel",
-    "keyPlaceholder": "09XXXXXXXXX, Kontonummer oder E-Mail",
-    "keyDetected": "Erkannt",
-    "merchantNameLabel": "Empfängername",
-    "merchantCityLabel": "Stadt",
-    "amountLabel": "Betrag (PHP)",
-    "purposeLabel": "Verwendungszweck",
-    "referenceIdLabel": "Referenz-ID",
-    "advancedSettings": "Erweiterte Einstellungen",
-    "scanWith": "Mit GCash, Maya, BDO, BPI oder jeder InstaPay-App scannen",
-    "downloadPng": "PNG herunterladen",
-    "copyPayload": "Payload kopieren",
-    "copied": "Kopiert!",
-    "keyTypes": {
-      "mobile": "Mobilnummer",
-      "account": "Bankkonto",
-      "email": "E-Mail-Adresse"
-    }
+    "faqDescription": "25 Fragen zu QR Ph beantwortet"
   },
   "codi": {
     "title": "SPEI-/CLABE-Überweisungs-QR (Mexiko)",

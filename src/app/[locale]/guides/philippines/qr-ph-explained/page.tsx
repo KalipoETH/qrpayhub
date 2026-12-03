@@ -28,27 +28,26 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   };
 }
 
-// Generated with generateQRPhPayload() from src/lib/standards/qrph.ts:
-// { proxyType: 'mobile', proxyValue: '09171234567', merchantName: 'Sari-Sari ni Aling Rosa',
-//   merchantCity: 'Cebu City', amount: 150, referenceId: 'INV001' }
+// Synthetic merchant (P2M) code — not a real account. Static version converted
+// with ₱150.00 by our amount converter (src/lib/standards/qrph.ts); CRC verified.
 const EXAMPLE_PAYLOAD =
-  '00020101021226450014PH.INSTAPAY.ME0106MSISDN0213+6391712345675204000053036085406150.005802PH5923SARI-SARI NI ALING ROSA6009CEBU CITY62100506INV0016304C9FA';
+  '00020101021228470011ph.ppmi.p2m0111BNORPHMMXXX0313TEST0000000015204541153036085406150.005802PH5920SARI-SARI TEST STORE6009Cebu City63048937';
 
 const TAGS = [
-  { id: '00', en: ['Payload Format Indicator', '01'],                                              de: ['Payload-Format-Indikator', '01'] },
-  { id: '01', en: ['Point of Initiation', '11 = no amount (static) · 12 = amount included'],         de: ['Point of Initiation', '11 = ohne Betrag (statisch) · 12 = mit Betrag'] },
-  { id: '26', en: ['Merchant Account Information', 'Template with sub-tags 00 / 01 / 02'],          de: ['Händlerkonto-Informationen', 'Template mit Sub-Tags 00 / 01 / 02'] },
-  { id: '26.00', en: ['AID', 'PH.INSTAPAY.ME'],                                                    de: ['AID', 'PH.INSTAPAY.ME'] },
-  { id: '26.01', en: ['Proxy type', 'MSISDN (mobile) · ACCT (account) · EMAIL'],                   de: ['Proxy-Typ', 'MSISDN (Handy) · ACCT (Konto) · EMAIL'] },
-  { id: '26.02', en: ['Proxy value', 'e.g. +639171234567 (09… is normalised to +63…)'],            de: ['Proxy-Wert', 'z. B. +639171234567 (09… wird zu +63… normalisiert)'] },
-  { id: '52', en: ['Merchant Category Code', '0000'],                                               de: ['Händlerkategorie (MCC)', '0000'] },
-  { id: '53', en: ['Transaction Currency', '608 (PHP)'],                                            de: ['Transaktionswährung', '608 (PHP)'] },
-  { id: '54', en: ['Transaction Amount', 'Optional, 2 decimals — e.g. 150.00'],                     de: ['Transaktionsbetrag', 'Optional, 2 Nachkommastellen — z. B. 150.00'] },
-  { id: '58', en: ['Country Code', 'PH'],                                                           de: ['Ländercode', 'PH'] },
-  { id: '59', en: ['Merchant Name', 'Uppercase, max. 25 characters'],                               de: ['Händlername', 'Großbuchstaben, max. 25 Zeichen'] },
-  { id: '60', en: ['Merchant City', 'Uppercase, max. 15 characters'],                               de: ['Händlerstadt', 'Großbuchstaben, max. 15 Zeichen'] },
-  { id: '62', en: ['Additional Data', '05 = reference (*** if empty) · 08 = purpose (optional, max. 35)'], de: ['Zusatzdaten', '05 = Referenz (*** wenn leer) · 08 = Zweck (optional, max. 35)'] },
-  { id: '63', en: ['CRC', 'CRC16-CCITT (poly 0x1021, init 0xFFFF), 4 hex characters'],               de: ['CRC', 'CRC16-CCITT (Poly 0x1021, Init 0xFFFF), 4 Hex-Zeichen'] },
+  { id: '00',    en: ['Payload Format Indicator', '01'],                                                 de: ['Payload-Format-Indikator', '01'] },
+  { id: '01',    en: ['Point of Initiation', '11 = no amount (static) · 12 = amount included'],          de: ['Point of Initiation', '11 = ohne Betrag (statisch) · 12 = mit Betrag'] },
+  { id: '27',    en: ['Personal (P2P) template', 'Sub-tag 00 = com.p2pqrpay'],                           de: ['Privat-Template (P2P)', 'Sub-Tag 00 = com.p2pqrpay'] },
+  { id: '28',    en: ['Merchant (P2M) template', 'Sub-tag 00 = ph.ppmi.p2m'],                            de: ['Händler-Template (P2M)', 'Sub-Tag 00 = ph.ppmi.p2m'] },
+  { id: '27/28.01', en: ['Issuer BIC', 'e.g. GXCHPHM2XXX (GCash), PAPHPHM1XXX (Maya), BNORPHMMXXX (BDO)'], de: ['BIC des Ausstellers', 'z. B. GXCHPHM2XXX (GCash), PAPHPHM1XXX (Maya), BNORPHMMXXX (BDO)'] },
+  { id: '27/28.02+', en: ['Account reference', 'Set by the issuing bank or e-wallet'],                   de: ['Kontoreferenz', 'Von der ausgebenden Bank bzw. dem E-Wallet festgelegt'] },
+  { id: '52',    en: ['Merchant Category Code', 'e.g. 5411'],                                            de: ['Händlerkategorie (MCC)', 'z. B. 5411'] },
+  { id: '53',    en: ['Transaction Currency', '608 (PHP)'],                                              de: ['Transaktionswährung', '608 (PHP)'] },
+  { id: '54',    en: ['Transaction Amount', 'Optional, 2 decimals — e.g. 150.00'],                       de: ['Transaktionsbetrag', 'Optional, 2 Nachkommastellen — z. B. 150.00'] },
+  { id: '58',    en: ['Country Code', 'PH'],                                                             de: ['Ländercode', 'PH'] },
+  { id: '59',    en: ['Name', 'Merchant name; personal codes often masked, e.g. JU*N D.'],               de: ['Name', 'Händlername; bei Privat-Codes oft maskiert, z. B. JU*N D.'] },
+  { id: '60',    en: ['City', 'e.g. Cebu City'],                                                         de: ['Stadt', 'z. B. Cebu City'] },
+  { id: '62',    en: ['Additional Data', 'Optional, set by the issuer'],                                 de: ['Zusatzdaten', 'Optional, vom Aussteller festgelegt'] },
+  { id: '63',    en: ['CRC', 'CRC16-CCITT (poly 0x1021, init 0xFFFF), 4 hex characters'],                de: ['CRC', 'CRC16-CCITT (Poly 0x1021, Init 0xFFFF), 4 Hex-Zeichen'] },
 ];
 
 const STATIC_VS_DYNAMIC = [
@@ -69,14 +68,14 @@ const QRPH_VS_APP = [
 const HOW_STEPS_EN = [
   'The merchant displays one QR Ph code — printed (static) or shown on a till with the amount (dynamic).',
   'The customer opens GCash, Maya or a participating bank app and taps the scan or "Pay QR" option.',
-  'The app reads the EMV fields: recipient, name, city and — if included — the amount.',
+  'The app reads the EMV fields: the issuer BIC and account reference in tag 27 or 28, name, city and — if included — the amount.',
   'The customer checks the name and amount, then confirms with MPIN or biometrics.',
   'The payment is routed over InstaPay and settles in real time; both sides get a confirmation.',
 ];
 const HOW_STEPS_DE = [
   'Der Händler zeigt einen QR-Ph-Code — ausgedruckt (statisch) oder mit Betrag an der Kasse (dynamisch).',
   'Der Kunde öffnet GCash, Maya oder eine teilnehmende Banking-App und tippt auf Scannen bzw. „Pay QR“.',
-  'Die App liest die EMV-Felder: Empfänger, Name, Stadt und — falls enthalten — den Betrag.',
+  'Die App liest die EMV-Felder: BIC des Ausstellers und Kontoreferenz in Tag 27 oder 28, Name, Stadt und — falls enthalten — den Betrag.',
   'Der Kunde prüft Name und Betrag und bestätigt per MPIN oder Biometrie.',
   'Die Zahlung läuft über InstaPay und wird in Echtzeit abgewickelt; beide Seiten erhalten eine Bestätigung.',
 ];
@@ -270,8 +269,8 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           <h2 className="text-2xl font-bold text-slate-900">{de ? 'Der QR-Ph-Payload — technisch' : 'The QR Ph Payload — Technical'}</h2>
           <p className="text-slate-600 leading-relaxed text-[15px]">
             {de
-              ? 'Ein QR-Ph-Code ist ein Textstring aus EMV-TLV-Feldern: jeweils 2 Ziffern Tag-ID, 2 Ziffern Länge, dann der Wert. Die Tabelle zeigt genau die Felder, die unser Generator erzeugt.'
-              : 'A QR Ph code is a text string of EMV TLV fields: 2 digits tag ID, 2 digits length, then the value. The table shows exactly the fields our generator produces.'}
+              ? 'Ein QR-Ph-Code ist ein Textstring aus EMV-TLV-Feldern: jeweils 2 Ziffern Tag-ID, 2 Ziffern Länge, dann der Wert. Ein Code enthält entweder Tag 27 (privat) oder Tag 28 (Händler).'
+              : 'A QR Ph code is a text string of EMV TLV fields: 2 digits tag ID, 2 digits length, then the value. A code carries either tag 27 (personal) or tag 28 (merchant).'}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-slate-200">
             <table className="min-w-full text-sm">
@@ -299,19 +298,19 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </div>
           <div className="space-y-2">
             <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-              {de ? 'Beispiel-Payload (mit unserem Generator erzeugt, gültige CRC)' : 'Example payload (generated with our tool, valid CRC)'}
+              {de ? 'Beispiel-Payload (synthetisch, gültige CRC)' : 'Example payload (synthetic, valid CRC)'}
             </p>
             <pre className="bg-slate-100 text-slate-800 text-xs rounded-xl p-4 overflow-x-auto whitespace-pre-wrap break-all">{EXAMPLE_PAYLOAD}</pre>
             <p className="text-sm text-slate-500">
               {de
-                ? 'Fiktiver Sari-Sari-Laden in Cebu City, Handynummer 0917 123 4567, Betrag ₱150.00, Referenz INV001. Daher Tag 01 = 12 und Tag 54 = 150.00.'
-                : 'A fictitious sari-sari store in Cebu City, mobile number 0917 123 4567, amount ₱150.00, reference INV001. Hence tag 01 = 12 and tag 54 = 150.00.'}
+                ? 'Fiktiver Händler-Code (Tag 28, BIC von BDO, Test-Kontoreferenz) für einen Sari-Sari-Laden in Cebu City, mit unserem Betragskonverter auf ₱150.00 gesetzt. Daher Tag 01 = 12 und Tag 54 = 150.00.'
+                : 'A fictitious merchant code (tag 28, BDO\'s BIC, test account reference) for a sari-sari store in Cebu City, set to ₱150.00 with our amount converter. Hence tag 01 = 12 and tag 54 = 150.00.'}
             </p>
           </div>
           <div className="rounded-xl p-4 text-sm" style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', color: '#1e3a8a' }}>
             ℹ️ {de
-              ? 'Codes, die Banken und E-Wallets ausgeben, können zusätzliche oder andere anbieterspezifische Unterfelder enthalten — ein Code aus deiner Bank-App sieht also nicht zwingend identisch aus. Teste einen selbst erstellten Code zuerst mit einem kleinen Betrag in der App, mit der bezahlt werden soll.'
-              : "Codes issued by banks and e-wallets can contain additional or different provider-specific sub-fields — so a code from your bank app won't necessarily look identical. Test a code you created with a small amount first, in the app that will be used to pay."}
+              ? 'Die Kontoreferenz in Tag 27/28 kann nur die ausgebende Bank bzw. das E-Wallet erzeugen — deshalb lässt sich ein funktionierender QR Ph nicht aus einer Telefonnummer bauen. Unser Tool fügt nur einem Code, den du bereits hast, einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+              : "Only the issuing bank or e-wallet can create the account reference in tag 27/28 — so a working QR Ph can't be built from a phone number. Our tool only adds a fixed amount to a code you already have. Test with a small amount first."}
           </div>
         </section>
 
@@ -324,8 +323,8 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           />
           <p className="text-sm text-slate-500">
             {de
-              ? 'Unser Generator setzt Tag 01 auf 12, sobald ein Betrag eingetragen ist, und auf 11, wenn das Feld leer bleibt.'
-              : 'Our generator sets tag 01 to 12 as soon as an amount is entered, and to 11 when the field is left empty.'}
+              ? 'Unser Betragskonverter macht aus einem statischen Code einen mit festem Betrag: Tag 01 wird 12, Tag 54 wird eingefügt, die Prüfsumme neu berechnet.'
+              : 'Our amount converter turns a static code into one with a fixed amount: tag 01 becomes 12, tag 54 is inserted and the checksum is recalculated.'}
           </p>
         </section>
 
@@ -346,19 +345,19 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* CTA */}
         <div className="rounded-2xl p-6 text-center space-y-3" style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe' }}>
           <p className="font-semibold text-lg" style={{ color: '#1e3a8a' }}>
-            {de ? 'Einen QR-Ph-Code erstellen' : 'Generate a QR Ph code'}
+            {de ? 'Einen festen Betrag zu deinem QR Ph hinzufügen' : 'Add a fixed amount to your QR Ph'}
           </p>
           <p className="text-sm text-slate-600">
             {de
-              ? 'Mit Handynummer, Kontonummer oder E-Mail als Schlüssel, mit oder ohne Betrag — direkt im Browser.'
-              : 'Using a mobile number, account number or email as the key, with or without an amount — right in your browser.'}
+              ? 'Wir erstellen keine QR-Ph-Codes von Grund auf — deine Bank oder dein E-Wallet stellt sie aus (in GCash oder Maya: „Receive“ / „My QR“). Unser Tool fügt deinem vorhandenen Code einen festen Betrag hinzu, direkt im Browser.'
+              : 'We don\'t create QR Ph codes from scratch — your bank or e-wallet issues them (in GCash or Maya: "Receive" / "My QR"). Our tool adds a fixed amount to the code you already have, right in your browser.'}
           </p>
           <Link
             href="/qr-ph/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#0038A8' }}
           >
-            {de ? 'QR-Ph-Code erstellen →' : 'Create QR Ph Code →'}
+            {de ? 'Betrag zu deinem QR Ph hinzufügen →' : 'Add an amount to your QR Ph →'}
           </Link>
         </div>
 

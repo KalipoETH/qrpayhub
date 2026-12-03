@@ -19,7 +19,7 @@ export const duitnowFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What types of DuitNow IDs exist?',
         answer:
-          'There are five DuitNow proxy types: mobile number (Malaysian format 01X-XXXXXXXX), MyKad IC number (12-digit Malaysian ID), passport number (for non-citizens), business registration number (ROC/ROB), and "Others" for special identifiers.',
+          'For transfers by ID there are five DuitNow ID types: mobile number (Malaysian format 01X-XXXXXXXX), MyKad IC number (12-digit Malaysian ID), passport number (for non-citizens), business registration number (ROC/ROB), and "Others" for special identifiers. A DuitNow QR code doesn\'t contain these IDs — it carries an acquirer ID and a QR ID instead.',
       },
       {
         question: 'Which banks support DuitNow?',
@@ -57,9 +57,9 @@ export const duitnowFAQContent: LocalizedContent<FAQContent> = {
           'Malaysia has bilateral QR payment linkages with Singapore (PayNow), Thailand (PromptPay), Indonesia (QRIS), and Philippines (QR Ph) through ASEAN-wide QR interoperability initiatives.',
       },
       {
-        question: 'What is the AID for DuitNow QR?',
+        question: 'What identifies a DuitNow QR code?',
         answer:
-          'The DuitNow QR AID (Application Identifier) is "A000000693010011", placed in EMV tag ID 26 of the QR payload. This uniquely identifies the code as a DuitNow payment.',
+          'Tag 26 carries PayNet\'s AID "A0000006150001" in sub-tag 00, the acquirer ID in sub-tag 01 (e.g. 588734 for Maybank) and the QR ID in sub-tag 02. The payload also starts with 000202 — DuitNow uses payload format indicator 02 — and has country MY and currency 458 (MYR).',
       },
       {
         question: 'How do I register for DuitNow?',
@@ -112,14 +112,14 @@ export const duitnowFAQContent: LocalizedContent<FAQContent> = {
           'Both are national instant payment systems. DuitNow operates across all Malaysian banks (interoperable), while GoPay is an app-specific wallet (though QRIS unifies them at the QR level). DuitNow transfers are bank-to-bank; GoPay transfers can be wallet-to-wallet.',
       },
       {
-        question: 'What is the DuitNow proxy normalization for mobile numbers?',
+        question: 'Does a DuitNow QR code contain my phone number?',
         answer:
-          'Malaysian mobile numbers are normalized in DuitNow QR codes: "0123456789" becomes "60123456789" (replace leading 0 with country code 60). "+60123456789" stays "60123456789" (remove the plus sign).',
+          'No. Your mobile number is a DuitNow ID for transfers by ID. A DuitNow QR code carries the acquirer ID and a QR ID issued by your bank or e-wallet instead — which is why it can\'t be built from a phone number.',
       },
       {
-        question: 'Is there an API for DuitNow QR generation?',
+        question: 'Can I create a DuitNow QR code myself?',
         answer:
-          'qrpayhub.com will offer a REST API for DuitNow QR generation as part of the API plan (coming soon).',
+          'Not from scratch: the acquirer ID and QR ID come from your bank or e-wallet. Get your static DuitNow QR from your bank or e-wallet app. The QRPayHub DuitNow QR Amount Converter can then add a fixed amount to it — test with a small amount first.',
       },
       {
         question: 'What happened to IBG (Interbank GIRO) after DuitNow?',
@@ -151,7 +151,7 @@ export const duitnowFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Welche DuitNow-ID-Typen gibt es?',
         answer:
-          'Es gibt fünf DuitNow-Proxy-Typen: Mobiltelefonnummer (malaysisches Format 01X-XXXXXXXX), MyKad-Ausweisnummer (12-stellige malaysische ID), Passnummer (für Nicht-Staatsbürger), Unternehmensregistrierungsnummer (ROC/ROB) und „Sonstige" für besondere Kennungen.',
+          'Für Überweisungen per ID gibt es fünf DuitNow-ID-Typen: Mobiltelefonnummer (malaysisches Format 01X-XXXXXXXX), MyKad-Ausweisnummer (12-stellige malaysische ID), Passnummer (für Nicht-Staatsbürger), Unternehmensregistrierungsnummer (ROC/ROB) und „Sonstige“ für besondere Kennungen. Ein DuitNow QR-Code enthält diese IDs nicht — er trägt stattdessen eine Acquirer-ID und eine QR-ID.',
       },
       {
         question: 'Welche Banken unterstützen DuitNow?',
@@ -189,9 +189,9 @@ export const duitnowFAQContent: LocalizedContent<FAQContent> = {
           'Malaysia hat bilaterale QR-Zahlungsverbindungen mit Singapur (PayNow), Thailand (PromptPay), Indonesien (QRIS) und den Philippinen (QR Ph) im Rahmen ASEAN-weiter QR-Interoperabilitätsinitiativen.',
       },
       {
-        question: 'Was ist die AID für DuitNow QR?',
+        question: 'Woran erkennt man einen DuitNow QR-Code?',
         answer:
-          'Der DuitNow QR AID (Application Identifier) lautet „A000000693010011" und befindet sich in EMV-Tag ID 26 des QR-Payloads. Dieser identifiziert den Code eindeutig als DuitNow-Zahlung.',
+          'Tag 26 trägt PayNets AID „A0000006150001“ in Sub-Tag 00, die Acquirer-ID in Sub-Tag 01 (z. B. 588734 für Maybank) und die QR-ID in Sub-Tag 02. Außerdem beginnt der Payload mit 000202 — DuitNow verwendet Payload Format Indicator 02 — mit Land MY und Währung 458 (MYR).',
       },
       {
         question: 'Wie registriere ich mich für DuitNow?',
@@ -244,14 +244,14 @@ export const duitnowFAQContent: LocalizedContent<FAQContent> = {
           'Beide sind nationale Sofortzahlungssysteme. DuitNow operiert über alle malaysischen Banken (interoperabel), während GoPay ein app-spezifisches Wallet ist (obwohl QRIS sie auf QR-Ebene vereinheitlicht). DuitNow-Überweisungen sind bank-zu-bank; GoPay-Überweisungen können wallet-zu-wallet sein.',
       },
       {
-        question: 'Was ist die DuitNow-Proxy-Normalisierung für Mobilnummern?',
+        question: 'Enthält ein DuitNow QR-Code meine Telefonnummer?',
         answer:
-          'Malaysische Mobiltelefonnummern werden in DuitNow QR-Codes normalisiert: „0123456789" wird zu „60123456789" (führende 0 durch Ländervorwahl 60 ersetzen). „+60123456789" wird zu „60123456789" (Plus-Zeichen entfernen).',
+          'Nein. Deine Mobilnummer ist eine DuitNow-ID für Überweisungen per ID. Ein DuitNow QR-Code trägt stattdessen die Acquirer-ID und eine QR-ID, die deine Bank oder dein E-Wallet vergibt — deshalb lässt er sich nicht aus einer Telefonnummer bauen.',
       },
       {
-        question: 'Gibt es eine API für die DuitNow QR-Generierung?',
+        question: 'Kann ich einen DuitNow QR-Code selbst erstellen?',
         answer:
-          'qrpayhub.com wird im Rahmen des API-Plans (demnächst verfügbar) eine REST-API für die DuitNow QR-Generierung anbieten.',
+          'Nicht von Grund auf: Acquirer-ID und QR-ID kommen von deiner Bank oder deinem E-Wallet. Hol dir deinen statischen DuitNow QR aus deiner Bank- oder E-Wallet-App. Der QRPayHub-Betragskonverter für DuitNow QR kann ihm dann einen festen Betrag hinzufügen — teste zuerst mit einem kleinen Betrag.',
       },
       {
         question: 'Was geschah mit IBG (Interbank GIRO) nach DuitNow?',

@@ -178,7 +178,7 @@
     "merchantNameLabel": "Payee Name",
     "currencyLabel": "Currency",
     "amountLabel": "Amount",
-    "memoLabel": "Memo",
+    "memoLabel": "Bill number",
     "referenceIdLabel": "Reference ID",
     "advancedSettings": "Advanced Settings",
     "scanWith": "Scan with HSBC HK, Hang Seng, PayMe or any FPS app",
@@ -218,32 +218,12 @@
     }
   },
   "duitnow": {
-    "title": "DuitNow QR Generator",
-    "description": "Generate DuitNow QR codes for Malaysian payments",
+    "title": "DuitNow QR Amount Converter",
+    "description": "Add a fixed amount to your existing static DuitNow QR",
     "guideTitle": "How DuitNow Works",
     "guideDescription": "Complete guide to Malaysia's instant payment system",
     "faqTitle": "DuitNow FAQ",
-    "faqDescription": "25 questions about DuitNow answered",
-    "keyLabel": "DuitNow ID",
-    "keyPlaceholder": "01X-XXXXXXXX or IC number",
-    "keyDetected": "Detected",
-    "merchantNameLabel": "Merchant Name",
-    "merchantCityLabel": "City",
-    "amountLabel": "Amount (MYR)",
-    "billDetailsLabel": "Bill Details",
-    "referenceIdLabel": "Reference ID",
-    "advancedSettings": "Advanced Settings",
-    "scanWith": "Scan with Maybank2u, CIMB, Touch 'n Go or any DuitNow app",
-    "downloadPng": "Download PNG",
-    "copyPayload": "Copy Payload",
-    "copied": "Copied!",
-    "keyTypes": {
-      "mobile": "Mobile Number",
-      "ic": "MyKad IC Number",
-      "passport": "Passport",
-      "business": "Business (ROC/ROB)",
-      "others": "Others"
-    }
+    "faqDescription": "25 questions about DuitNow answered"
   },
   "paynow": {
     "title": "PayNow QR Generator",
@@ -271,30 +251,12 @@
     }
   },
   "qrph": {
-    "title": "QR Ph Generator",
-    "description": "Generate QR Ph codes for Philippine payments",
+    "title": "QR Ph Amount Converter",
+    "description": "Add a fixed amount to your existing static QR Ph",
     "guideTitle": "How QR Ph Works",
     "guideDescription": "Complete guide to the Philippines' national QR payment standard",
     "faqTitle": "QR Ph FAQ",
-    "faqDescription": "25 questions about QR Ph answered",
-    "keyLabel": "QR Ph Key",
-    "keyPlaceholder": "09XXXXXXXXX, account number or email",
-    "keyDetected": "Detected",
-    "merchantNameLabel": "Payee Name",
-    "merchantCityLabel": "City",
-    "amountLabel": "Amount (PHP)",
-    "purposeLabel": "Purpose",
-    "referenceIdLabel": "Reference ID",
-    "advancedSettings": "Advanced Settings",
-    "scanWith": "Scan with GCash, Maya, BDO, BPI or any InstaPay app",
-    "downloadPng": "Download PNG",
-    "copyPayload": "Copy Payload",
-    "copied": "Copied!",
-    "keyTypes": {
-      "mobile": "Mobile Number",
-      "account": "Bank Account",
-      "email": "Email Address"
-    }
+    "faqDescription": "25 questions about QR Ph answered"
   },
   "codi": {
     "title": "SPEI / CLABE Transfer QR (Mexico)",

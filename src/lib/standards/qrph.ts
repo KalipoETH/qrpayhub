@@ -1,154 +1,109 @@
-import { validateQRPhKey, normalizeQRPhMobile, type QRPhProxyType } from '@/lib/validators/qrph';
-
-export type QRPhData = {
-  proxyType: QRPhProxyType;
-  proxyValue: string;
-  merchantName: string;   // max 25 chars
-  merchantCity: string;   // max 15 chars
-  amount?: number;        // in PHP, 2 decimal places
-  referenceId?: string;   // optional
-  purpose?: string;       // optional, max 35 chars
-};
-
-// ── EMV TLV helpers ───────────────────────────────────────────────────────────
-
-function buildTLV(id: string, value: string): string {
-  const length = String(value.length).padStart(2, '0');
-  return `${id}${length}${value}`;
-}
-
-// ── CRC16-CCITT (polynomial 0x1021, init 0xFFFF) ─────────────────────────────
-
-function crc16CCITT(data: string): string {
-  let crc = 0xffff;
-  for (let i = 0; i < data.length; i++) {
-    crc ^= data.charCodeAt(i) << 8;
-    for (let j = 0; j < 8; j++) {
-      crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
-    }
-  }
-  return crc.toString(16).toUpperCase().padStart(4, '0');
-}
-
-// ── Proxy type mapping ────────────────────────────────────────────────────────
-
-function proxyTypeToEMV(type: QRPhProxyType): string {
-  switch (type) {
-    case 'mobile':  return 'MSISDN';
-    case 'account': return 'ACCT';
-    case 'email':   return 'EMAIL';
-  }
-}
-
-function normalizeProxyValue(type: QRPhProxyType, value: string): string {
-  if (type === 'mobile') return normalizeQRPhMobile(value);
-  return value.trim();
-}
-
-// ── Payload generator ─────────────────────────────────────────────────────────
+import {
+  parseEMV,
+  subValue,
+  checkEMVAmount,
+  convertEMVToDynamic,
+  type EMVProfile,
+  type AmountCheck,
+} from '@/lib/emv-convert';
 
 /**
- * Generates a QR Ph payload following BSP EMV TLV specification.
+ * QR Ph static → dynamic amount converter.
  *
- * Field reference (EMV Merchant Presented Mode, QR Ph variant):
- *   ID 00 – Payload Format Indicator ("01")
- *   ID 01 – Point of Initiation Method ("11" static | "12" with amount)
- *   ID 26 – QR Ph Merchant Account Information
- *     ID 00 – AID: "PH.INSTAPAY.ME"
- *     ID 01 – Proxy Type: MSISDN | ACCT | EMAIL
- *     ID 02 – Proxy Value (normalised)
- *   ID 52 – Merchant Category Code ("0000")
- *   ID 53 – Transaction Currency ("608" = PHP)
- *   ID 54 – Transaction Amount (optional)
- *   ID 58 – Country Code ("PH")
- *   ID 59 – Merchant Name (uppercase, max 25 chars)
- *   ID 60 – Merchant City (uppercase, max 15 chars)
- *   ID 62 – Additional Data Field Template
- *     ID 05 – Reference / Bill Number
- *     ID 08 – Purpose / Terminal Label
- *   ID 63 – CRC16-CCITT
+ * We do NOT build QR Ph codes from scratch: a working code carries the issuing
+ * bank's / e-wallet's data (BIC and account reference), which only that
+ * institution can issue. The user brings their own static QR Ph (e.g. the
+ * personal QR downloaded from GCash or Maya) and we set tag 01 = "12", set or
+ * replace tag 54 (PHP, 2 decimals) and recompute the CRC. Everything else is
+ * copied byte for byte.
+ *
+ * QR Ph layout reminders:
+ *   27  P2P template:  00 = "com.p2pqrpay", 01 = issuer BIC, …
+ *   28  P2M template:  00 = "ph.ppmi.p2m",  01 = acquirer BIC, …
+ *   53  "608" (PHP) · 58 "PH" · 59 name (P2P names are often masked, e.g. "JU*N D.") · 60 city
  */
-export function generateQRPhPayload(data: QRPhData): string {
-  const hasAmount = data.amount !== undefined && data.amount > 0;
-  const proxyValue = normalizeProxyValue(data.proxyType, data.proxyValue);
-  const emvType = proxyTypeToEMV(data.proxyType);
 
-  const merchantName = data.merchantName.trim().toUpperCase().slice(0, 25);
-  const merchantCity = data.merchantCity.trim().toUpperCase().slice(0, 15);
+export const QRPH_P2P_GUID = 'com.p2pqrpay';
+export const QRPH_P2M_GUID = 'ph.ppmi.p2m';
 
-  // ID 26 – QR Ph merchant account (sub-TLV)
-  const mchAcctContent =
-    buildTLV('00', 'PH.INSTAPAY.ME') +
-    buildTLV('01', emvType) +
-    buildTLV('02', proxyValue);
+export const QRPH_PROFILE: EMVProfile = {
+  name: 'QR Ph',
+  countryCode: 'PH',
+  currency: '608',
+  tag00: '01',
+  identifiers: [
+    { tags: [26, 51], guid: QRPH_P2P_GUID },
+    { tags: [26, 51], guid: QRPH_P2M_GUID },
+  ],
+  amountFormat: 'decimal2',
+  dynamicPOI: '12',
+};
 
-  // ID 62 – Additional data
-  const refValue = data.referenceId?.trim() || '***';
-  const purposeValue = data.purpose?.trim().slice(0, 35) || '';
-  let addlDataContent = buildTLV('05', refValue);
-  if (purposeValue) addlDataContent += buildTLV('08', purposeValue);
+/** InstaPay transfers are usually capped at ₱50,000 per transaction. */
+export const QRPH_SOFT_LIMIT = 50_000;
 
-  const parts: string[] = [
-    buildTLV('00', '01'),
-    buildTLV('01', hasAmount ? '12' : '11'),
-    buildTLV('26', mchAcctContent),
-    buildTLV('52', '0000'),
-    buildTLV('53', '608'),
-  ];
+/** Known issuer BICs (first 8 characters; branch code ignored). */
+export const QRPH_BANKS: Record<string, string> = {
+  GXCHPHM2: 'GCash',
+  PAPHPHM1: 'Maya',
+  BOPIPHMM: 'BPI',
+  BNORPHMM: 'BDO',
+  MBTCPHMM: 'Metrobank',
+  UBPHPHMM: 'UnionBank',
+  PNBMPHMM: 'PNB',
+  CHBKPHMM: 'China Bank',
+  RCBCPHMM: 'RCBC',
+  SETCPHMM: 'Security Bank',
+  TLBPPHMM: 'LANDBANK',
+  EWBCPHMM: 'EastWest Bank',
+};
 
-  if (hasAmount) {
-    parts.push(buildTLV('54', data.amount!.toFixed(2)));
-  }
-
-  parts.push(
-    buildTLV('58', 'PH'),
-    buildTLV('59', merchantName),
-    buildTLV('60', merchantCity),
-    buildTLV('62', addlDataContent),
-  );
-
-  const payloadBeforeCRC = parts.join('') + '6304';
-  const crc = crc16CCITT(payloadBeforeCRC);
-  return payloadBeforeCRC + crc;
+export function qrphBankName(bic?: string): string | undefined {
+  return bic ? QRPH_BANKS[bic.toUpperCase().slice(0, 8)] : undefined;
 }
 
-// ── Validator ─────────────────────────────────────────────────────────────────
+export type QRPhInfo = {
+  kind: 'p2p' | 'p2m';
+  templateTag: string;
+  bic?: string;
+  bankName?: string;
+  merchantName?: string;
+  merchantCity?: string;
+  amount?: string;
+  isDynamic: boolean;
+};
 
-export function validateQRPhData(data: QRPhData): Record<string, string> {
-  const errors: Record<string, string> = {};
+export type QRPhParseResult =
+  | { ok: true; info: QRPhInfo }
+  | { ok: false; error: 'empty' | 'damaged' | 'wrong_standard' };
 
-  if (!data.proxyValue.trim()) {
-    errors.proxyValue = 'QR Ph key is required';
-  } else {
-    const result = validateQRPhKey(data.proxyValue);
-    if (!result.valid) {
-      errors.proxyValue = result.error ?? 'Invalid QR Ph key';
-    }
-  }
+export function parseQRPh(payload: string): QRPhParseResult {
+  const parsed = parseEMV(payload, QRPH_PROFILE);
+  if (!parsed.ok) return parsed;
+  const { get, matches } = parsed;
+  const m = matches[0];
+  const bic = subValue(m.sub, '01');
+  const poi = get('01')?.value;
+  const amount = get('54')?.value;
+  return {
+    ok: true,
+    info: {
+      kind: m.guid.toLowerCase() === QRPH_P2M_GUID ? 'p2m' : 'p2p',
+      templateTag: m.tag,
+      bic,
+      bankName: qrphBankName(bic),
+      merchantName: get('59')?.value,
+      merchantCity: get('60')?.value,
+      amount,
+      isDynamic: poi === '12' && amount !== undefined,
+    },
+  };
+}
 
-  if (!data.merchantName.trim()) {
-    errors.merchantName = 'Payee name is required';
-  } else if (data.merchantName.trim().length > 25) {
-    errors.merchantName = 'Payee name must be 25 characters or fewer';
-  }
+export function checkQRPhAmount(amount: number): AmountCheck {
+  return checkEMVAmount(amount, QRPH_PROFILE, QRPH_SOFT_LIMIT);
+}
 
-  if (!data.merchantCity.trim()) {
-    errors.merchantCity = 'City is required';
-  } else if (data.merchantCity.trim().length > 15) {
-    errors.merchantCity = 'City must be 15 characters or fewer';
-  }
-
-  if (data.amount !== undefined && data.amount !== null && String(data.amount) !== '') {
-    if (data.amount <= 0) {
-      errors.amount = 'Amount must be greater than 0';
-    } else if (data.amount > 9_999_999.99) {
-      errors.amount = 'Amount exceeds maximum (₱9,999,999.99)';
-    }
-  }
-
-  if (data.purpose && data.purpose.trim().length > 35) {
-    errors.purpose = 'Purpose must be 35 characters or fewer';
-  }
-
-  return errors;
+export function convertQRPhToDynamic(payload: string, amount: number) {
+  return convertEMVToDynamic(payload, amount, QRPH_PROFILE);
 }

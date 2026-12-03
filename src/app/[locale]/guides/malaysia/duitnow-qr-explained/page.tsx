@@ -9,9 +9,9 @@ import { buildAlternates, buildOpenGraph, buildTwitterCard } from '@/lib/seo';
 const TITLE_EN = "DuitNow QR Explained – Malaysia's National QR Standard 2026";
 const TITLE_DE = 'DuitNow QR erklärt – Malaysias nationaler QR-Standard 2026';
 const DESC_EN =
-  "DuitNow QR is Malaysia's unified QR payment standard by PayNet. Learn how it works technically, how it differs from single-app QR, and how to generate one.";
+  "DuitNow QR is Malaysia's unified QR payment standard by PayNet. Learn how it works technically, how it differs from single-app QR, and how to add a fixed amount to your code.";
 const DESC_DE =
-  'DuitNow QR ist Malaysias einheitlicher QR-Zahlungsstandard von PayNet. So funktioniert er technisch, so unterscheidet er sich von Single-App-QR-Codes – und so erstellst du einen.';
+  'DuitNow QR ist Malaysias einheitlicher QR-Zahlungsstandard von PayNet. So funktioniert er technisch, so unterscheidet er sich von Single-App-QR-Codes – und so fügst du deinem Code einen festen Betrag hinzu.';
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const { locale } = params;
@@ -37,43 +37,43 @@ const STATS = (locale: 'en' | 'de') => [
   { value: 'CRC16',    label: locale === 'de' ? 'Sicherheitsprüfsumme' : 'Security checksum' },
 ];
 
-// Matches the output of src/lib/standards/duitnow.ts (our generator).
+// Layout per PayNet's DuitNow QR examples.
 const EMV_TAGS = [
-  { tag: '00',    content: '01',               desc: { en: 'Payload Format Indicator',                       de: 'Payload-Format-Indikator' } },
-  { tag: '01',    content: '11 / 12',          desc: { en: 'Static (11) or Dynamic (12)',                    de: 'Statisch (11) oder Dynamisch (12)' } },
-  { tag: '26',    content: '…',                desc: { en: 'DuitNow Merchant Account Info',                  de: 'DuitNow-Händlerkontoinformationen' } },
-  { tag: '26.00', content: 'A000000693010011', desc: { en: 'DuitNow AID (Application ID)',                   de: 'DuitNow-AID (Anwendungs-ID)' } },
-  { tag: '26.01', content: '01 – 05',          desc: { en: 'Proxy type (01 mobile, 02 IC, 03 passport, 04 business, 05 others)', de: 'Proxy-Typ (01 Handy, 02 IC, 03 Pass, 04 Unternehmen, 05 Sonstige)' } },
-  { tag: '26.02', content: '60123456789',      desc: { en: 'Proxy value (mobile with 60 prefix)',            de: 'Proxy-Wert (Handy mit Präfix 60)' } },
-  { tag: '52',    content: '0000',             desc: { en: 'Merchant Category Code',                         de: 'Händlerkategoriecode' } },
+  { tag: '00',    content: '02',               desc: { en: 'Payload Format Indicator — DuitNow uses 02 (payloads start with 000202)', de: 'Payload-Format-Indikator — DuitNow verwendet 02 (Payload beginnt mit 000202)' } },
+  { tag: '01',    content: '11 / 12',          desc: { en: 'Static (11) or dynamic (12); PayNet\'s examples keep 11 with an amount', de: 'Statisch (11) oder dynamisch (12); PayNets Beispiele behalten 11 mit Betrag' } },
+  { tag: '26',    content: '…',                desc: { en: 'DuitNow template',                               de: 'DuitNow-Template' } },
+  { tag: '26.00', content: 'A0000006150001',   desc: { en: 'AID (PayNet)',                                   de: 'AID (PayNet)' } },
+  { tag: '26.01', content: '501664',           desc: { en: 'Acquirer ID (e.g. 588734 Maybank, 501664 Affin Bank)', de: 'Acquirer-ID (z. B. 588734 Maybank, 501664 Affin Bank)' } },
+  { tag: '26.02', content: '123456789',        desc: { en: 'QR ID, issued by the bank or e-wallet',          de: 'QR-ID, von der Bank bzw. dem E-Wallet vergeben' } },
+  { tag: '52',    content: '9999',             desc: { en: 'Merchant Category Code',                         de: 'Händlerkategoriecode' } },
   { tag: '53',    content: '458',              desc: { en: 'Currency (MYR)',                                 de: 'Währung (MYR)' } },
-  { tag: '54',    content: '15.00',            desc: { en: 'Amount (dynamic QR only)',                       de: 'Betrag (nur dynamischer QR)' } },
+  { tag: '54',    content: '25.00',            desc: { en: 'Amount, 2 decimals (optional)',                  de: 'Betrag, 2 Nachkommastellen (optional)' } },
   { tag: '58',    content: 'MY',               desc: { en: 'Country Code',                                   de: 'Ländercode' } },
-  { tag: '59',    content: 'Merchant Name',    desc: { en: 'Merchant Name (max 25)',                         de: 'Händlername (max. 25)' } },
-  { tag: '60',    content: 'Kuala Lumpur',     desc: { en: 'Merchant City (max 15)',                         de: 'Händlerstadt (max. 15)' } },
-  { tag: '62',    content: '…',                desc: { en: 'Additional data (bill details, reference)',      de: 'Zusatzdaten (Rechnungsdetails, Referenz)' } },
+  { tag: '59',    content: 'QRCSDNBHD',        desc: { en: 'Merchant Name',                                  de: 'Händlername' } },
+  { tag: '60',    content: 'BANGI',            desc: { en: 'Merchant City',                                  de: 'Händlerstadt' } },
+  { tag: '62',    content: '…',                desc: { en: 'Additional data (optional, set by the issuer)',  de: 'Zusatzdaten (optional, vom Aussteller festgelegt)' } },
   { tag: '63',    content: 'XXXX',             desc: { en: 'CRC16 Checksum',                                 de: 'CRC16-Prüfsumme' } },
 ];
 
-// Generated with generateDuitNowPayload() from our generator (valid CRC).
-const EXAMPLE_PAYLOAD = `000201
-010212
+// PayNet's official example 1, with the amount changed to RM 25.00 by our
+// amount converter (tag 01 stays 11 as in PayNet's examples, tag 54 → 25.00,
+// CRC recomputed and verified).
+const EXAMPLE_PAYLOAD = `000202
+010211
 2641
-  0016A000000693010011
-  010201
-  021160123456789
-52040000
+  0014A0000006150001
+  0106501664
+  0209123456789
+52049999
 5303458
-540515.00
+540525.00
 5802MY
-5917NASI LEMAK CORNER
-6012KUALA LUMPUR
-62110100
-  0503***
-6304B1BD`;
+5909QRCSDNBHD
+6005BANGI
+6304B486`;
 
 const STATIC_VS_DYNAMIC = (locale: 'en' | 'de') => [
-  { feature: locale === 'de' ? 'Tag 01' : 'Tag 01',           staticVal: '11',                                                  dynamicVal: '12' },
+  { feature: locale === 'de' ? 'Tag 01' : 'Tag 01',           staticVal: '11',                                                  dynamicVal: locale === 'de' ? '11 oder 12 (PayNet-Beispiele: 11)' : '11 or 12 (PayNet examples: 11)' },
   { feature: locale === 'de' ? 'Betrag' : 'Amount',           staticVal: locale === 'de' ? 'Zahler gibt ihn ein' : 'Payer enters it', dynamicVal: locale === 'de' ? 'Im QR enthalten (Tag 54)' : 'Embedded (tag 54)' },
   { feature: locale === 'de' ? 'Wiederverwendbar' : 'Reusable', staticVal: '✅',                                                dynamicVal: locale === 'de' ? 'Meist pro Zahlung' : 'Usually per payment' },
   { feature: locale === 'de' ? 'Typischer Einsatz' : 'Typical use', staticVal: locale === 'de' ? 'Aufkleber an der Kasse, Stände' : 'Counter stickers, stalls', dynamicVal: locale === 'de' ? 'Kassensysteme, Rechnungen, E-Commerce' : 'POS terminals, invoices, e-commerce' },
@@ -87,20 +87,20 @@ const COMPARISON = (locale: 'en' | 'de') => [
 ];
 
 const GENERATE_STEPS_EN = [
-  'Open the QRPayHub DuitNow generator',
-  'Enter your DuitNow ID (e.g. your Malaysian mobile number)',
-  'Add the merchant name and city',
-  'Optionally enter an amount to create a dynamic QR',
-  'Download the QR as PNG or copy the payload',
-  '✅ Print it or share it — any DuitNow app can scan it',
+  'Get your static DuitNow QR from your bank or e-wallet app (a screenshot or photo works)',
+  'Open the QRPayHub DuitNow QR Amount Converter and paste the payload or upload the image',
+  'Check that the merchant name, acquirer and QR ID are yours',
+  'Enter the amount in ringgit',
+  'Download the new QR as PNG or copy the payload',
+  '✅ Test with a small amount first',
 ];
 const GENERATE_STEPS_DE = [
-  'QRPayHub-DuitNow-Generator öffnen',
-  'DuitNow ID eingeben (z. B. deine malaysische Handynummer)',
-  'Händlername und Stadt ergänzen',
-  'Optional einen Betrag eingeben, um einen dynamischen QR zu erstellen',
-  'QR als PNG herunterladen oder Payload kopieren',
-  '✅ Ausdrucken oder teilen — jede DuitNow-App kann ihn scannen',
+  'Statischen DuitNow QR aus deiner Bank- oder E-Wallet-App holen (Screenshot oder Foto genügt)',
+  'QRPayHub-Betragskonverter für DuitNow QR öffnen und Payload einfügen oder Bild hochladen',
+  'Prüfen, ob Händlername, Acquirer und QR-ID zu dir gehören',
+  'Betrag in Ringgit eingeben',
+  'Neuen QR als PNG herunterladen oder Payload kopieren',
+  '✅ Zuerst mit einem kleinen Betrag testen',
 ];
 
 const JSON_LD_ARTICLE = {
@@ -116,8 +116,8 @@ const JSON_LD_ARTICLE = {
 const JSON_LD_HOWTO = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to generate a DuitNow QR code',
-  description: 'Create a DuitNow QR code for Malaysian payments with the free QRPayHub generator.',
+  name: 'How to add a fixed amount to a DuitNow QR code',
+  description: 'Add a fixed amount to the static DuitNow QR your bank or e-wallet issued, with the free QRPayHub amount converter.',
   step: GENERATE_STEPS_EN.map((text) => ({ '@type': 'HowToStep', text })),
 };
 
@@ -257,8 +257,9 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
                 <p>
                   Der Händler zeigt <strong>einen</strong> DuitNow-QR-Code — als Aufkleber, Aufsteller
                   oder auf dem Display des Kassensystems. Der Kunde scannt ihn mit einer beliebigen
-                  DuitNow-fähigen App. Die App liest aus dem Code, wohin das Geld gehen soll (die DuitNow
-                  ID des Händlers), zeigt den Händlernamen zur Kontrolle an und fragt nach Bestätigung.
+                  DuitNow-fähigen App. Die App liest aus dem Code, wohin das Geld gehen soll (Acquirer-ID
+                  und QR-ID, die die Bank des Händlers vergeben hat), zeigt den Händlernamen zur Kontrolle an
+                  und fragt nach Bestätigung.
                 </p>
                 <p>
                   Es gibt zwei Varianten: Ein <strong>statischer QR</strong> enthält keinen Betrag — der
@@ -277,8 +278,8 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
                 <p>
                   The merchant displays <strong>one</strong> DuitNow QR code — as a sticker, standee or
                   on the POS screen. The customer scans it with any DuitNow-enabled app. The app reads
-                  where the money should go (the merchant&apos;s DuitNow ID), shows the merchant name for
-                  confirmation and asks the customer to approve.
+                  where the money should go (the acquirer ID and QR ID issued by the merchant&apos;s bank),
+                  shows the merchant name for confirmation and asks the customer to approve.
                 </p>
                 <p>
                   There are two variants: a <strong>static QR</strong> contains no amount — the customer
@@ -302,8 +303,8 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </h2>
           <p className="text-slate-600 leading-relaxed text-[15px]">
             {locale === 'de'
-              ? 'So ist ein DuitNow-QR-Payload aufgebaut, wie ihn unser Generator erzeugt. Der Payload besteht aus TLV-Datenobjekten (Tag-Length-Value):'
-              : 'This is how a DuitNow QR payload is structured, as produced by our generator. The payload is made up of TLV (Tag-Length-Value) data objects:'}
+              ? 'So ist ein DuitNow-QR-Payload aufgebaut (nach den Beispielen von PayNet). Der Payload besteht aus TLV-Datenobjekten (Tag-Length-Value). Acquirer-ID und QR-ID vergibt die Bank bzw. das E-Wallet — deshalb lässt sich ein funktionierender Code nicht aus einer Telefonnummer bauen:'
+              : "This is how a DuitNow QR payload is structured (following PayNet's examples). The payload is made up of TLV (Tag-Length-Value) data objects. The acquirer ID and QR ID are issued by the bank or e-wallet — which is why a working code can't be built from a phone number:"}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-slate-200">
             <table className="min-w-full text-sm">
@@ -334,16 +335,16 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           </h2>
           <p className="text-slate-600 text-[15px]">
             {locale === 'de'
-              ? 'Ein dynamischer DuitNow QR über RM 15,00 an die Handynummer 012-345 6789 (formatiert zur besseren Lesbarkeit):'
-              : 'A dynamic DuitNow QR for RM 15.00 to the mobile number 012-345 6789 (formatted for readability):'}
+              ? 'Offizielles PayNet-Beispiel (Test-Händler), mit unserem Betragskonverter auf RM 25,00 gesetzt (formatiert zur besseren Lesbarkeit):'
+              : "PayNet's official example (test merchant), set to RM 25.00 with our amount converter (formatted for readability):"}
           </p>
           <pre className="bg-slate-900 text-red-300 rounded-2xl p-5 text-xs overflow-x-auto leading-relaxed font-mono">
             {EXAMPLE_PAYLOAD}
           </pre>
           <p className="text-xs text-slate-400">
             {locale === 'de'
-              ? '* Die letzten 4 Zeichen (B1BD) sind die CRC16-Prüfsumme über den gesamten vorherigen Payload. Im echten QR-Code steht alles in einer Zeile ohne Leerzeichen.'
-              : '* The last 4 characters (B1BD) are the CRC16 checksum over the entire preceding payload. In the real QR code everything is on one line without spaces.'}
+              ? '* Die letzten 4 Zeichen (B486) sind die CRC16-Prüfsumme über den gesamten vorherigen Payload. Im echten QR-Code steht alles in einer Zeile ohne Leerzeichen.'
+              : '* The last 4 characters (B486) are the CRC16 checksum over the entire preceding payload. In the real QR code everything is on one line without spaces.'}
           </p>
         </section>
 
@@ -411,7 +412,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* Generate */}
         <section className="space-y-4">
           <h2 className="text-2xl font-bold text-slate-900">
-            {locale === 'de' ? 'DuitNow QR erstellen' : 'How to Generate a DuitNow QR'}
+            {locale === 'de' ? 'Einen festen Betrag zu deinem DuitNow QR hinzufügen' : 'How to Add a Fixed Amount to Your DuitNow QR'}
           </h2>
           <StepList steps={locale === 'de' ? GENERATE_STEPS_DE : GENERATE_STEPS_EN} />
         </section>
@@ -419,14 +420,19 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* CTA */}
         <div className="rounded-2xl p-6 text-center space-y-3" style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca' }}>
           <p className="font-semibold text-lg" style={{ color: '#991b1b' }}>
-            {locale === 'de' ? 'Erstelle deinen DuitNow-QR-Code' : 'Generate your DuitNow QR code'}
+            {locale === 'de' ? 'Wir erstellen keine DuitNow-QR-Codes von Grund auf' : "We don't create DuitNow QR codes from scratch"}
+          </p>
+          <p className="text-sm text-slate-600">
+            {locale === 'de'
+              ? 'Deine Bank oder dein E-Wallet stellt sie aus. Unser Tool fügt deinem vorhandenen Code einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+              : 'Your bank or e-wallet issues them. Our tool adds a fixed amount to the code you already have. Test with a small amount first.'}
           </p>
           <Link
             href="/duitnow/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#CC0001' }}
           >
-            {locale === 'de' ? 'DuitNow-QR-Code erstellen →' : 'Generate DuitNow QR Code →'}
+            {locale === 'de' ? 'Betrag zu deinem DuitNow QR hinzufügen →' : 'Add an amount to your DuitNow QR →'}
           </Link>
         </div>
 

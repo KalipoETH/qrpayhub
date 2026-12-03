@@ -175,15 +175,16 @@ function PageContent() {
           </p>
           <p>
             FPS QR codes are built on the <strong>EMV Merchant Presented Mode (MPM)</strong>{' '}
-            specification with the application identifier{' '}
-            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">hk.edu.hkma.fps</code>.
+            specification (HKICL Common QR Code) with the identifier{' '}
+            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">hk.com.hkicl</code>{' '}
+            in tag 26.
             The system supports three types of payment identifiers:
           </p>
           <ul className="list-disc pl-6 space-y-1">
             <li>
               <strong>Mobile Number</strong> — Hong Kong mobile numbers are 8 digits and
               start with 5, 6, 7, or 9, formatted as{' '}
-              <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">+852XXXXXXXX</code>{' '}
+              <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">+852-XXXXXXXX</code>{' '}
               in the FPS payload. The most commonly used identifier for personal P2P transfers.
             </li>
             <li>
@@ -210,9 +211,9 @@ function PageContent() {
           <p>
             For merchants, FPS provides a compelling alternative to card-based payments.
             Static FPS QR codes can be printed and displayed at point of sale — a customer
-            scans the code and enters the amount in their banking app. Dynamic QR codes
-            with pre-encoded amounts (using initiation method{' '}
-            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">12</code>)
+            scans the code and enters the amount in their banking app. QR codes
+            with a pre-encoded amount (tag{' '}
+            <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">54</code>)
             are commonly used at restaurant checkouts, vending machines, and e-commerce
             payment pages. Settlement is immediate, with no chargebacks and minimal
             transaction fees compared to credit card processing.

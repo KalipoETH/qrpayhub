@@ -115,18 +115,18 @@ function PageContent() {
         </h3>
         <p className="text-sm leading-relaxed" style={{ color: '#991b1b' }}>
           FPS QR Codes follow the <strong>EMV Merchant Presented Mode</strong> specification
-          as defined by <strong>HKMA (Hong Kong Monetary Authority)</strong>. The payload uses
-          AID{' '}
+          in the <strong>HKICL Common QR Code</strong> format. Tag 26 carries the identifier{' '}
           <code className="font-mono text-xs px-1 rounded" style={{ backgroundColor: '#fee2e2' }}>
-            hk.edu.hkma.fps
+            hk.com.hkicl
           </code>
+          {' '}plus exactly one proxy: FPS ID, mobile (+852-XXXXXXXX) or email. The payload
           {' '}and supports both{' '}
           <strong>HKD</strong> (currency code{' '}
           <code className="font-mono text-xs px-1 rounded" style={{ backgroundColor: '#fee2e2' }}>344</code>)
           {' '}and{' '}
           <strong>CNY</strong> (currency code{' '}
           <code className="font-mono text-xs px-1 rounded" style={{ backgroundColor: '#fee2e2' }}>156</code>).
-          Supports mobile numbers (+852), email addresses and numeric FPS IDs.
+          Because FPS codes only point to a proxy, a self-made code works in any FPS-enabled app at participating banks and e-wallets.
         </p>
       </div>
     </div>

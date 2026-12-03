@@ -30,8 +30,8 @@ const DUITNOW_ID_TYPES = [
   {
     type: 'Mobile Number',
     tag: '01',
-    format: '60123456789',
-    example: '0123456789 → 60123456789',
+    format: '01X-XXXXXXXX',
+    example: '012-345 6789',
     useCase: 'Personal P2P payments, most common for individuals',
     color: 'bg-blue-50 text-blue-700 border-blue-200',
   },
@@ -70,16 +70,16 @@ const DUITNOW_ID_TYPES = [
 ];
 
 const EMV_TAGS = [
-  { id: '00', name: 'Payload Format Indicator',        value: '01',                   required: true,  description: 'Always "01" – EMV Merchant Presented Mode version' },
-  { id: '01', name: 'Point of Initiation Method',      value: '11 or 12',             required: true,  description: '11 = static (payer enters amount), 12 = dynamic (amount in QR)' },
-  { id: '26', name: 'Merchant Account – DuitNow',      value: 'AID + DuitNow ID',     required: true,  description: 'AID: A000000693010011, followed by proxy type tag and value' },
-  { id: '52', name: 'Merchant Category Code',          value: '0000',                 required: true,  description: 'ISO 18245 MCC – business category (0000 = not assigned)' },
+  { id: '00', name: 'Payload Format Indicator',        value: '02',                   required: true,  description: 'DuitNow uses "02" — payloads start with 000202' },
+  { id: '01', name: 'Point of Initiation Method',      value: '11 or 12',             required: true,  description: '11 = static; PayNet\'s own examples also use 11 with a fixed amount. 12 = dynamic (one-time)' },
+  { id: '26', name: 'Merchant Account – DuitNow',      value: 'AID + acquirer + QR ID', required: true, description: '00 = AID A0000006150001, 01 = acquirer ID (e.g. 501664 Affin Bank), 02 = QR ID' },
+  { id: '52', name: 'Merchant Category Code',          value: '9999',                 required: true,  description: 'ISO 18245 MCC – business category' },
   { id: '53', name: 'Transaction Currency',            value: '458',                  required: true,  description: 'ISO 4217 numeric code for Malaysian Ringgit (MYR)' },
-  { id: '54', name: 'Transaction Amount',              value: '10.50',                required: false, description: 'Present in dynamic QR only; omitted in static codes' },
+  { id: '54', name: 'Transaction Amount',              value: '10.00',                required: false, description: 'Optional fixed amount, 2 decimals; without it the payer enters the amount' },
   { id: '58', name: 'Country Code',                   value: 'MY',                   required: true,  description: 'ISO 3166-1 alpha-2 – Malaysia' },
-  { id: '59', name: 'Merchant Name',                  value: 'Ahmad Grocery',        required: true,  description: 'Name shown to payer on confirmation screen, max 25 characters' },
-  { id: '60', name: 'Merchant City',                  value: 'Kuala Lumpur',         required: true,  description: 'City of the merchant' },
-  { id: '62', name: 'Additional Data Field',          value: 'bill / reference',     required: false, description: 'Optional bill number, terminal ID, or payment reference' },
+  { id: '59', name: 'Merchant Name',                  value: 'QRCSDNBHD',            required: true,  description: 'Name shown to payer on confirmation screen' },
+  { id: '60', name: 'Merchant City',                  value: 'BANGI',                required: true,  description: 'City of the merchant' },
+  { id: '62', name: 'Additional Data Field',          value: '…',                    required: false, description: 'Optional, set by the issuer' },
   { id: '63', name: 'CRC',                            value: '4-digit hex',          required: true,  description: 'CRC16-CCITT checksum of the entire payload including "6304"' },
 ];
 
@@ -176,7 +176,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
             className="inline-flex items-center gap-1.5 px-4 py-2 text-white text-sm font-semibold rounded-xl transition-colors"
             style={{ backgroundColor: '#CC0001' }}
           >
-            {locale === 'de' ? 'Zum Generator →' : 'Try the DuitNow Generator →'}
+            {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
           </Link>
           <Link
             href="/duitnow/faq"
@@ -228,8 +228,8 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                   step: 4,
                   title: locale === 'de' ? 'Zahlungsdetails werden automatisch ausgefüllt' : 'Payment details pre-fill automatically',
                   body: locale === 'de'
-                    ? 'Händlername, DuitNow-Proxy-Typ und Betrag (falls eingebettet) werden aus dem EMV-Payload ausgelesen. Bei statischen QR-Codes gibt der Kunde den Betrag ein.'
-                    : 'Merchant name, DuitNow proxy type, and amount (if embedded) are parsed from the EMV payload. For static QR, the customer enters the amount.',
+                    ? 'Händlername, Acquirer und QR-ID sowie der Betrag (falls eingebettet) werden aus dem EMV-Payload gelesen. Bei statischen QR-Codes gibt der Kunde den Betrag ein.'
+                    : 'Merchant name, the acquirer and QR ID, and the amount (if embedded) are read from the EMV payload. For static QR, the customer enters the amount.',
                 },
                 {
                   step: 5,
@@ -281,20 +281,19 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                 <thead className="bg-slate-50 text-left">
                   <tr>
                     {(locale === 'de'
-                      ? ['Typ', 'Tag', 'Format', 'Beispiel', 'Anwendungsfall']
-                      : ['Type', 'Tag', 'Format', 'Example', 'Use Case']
+                      ? ['Typ', 'Format', 'Beispiel', 'Anwendungsfall']
+                      : ['Type', 'Format', 'Example', 'Use Case']
                     ).map(h => (
                       <th key={h} className="px-4 py-3 font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {DUITNOW_ID_TYPES.map(({ type, tag, format, example, useCase, color }) => (
+                  {DUITNOW_ID_TYPES.map(({ type, format, example, useCase, color }) => (
                     <tr key={type} className="hover:bg-slate-50">
                       <td className="px-4 py-3">
                         <span className={`text-xs font-semibold px-2 py-1 rounded-full border ${color}`}>{type}</span>
                       </td>
-                      <td className="px-4 py-3 font-mono text-slate-600">{tag}</td>
                       <td className="px-4 py-3 font-mono text-xs text-slate-500">{format}</td>
                       <td className="px-4 py-3 font-mono text-xs text-slate-400">{example}</td>
                       <td className="px-4 py-3 text-slate-600 text-sm">{useCase}</td>
@@ -313,18 +312,25 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
               <p>{sectionMap['payload-emv'].content}</p>
             </Prose>
             <pre className="bg-slate-900 text-emerald-400 text-xs font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4 whitespace-pre-wrap break-all">
-{`000201
-010211
-2966
-  0016A000000693010011
-  011560123456789
-52040000
-5303458
-5802MY
-5913Ahmad Grocery
-6011Kuala Lumpur
-630412AB`}
+{`000202                      00 Payload format: 02 (DuitNow)
+010211                      01 Initiation method
+2641                        26 DuitNow template (41 chars)
+  0014A0000006150001          00 AID (PayNet)
+  0106501664                  01 Acquirer ID (Affin Bank)
+  0209123456789               02 QR ID
+52049999                    52 MCC
+5303458                     53 MYR
+540510.00                   54 Amount
+5802MY                      58 Country
+5909QRCSDNBHD               59 Name
+6005BANGI                   60 City
+6304343F                    63 CRC`}
             </pre>
+            <p className="text-sm text-slate-500 mb-4">
+              {locale === 'de'
+                ? 'Offizielles Beispiel von PayNet (Test-Händler, keine echte Zahlung). Es enthält bereits einen Betrag von RM 10.00; unser Betragskonverter ersetzt ihn z. B. durch 25.00, lässt Tag 01 auf 11 und berechnet die Prüfsumme neu.'
+                : "PayNet's official example (test merchant, not a real payee). It already carries RM 10.00; our amount converter replaces it with e.g. 25.00, keeps tag 01 at 11 and recalculates the checksum."}
+            </p>
             <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-4">
               <table className="min-w-full text-sm">
                 <thead className="bg-slate-50 text-left">
@@ -363,30 +369,39 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
             <Prose>
               <p>{sectionMap['phone-normalization'].content}</p>
             </Prose>
-            <div className="overflow-x-auto rounded-2xl border border-slate-100 mt-3 bg-slate-50 p-4">
-              <div className="space-y-2 text-sm font-mono">
-                {[
-                  { input: '0123456789', output: '60123456789' },
-                  { input: '+60123456789', output: '60123456789' },
-                  { input: '60123456789', output: '60123456789' },
-                ].map(({ input, output }) => (
-                  <div key={input} className="flex items-center gap-3">
-                    <span className="text-slate-400">{locale === 'de' ? 'Eingabe:' : 'Input:'}</span>
-                    <code className="bg-white border border-slate-200 px-3 py-1 rounded-lg text-slate-700">{input}</code>
-                    <span className="text-slate-400">→</span>
-                    <code className="bg-white border border-slate-200 px-3 py-1 rounded-lg text-green-700">{output}</code>
-                  </div>
-                ))}
-              </div>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-3">
+              <table className="min-w-full text-sm">
+                <thead className="bg-slate-50 text-left">
+                  <tr>
+                    {(locale === 'de' ? ['', 'DuitNow Transfer (per ID)', 'DuitNow QR'] : ['', 'DuitNow Transfer (by ID)', 'DuitNow QR']).map((h) => (
+                      <th key={h} className="px-4 py-3 font-semibold text-slate-700 border-b border-slate-200">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {(locale === 'de'
+                    ? [
+                        ['Zahler gibt ein', 'Mobilnummer, MyKad, Pass- oder Firmennummer', 'Nichts — scannt den Code'],
+                        ['Im Code enthalten', '—', 'AID A0000006150001, Acquirer-ID, QR-ID'],
+                        ['Ausgestellt von', 'Registrierung der ID bei der Bank', 'Bank oder E-Wallet des Händlers'],
+                        ['Selbst erstellbar?', '—', 'Nein — nur Betrag hinzufügen'],
+                      ]
+                    : [
+                        ['Payer enters', 'Mobile, MyKad, passport or business number', 'Nothing — scans the code'],
+                        ['Inside the code', '—', 'AID A0000006150001, acquirer ID, QR ID'],
+                        ['Issued by', 'ID registration with your bank', "Merchant's bank or e-wallet"],
+                        ['Can you build it yourself?', '—', 'No — only add an amount'],
+                      ]
+                  ).map(([label, transfer, qr]) => (
+                    <tr key={label} className="hover:bg-slate-50">
+                      <td className="px-4 py-3 font-semibold text-slate-700">{label}</td>
+                      <td className="px-4 py-3 text-slate-600">{transfer}</td>
+                      <td className="px-4 py-3 text-slate-600">{qr}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <pre className="bg-slate-900 text-emerald-400 text-sm font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed mt-3">
-{`function normalizeMalaysianMobile(input: string): string {
-  const digits = input.replace(/\\D/g, '');
-  if (digits.startsWith('60')) return digits;
-  if (digits.startsWith('0'))  return '6' + digits;
-  return '60' + digits;
-}`}
-            </pre>
           </Section>
         )}
 
@@ -468,12 +483,12 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
         {/* CTA */}
         <div className="rounded-2xl p-6 text-center space-y-3" style={{ backgroundColor: '#fff5f5', border: '1px solid #fecaca' }}>
           <p className="font-semibold text-lg" style={{ color: '#7f1d1d' }}>
-            {locale === 'de' ? 'Bereit, Ihren DuitNow QR-Code zu erstellen?' : 'Ready to generate your DuitNow QR Code?'}
+            {locale === 'de' ? 'Einen festen Betrag zu deinem DuitNow QR hinzufügen?' : 'Add a fixed amount to your DuitNow QR?'}
           </p>
           <p className="text-sm" style={{ color: '#991b1b' }}>
             {locale === 'de'
-              ? "Kostenlos, sofort, funktioniert mit Maybank, CIMB, Touch 'n Go, Boost und allen DuitNow-Apps."
-              : "Free, instant, works with Maybank, CIMB, Touch 'n Go, Boost and all DuitNow apps."}
+              ? 'Wir erstellen keine DuitNow-QR-Codes von Grund auf — wir erweitern den Code, den deine Bank oder dein E-Wallet ausgestellt hat. Teste zuerst mit einem kleinen Betrag.'
+              : "We don't create DuitNow QR codes from scratch — we extend the code your bank or e-wallet issued. Test with a small amount first."}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
@@ -481,7 +496,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
               className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
               style={{ backgroundColor: '#CC0001' }}
             >
-              {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
             </Link>
             <Link
               href="/duitnow/faq"

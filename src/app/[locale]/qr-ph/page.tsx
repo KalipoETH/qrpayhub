@@ -9,7 +9,7 @@ import RelatedStandards from '@/components/ui/RelatedStandards';
 
 const TITLE = 'QR Ph – Philippines National QR Payment Standard | QRPayHub';
 const DESCRIPTION =
-  'QR Ph is the Philippines\' national QR payment standard by BSP. Free generator for GCash, Maya, BDO, BPI and all InstaPay-enabled apps.';
+  'QR Ph is the Philippines\' national QR payment standard by BSP. Free tool to add a fixed amount to your existing static QR Ph (GCash, Maya, banks) — in your browser.';
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const { locale } = params;
@@ -34,14 +34,14 @@ const QUICK_FACTS = [
 const SUB_PAGES: SubPage[] = [
   {
     icon: '⚡',
-    title: 'QR Ph Generator',
-    description: 'Create QR Ph codes instantly — works with GCash, Maya, BDO, BPI and all InstaPay apps',
+    title: 'QR Ph Amount Converter',
+    description: 'Add a fixed amount to the static QR Ph your bank or e-wallet issued',
     href: '/qr-ph/generator',
   },
   {
     icon: '📖',
     title: 'Guide',
-    description: "Complete guide to QR Ph: proxy types, InstaPay network, GCash, Maya and financial inclusion",
+    description: "Complete guide to QR Ph: personal and merchant codes, InstaPay network, GCash, Maya and financial inclusion",
     href: '/qr-ph/guide',
   },
   {
@@ -56,7 +56,7 @@ const JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'QR Ph – Philippines National QR Payment',
-  description: 'Generate QR Ph codes for Philippine payments, built to the QR Ph standard used by GCash, Maya and InstaPay banks.',
+  description: 'QR Ph explained: personal and merchant codes, InstaPay, GCash and Maya — plus a free tool to add a fixed amount to your existing static QR Ph.',
   url: 'https://qrpayhub.com/en/qr-ph',
   breadcrumb: {
     '@type': 'BreadcrumbList',
@@ -107,7 +107,7 @@ function PageContent() {
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#0038A8' }}
           >
-            Generate QR Ph Code →
+            Add an Amount to Your QR Ph →
           </Link>
           <a
             href="#what-is-qrph"
@@ -151,29 +151,32 @@ function PageContent() {
             The standard is built on the{' '}
             <strong>EMV QR Code Merchant Presented Mode (MPM)</strong> specification — the same
             global framework used by PromptPay (Thailand), PIX (Brazil) and QRIS (Indonesia).
-            A QR Ph payload is a TLV (Tag-Length-Value) encoded string anchored to the BSP
-            Application ID <code className="font-mono text-xs bg-slate-100 px-1 rounded">PH.INSTAPAY.ME</code>,
-            validated by a <strong>CRC16-CCITT checksum</strong>, and transmitted via the{' '}
-            <strong>InstaPay</strong> interbank network for real-time settlement.
+            A QR Ph payload is a TLV (Tag-Length-Value) encoded string, validated by a{' '}
+            <strong>CRC16-CCITT checksum</strong> and settled via the{' '}
+            <strong>InstaPay</strong> interbank network in real time.
           </p>
           <p>
-            <strong>Proxy types supported by QR Ph:</strong>
+            <strong>Two kinds of QR Ph code:</strong>
           </p>
           <ul className="list-disc pl-6 space-y-1">
             <li>
-              <strong>MSISDN (Mobile):</strong> A Philippine mobile number (09XX or +63 9XX) linked
-              to a bank account or e-wallet. GCash and Maya accounts are typically identified by
-              mobile number.
+              <strong>Personal (P2P):</strong> the code you download from GCash, Maya or your bank
+              app to receive money (&quot;Receive&quot; / &quot;My QR&quot;). It carries the template{' '}
+              <code className="font-mono text-xs bg-slate-100 px-1 rounded">com.p2pqrpay</code> in tag 27;
+              the name is often masked (e.g. &quot;JU*N D.&quot;).
             </li>
             <li>
-              <strong>ACCT (Account Number):</strong> A 10–16 digit bank account number. Used by
-              most traditional banks like BDO, BPI, Metrobank and Landbank.
-            </li>
-            <li>
-              <strong>EMAIL:</strong> An email address registered as a payment proxy with a
-              participating institution.
+              <strong>Merchant (P2M):</strong> issued to shops by their acquiring bank or payment
+              provider, with{' '}
+              <code className="font-mono text-xs bg-slate-100 px-1 rounded">ph.ppmi.p2m</code> in tag 28.
             </li>
           </ul>
+          <p>
+            Both name the issuing bank or e-wallet by its BIC (for example{' '}
+            <code className="font-mono text-xs bg-slate-100 px-1 rounded">GXCHPHM2XXX</code> for GCash) and
+            carry an account reference only that institution can create — so a working QR Ph can&apos;t be
+            built from a phone number.
+          </p>
           <p>
             <strong>Who uses QR Ph?</strong> The ecosystem is wide and growing rapidly:
           </p>
@@ -207,9 +210,10 @@ function PageContent() {
             payments below the prescribed threshold.
           </p>
           <p>
-            QRPayHub&apos;s QR Ph generator produces fully spec-compliant EMV payloads with the
-            CRC16-CCITT checksum computed entirely in your browser — free, instant, and without
-            any server-side processing or data collection.
+            We don&apos;t create QR Ph codes from scratch — your bank or e-wallet issues them. Our{' '}
+            <strong>QR Ph Amount Converter</strong> takes the static code you already have, inserts a
+            fixed amount and recalculates the CRC16 checksum, entirely in your browser. Test with a
+            small amount first.
           </p>
         </div>
       </section>
