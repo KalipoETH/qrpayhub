@@ -38,7 +38,7 @@ export const girocodeFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Is the BIC required?',
         answer:
-          'Since version 002 of the standard (2016), the BIC is optional for SEPA transfers. Most modern banking apps can look up the bank from the IBAN alone. Version 001 required the BIC; version 002 does not. QRPayHub generates version 002 by default, making the BIC optional.',
+          'Within the EEA, no: since version 002 the BIC is optional and banking apps find the bank from the IBAN. It is still required when the beneficiary\'s bank is in a SEPA country outside the EEA — for example Switzerland (CH), the UK (GB), Monaco, San Marino, the Vatican or Andorra. QRPayHub generates version 002 and asks for the BIC only for those IBANs.',
       },
       {
         question: 'What is the difference between GiroCode and Swiss QR Code?',
@@ -73,7 +73,7 @@ export const girocodeFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'How many characters can the payment reference contain?',
         answer:
-          'The unstructured payment reference (line 11 of the payload) can contain up to 140 characters. For structured references (line 10, using the ISO 11649 creditor reference format), the maximum is also 35 characters. You can use one or the other, but not both simultaneously.',
+          'The unstructured payment reference (line 11 of the payload) can contain up to 140 characters. For structured references (line 10, using the ISO 11649 RF creditor reference format), the maximum is 35 characters. QRPayHub puts a valid RF reference in line 10 automatically and anything else in line 11. You can use one or the other, but not both simultaneously.',
       },
       {
         question: 'Which error correction level does GiroCode use?',
@@ -83,7 +83,7 @@ export const girocodeFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is the difference between GiroCode version 001 and 002?',
         answer:
-          'Version 001 required the BIC (bank identifier code) of the beneficiary bank. Version 002, introduced in 2016, made the BIC optional — since all SEPA banks can now be identified from the IBAN alone. Version 002 is recommended for all new implementations. QRPayHub generates version 002 by default.',
+          'Version 001 required the BIC (bank identifier code) of the beneficiary bank. Version 002 made the BIC optional within the EEA, where banks can be identified from the IBAN alone; for non-EEA SEPA countries such as CH or GB it is still required. Version 002 is recommended for all new implementations. QRPayHub generates version 002 by default.',
       },
       {
         question: 'Does GiroCode work offline?',
@@ -194,7 +194,7 @@ export const girocodeFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Ist die BIC-Angabe erforderlich?',
         answer:
-          'Seit Version 002 des Standards (2016) ist die BIC für SEPA-Überweisungen optional. Die meisten modernen Banking-Apps können die Bank allein aus der IBAN ermitteln. Version 001 erforderte die BIC; Version 002 nicht mehr. QRPayHub generiert standardmäßig Version 002, die BIC ist daher optional.',
+          'Innerhalb des EWR nicht: Seit Version 002 ist die BIC optional, Banking-Apps ermitteln die Bank aus der IBAN. Pflicht bleibt sie, wenn die Bank des Empfängers in einem SEPA-Land außerhalb des EWR sitzt — etwa Schweiz (CH), Vereinigtes Königreich (GB), Monaco, San Marino, Vatikan oder Andorra. QRPayHub erzeugt Version 002 und fragt die BIC nur für diese IBANs ab.',
       },
       {
         question: 'Was ist der Unterschied zwischen GiroCode und Swiss QR Code?',
@@ -229,7 +229,7 @@ export const girocodeFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Wie viele Zeichen kann der Verwendungszweck enthalten?',
         answer:
-          'Der unstrukturierte Verwendungszweck (Zeile 11 des Payloads) kann bis zu 140 Zeichen enthalten. Bei strukturierten Referenzen (Zeile 10, nach dem ISO-11649-Gläubiger-Referenzformat) beträgt das Maximum 35 Zeichen. Es kann jeweils nur eine der beiden Varianten verwendet werden, nicht beide gleichzeitig.',
+          'Der unstrukturierte Verwendungszweck (Zeile 11 des Payloads) kann bis zu 140 Zeichen enthalten. Bei strukturierten Referenzen (Zeile 10, nach dem ISO-11649-Gläubiger-Referenzformat) beträgt das Maximum 35 Zeichen. QRPayHub setzt eine gültige RF-Referenz automatisch in Zeile 10, alles andere in Zeile 11. Es kann jeweils nur eine der beiden Varianten verwendet werden, nicht beide gleichzeitig.',
       },
       {
         question: 'Welchen Fehlerkorrekturlevel verwendet GiroCode?',
@@ -239,7 +239,7 @@ export const girocodeFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Was ist der Unterschied zwischen GiroCode Version 001 und 002?',
         answer:
-          'Version 001 erforderte die BIC (Bankidentifikationscode) der begünstigten Bank. Version 002, eingeführt 2016, machte die BIC optional – da alle SEPA-Banken nun allein anhand der IBAN identifiziert werden können. Version 002 wird für alle neuen Implementierungen empfohlen. QRPayHub generiert standardmäßig Version 002.',
+          'Version 001 erforderte die BIC (Bankidentifikationscode) der begünstigten Bank. Version 002 machte die BIC innerhalb des EWR optional, wo Banken allein anhand der IBAN identifiziert werden; für SEPA-Länder außerhalb des EWR wie CH oder GB bleibt sie Pflicht. Version 002 wird für alle neuen Implementierungen empfohlen. QRPayHub generiert standardmäßig Version 002.',
       },
       {
         question: 'Funktioniert GiroCode offline?',

@@ -89,7 +89,7 @@
     "advancedSettings": "Erweiterte Einstellungen",
     "merchantCodeLabel": "Händler-Kategoriecode",
     "transactionRefLabel": "Transaktionsreferenz",
-    "openInApp": "In UPI-App öffnen",
+    "openInApp": "In einer UPI-App öffnen",
     "scanWith": "Mit jeder UPI-App scannen: PhonePe, Google Pay, Paytm, BHIM",
     "downloadPng": "PNG herunterladen",
     "copyLink": "UPI-Link kopieren",
@@ -97,7 +97,8 @@
     "guideTitle": "Wie UPI funktioniert",
     "guideDescription": "Vollständiger Guide zu Indiens Zahlungsrevolution",
     "faqTitle": "UPI FAQ",
-    "faqDescription": "25 Fragen zu UPI beantwortet"
+    "faqDescription": "25 Fragen zu UPI beantwortet",
+    "openInAppHint": "Auf dem Handy öffnet sich damit eventuell deine UPI-App — Android zeigt meist eine Auswahl installierter UPI-Apps. Am Computer stattdessen den QR-Code scannen."
   },
   "swissQr": {
     "title": "Swiss QR Code Generator",
@@ -114,7 +115,7 @@
     "messageLabel": "Zusätzliche Mitteilung",
     "debtorSection": "Zahlungspflichtigen hinzufügen (optional)",
     "debtorNameLabel": "Name Zahlungspflichtiger",
-    "debtorCityLabel": "Ort Zahlungspflichtiger",
+    "debtorCityLabel": "Ort des Zahlers",
     "swissQrNote": "Für offizielle Rechnungen wird ein vollständiger Zahlteil (A4) benötigt.",
     "downloadPng": "PNG herunterladen",
     "copyClipboard": "Payload kopieren",
@@ -122,7 +123,14 @@
     "guideTitle": "Wie Swiss QR Code funktioniert",
     "guideDescription": "Vollständiger Guide: Geschichte, Zahlteil, Referenztypen und technische Struktur",
     "faqTitle": "Swiss QR Code FAQ",
-    "faqDescription": "25 Fragen zu Swiss QR Code beantwortet"
+    "faqDescription": "25 Fragen zu Swiss QR Code beantwortet",
+    "streetLabel": "Strasse (optional)",
+    "buildingNumberLabel": "Nr. (optional)",
+    "postalCodeLabel": "PLZ",
+    "townLabel": "Ort",
+    "creditorSection": "Zahlungsempfänger (du)",
+    "paymentSection": "Zahlungsdetails",
+    "emptyHint": "IBAN, Name, PLZ und Ort ausfüllen, um den Swiss QR Code zu erstellen"
   },
   "promptpay": {
     "title": "PromptPay QR-Code Generator",

@@ -20,16 +20,17 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 
 const PAYLOAD_ROWS = [
   { line: '1', content: 'BCD', description: 'Service Tag – always "BCD"' },
-  { line: '2', content: '002', description: 'Version – 002 recommended (BIC optional)' },
+  { line: '2', content: '002', description: 'Version – 002 (BIC optional within the EEA)' },
   { line: '3', content: '1', description: 'Character encoding – 1 = UTF-8' },
   { line: '4', content: 'SCT', description: 'Identification code – SEPA Credit Transfer' },
-  { line: '5', content: 'COBADEFFXXX', description: 'BIC of the beneficiary bank (optional in v002)' },
+  { line: '5', content: 'COBADEFFXXX', description: 'BIC – optional within the EEA, required for non-EEA SEPA IBANs (CH, GB, MC, SM, VA, AD …)' },
   { line: '6', content: 'Max Mustermann', description: 'Beneficiary name – max 70 characters' },
   { line: '7', content: 'DE89370400440532013000', description: 'IBAN – no spaces, uppercase' },
   { line: '8', content: 'EUR150.00', description: 'Amount – currency code + decimal with dot' },
   { line: '9', content: '(empty)', description: 'Purpose code – usually empty' },
-  { line: '10', content: '(empty)', description: 'Structured remittance reference' },
-  { line: '11', content: 'Invoice 2026-001', description: 'Unstructured remittance info – max 140 chars' },
+  { line: '10', content: '(empty)', description: 'Structured reference – ISO 11649 RF creditor reference, max 35 (either line 10 or 11, never both)' },
+  { line: '11', content: 'Invoice 2026-001', description: 'Unstructured remittance info – max 140 chars; last line here, so no line break follows' },
+  { line: '12', content: '—', description: 'Beneficiary-to-originator info – max 70, optional; trailing empty lines are omitted' },
 ];
 
 const SUPPORTED_BANKS = [
@@ -57,7 +58,7 @@ const COMMON_MISTAKES = [
   {
     mistake: 'Using version 001',
     example: 'Line 2: 001',
-    fix: 'Use version 002 — it makes BIC optional and is supported by all modern apps',
+    fix: 'Use version 002 — the BIC is then optional within the EEA (still required for CH, GB and other non-EEA SEPA IBANs)',
   },
   {
     mistake: 'Reference over 140 characters',

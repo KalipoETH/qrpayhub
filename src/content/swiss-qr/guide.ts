@@ -28,7 +28,7 @@ export const swissQrGuideContent: LocalizedContent<GuideContent> = {
         id: 'payload-structure',
         heading: 'The Swiss QR Payload – Technical Structure',
         content:
-          'The Swiss QR Code payload is plain UTF-8 text with each field on its own line, strictly defined by the SIX Group specification. It begins with the header "SPC" (Swiss Payments Code), version "0200", and coding type "1" for UTF-8. The payload includes the creditor IBAN (CH or LI, 21 characters), creditor address, amount (optional), currency (CHF or EUR), optional debtor address, reference type and reference, an optional Mitteilung, and ends with the trailer "EPD" (End Payment Data).',
+          'The Swiss QR Code payload is plain UTF-8 text with each field on its own line, strictly defined by the SIX Group specification. It begins with the header "SPC" (Swiss Payments Code), version "0200", and coding type "1" for UTF-8. The payload includes the creditor IBAN (CH or LI, 21 characters), creditor address, amount (optional), currency (CHF or EUR), optional debtor address, reference type and reference, an optional Mitteilung, and ends with the trailer "EPD" (End Payment Data). Since 22 November 2025 only structured addresses (type S) are allowed: name, street, building number, postal code, town and country each have their own line. The old combined type K may be rejected by banks and post offices.',
       },
       {
         id: 'zahlteil',
@@ -83,7 +83,7 @@ export const swissQrGuideContent: LocalizedContent<GuideContent> = {
         id: 'payload-structure',
         heading: 'Der Swiss QR Payload – Technischer Aufbau',
         content:
-          'Der Swiss QR Code Payload ist einfacher UTF-8-Text, bei dem jedes Feld in einer eigenen Zeile steht und streng nach der SIX-Group-Spezifikation aufgebaut ist. Er beginnt mit dem Header „SPC" (Swiss Payments Code), Version „0200" und Kodierungstyp „1" für UTF-8. Der Payload enthält die Gläubiger-IBAN (CH oder LI, 21 Zeichen), Gläubigeradresse, optionalen Betrag, Währung (CHF oder EUR), optionale Schuldneradresse, Referenztyp und Referenz, eine optionale Mitteilung sowie den Abschluss-Trailer „EPD" (End Payment Data).',
+          'Der Swiss QR Code Payload ist einfacher UTF-8-Text, bei dem jedes Feld in einer eigenen Zeile steht und streng nach der SIX-Group-Spezifikation aufgebaut ist. Er beginnt mit dem Header „SPC" (Swiss Payments Code), Version „0200" und Kodierungstyp „1" für UTF-8. Der Payload enthält die Gläubiger-IBAN (CH oder LI, 21 Zeichen), Gläubigeradresse, optionalen Betrag, Währung (CHF oder EUR), optionale Schuldneradresse, Referenztyp und Referenz, eine optionale Mitteilung sowie den Abschluss-Trailer „EPD" (End Payment Data). Seit dem 22. November 2025 sind nur noch strukturierte Adressen (Typ S) zulässig: Name, Strasse, Hausnummer, PLZ, Ort und Land stehen je in einer eigenen Zeile. Der frühere kombinierte Typ K kann von Banken und der Post zurückgewiesen werden.',
       },
       {
         id: 'zahlteil',

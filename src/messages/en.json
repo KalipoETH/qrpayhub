@@ -89,7 +89,7 @@
     "advancedSettings": "Advanced Settings",
     "merchantCodeLabel": "Merchant Category Code",
     "transactionRefLabel": "Transaction Reference",
-    "openInApp": "Open in UPI App",
+    "openInApp": "Open in a UPI app",
     "scanWith": "Scan with any UPI app: PhonePe, Google Pay, Paytm, BHIM",
     "downloadPng": "Download PNG",
     "copyLink": "Copy UPI Link",
@@ -97,7 +97,8 @@
     "guideTitle": "How UPI Works",
     "guideDescription": "Complete guide to India's payment revolution",
     "faqTitle": "UPI FAQ",
-    "faqDescription": "25 questions about UPI answered"
+    "faqDescription": "25 questions about UPI answered",
+    "openInAppHint": "On a phone this may open your UPI app — Android usually shows a list of installed UPI apps. On a computer, scan the QR code instead."
   },
   "swissQr": {
     "title": "Swiss QR Code Generator",
@@ -114,7 +115,7 @@
     "messageLabel": "Additional Message",
     "debtorSection": "Add Payer Info (optional)",
     "debtorNameLabel": "Payer Name",
-    "debtorCityLabel": "Payer City",
+    "debtorCityLabel": "Payer town",
     "swissQrNote": "For official invoices, a full payment slip (Zahlteil) is required.",
     "downloadPng": "Download PNG",
     "copyClipboard": "Copy Payload",
@@ -122,7 +123,14 @@
     "guideTitle": "How Swiss QR Code Works",
     "guideDescription": "Complete guide: history, Zahlteil, reference types and technical structure",
     "faqTitle": "Swiss QR Code FAQ",
-    "faqDescription": "25 questions answered about Swiss QR Code"
+    "faqDescription": "25 questions answered about Swiss QR Code",
+    "streetLabel": "Street (optional)",
+    "buildingNumberLabel": "No. (optional)",
+    "postalCodeLabel": "Postal code",
+    "townLabel": "Town",
+    "creditorSection": "Creditor (you)",
+    "paymentSection": "Payment details",
+    "emptyHint": "Fill in IBAN, name, postal code and town to generate the Swiss QR code"
   },
   "promptpay": {
     "title": "PromptPay QR Code Generator",

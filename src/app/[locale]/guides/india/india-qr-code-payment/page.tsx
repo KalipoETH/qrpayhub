@@ -32,7 +32,7 @@ const STATS = [
   { icon: '🔄', value: '10B+', en: 'Monthly transactions', de: 'Monatliche Transaktionen' },
   { icon: '🏦', value: '500+', en: 'Banks on network', de: 'Banken im Netzwerk' },
   { icon: '👥', value: '350M+', en: 'Active users', de: 'Aktive Nutzer' },
-  { icon: '💰', value: '₹1 Lakh', en: 'Max per transaction', de: 'Maximal pro Transaktion' },
+  { icon: '💰', value: '₹1 Lakh', en: 'Typical max per transaction', de: 'Übliches Maximum pro Transaktion' },
   { icon: '🌍', value: '46%', en: 'Of global real-time payments', de: 'Aller globalen Echtzeitzahlungen' },
   { icon: '✅', value: '0%', en: 'Fee for consumers', de: 'Gebühr für Verbraucher' },
 ];

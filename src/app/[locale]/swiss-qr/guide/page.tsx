@@ -26,26 +26,25 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 
 const PAYLOAD_ROWS = [
   { line: '1',      content: 'SPC',                   description: 'Header – always "SPC" (Swiss Payments Code)' },
-  { line: '2',      content: '0200',                  description: 'Version – always "0200"' },
+  { line: '2',      content: '0200',                  description: 'Version – "0200"' },
   { line: '3',      content: '1',                     description: 'Coding type – 1 = UTF-8' },
-  { line: '4',      content: 'CH5604835012345678009', description: 'Creditor IBAN – CH or LI, 21 characters' },
-  { line: '5',      content: 'K',                     description: 'Creditor address type – K = combined address' },
+  { line: '4',      content: 'CH5604835012345678009', description: 'Creditor IBAN – CH or LI, 21 characters (QR-IBAN only with QRR)' },
+  { line: '5',      content: 'S',                     description: 'Creditor address type – S = structured (the only type allowed since 22 Nov 2025)' },
   { line: '6',      content: 'Max Mustermann GmbH',   description: 'Creditor name – max 70 characters' },
-  { line: '7',      content: 'Musterstrasse 1',       description: 'Creditor address line 1' },
-  { line: '8',      content: '8001 Zürich',           description: 'Creditor address line 2 (postcode + city)' },
-  { line: '9',      content: '(empty)',               description: 'Creditor address line 3 (unused for type K)' },
-  { line: '10',     content: '(empty)',               description: 'Creditor address line 4 (unused for type K)' },
+  { line: '7',      content: 'Musterstrasse',         description: 'Street – max 70 characters (optional)' },
+  { line: '8',      content: '1',                     description: 'Building number – max 16 characters (optional)' },
+  { line: '9',      content: '8001',                  description: 'Postal code – max 16 characters' },
+  { line: '10',     content: 'Zürich',                description: 'Town – max 35 characters' },
   { line: '11',     content: 'CH',                    description: 'Creditor country – ISO 3166-1 alpha-2' },
   { line: '12–18',  content: '(7 empty lines)',       description: 'Ultimate creditor – reserved, always empty' },
   { line: '19',     content: '100.00',                description: 'Amount – decimal with dot, or empty' },
   { line: '20',     content: 'CHF',                   description: 'Currency – CHF or EUR' },
-  { line: '21',     content: 'K',                     description: 'Debtor address type (or empty)' },
-  { line: '22–27',  content: '(6 empty lines)',       description: 'Debtor fields – name, address, country (or empty)' },
-  { line: '28',     content: 'NON',                   description: 'Reference type – QRR, SCOR or NON' },
-  { line: '29',     content: '(empty)',               description: 'Reference – 27 digits for QRR, RF… for SCOR' },
-  { line: '30',     content: '(empty)',               description: 'Additional information (Mitteilung) – max 140 chars' },
-  { line: '31',     content: 'EPD',                   description: 'Trailer – always "EPD" (End Payment Data)' },
-  { line: '32',     content: '(empty)',               description: 'Alternative procedure – optional, rarely used' },
+  { line: '21–27',  content: '(7 empty lines)',       description: 'Ultimate debtor – S + name, street, no., postal code, town, country; all empty if no payer' },
+  { line: '28',     content: 'NON',                   description: 'Reference type – QRR (needs QR-IBAN), SCOR or NON' },
+  { line: '29',     content: '(empty)',               description: 'Reference – 27 digits for QRR, RF… for SCOR, empty for NON' },
+  { line: '30',     content: '(empty)',               description: 'Unstructured message (Mitteilung) – max 140 chars' },
+  { line: '31',     content: 'EPD',                   description: 'Trailer – always "EPD" (End Payment Data); no line break after it' },
+  { line: '32+',    content: '—',                     description: 'Billing information / alternative procedures – optional, omitted here' },
 ];
 
 const REFERENCE_TYPES = [
@@ -253,25 +252,21 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
 0200
 1
 CH5604835012345678009
-K
+S
 Max Mustermann GmbH
-Musterstrasse 1
-8001 Zürich
-
-
+Musterstrasse
+1
+8001
+Zürich
 CH
 (7 empty lines – Ultimate Creditor reserved)
-
-
-
 100.00
 CHF
-K
-(6 empty lines – Debtor optional)
+(7 empty lines – no payer entered)
 NON
-
-EPD
-`}
+(empty – no reference)
+(empty – no message)
+EPD`}
             </pre>
             <div className="overflow-x-auto rounded-2xl border border-slate-200">
               <table className="min-w-full text-sm">

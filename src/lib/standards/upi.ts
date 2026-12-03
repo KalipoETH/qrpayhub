@@ -14,68 +14,29 @@ export type UPIData = {
  * Spec: NPCI UPI Linking Specification v1.6
  */
 export function generateUPIPayload(data: UPIData): string {
-  const params = new URLSearchParams();
-  params.set('pa', data.payeeVPA.trim());
-  params.set('pn', encodeURIComponent(data.payeeName.trim()));
-  params.set('cu', 'INR');
+  // Built manually: every value is percent-encoded once; empty params are omitted.
+  // '@' stays literal in pa (as in NPCI examples); a validated VPA has no other reserved characters.
+  const parts: string[] = [`pa=${encodeURIComponent(data.payeeVPA.trim()).replace(/%40/g, '@')}`];
 
-  if (data.amount !== undefined && data.amount > 0) {
-    params.set('am', data.amount.toFixed(2));
-  }
-
-  if (data.transactionNote?.trim()) {
-    params.set('tn', encodeURIComponent(data.transactionNote.trim().slice(0, 50)));
-  }
-
-  if (data.merchantCode?.trim()) {
-    params.set('mc', data.merchantCode.trim());
-  }
-
-  if (data.transactionRef?.trim()) {
-    params.set('tr', data.transactionRef.trim());
-  }
-
-  // URLSearchParams double-encodes some chars — build manually for spec compliance
-  const parts: string[] = [
-    `pa=${encodeURIComponent(data.payeeVPA.trim())}`,
-    `pn=${encodeURIComponent(data.payeeName.trim())}`,
-    `cu=INR`,
-  ];
-
-  if (data.amount !== undefined && data.amount > 0) {
-    parts.push(`am=${data.amount.toFixed(2)}`);
-  }
-
+  if (data.payeeName.trim()) parts.push(`pn=${encodeURIComponent(data.payeeName.trim())}`);
+  if (data.amount !== undefined && data.amount > 0) parts.push(`am=${data.amount.toFixed(2)}`);
+  parts.push('cu=INR');
   if (data.transactionNote?.trim()) {
     parts.push(`tn=${encodeURIComponent(data.transactionNote.trim().slice(0, 50))}`);
   }
-
-  if (data.merchantCode?.trim()) {
-    parts.push(`mc=${encodeURIComponent(data.merchantCode.trim())}`);
-  }
-
-  if (data.transactionRef?.trim()) {
-    parts.push(`tr=${encodeURIComponent(data.transactionRef.trim())}`);
-  }
+  if (data.merchantCode?.trim()) parts.push(`mc=${encodeURIComponent(data.merchantCode.trim())}`);
+  if (data.transactionRef?.trim()) parts.push(`tr=${encodeURIComponent(data.transactionRef.trim())}`);
 
   return `upi://pay?${parts.join('&')}`;
 }
 
 /**
- * Returns app-specific deep links for direct launch from mobile browsers.
- * Falls back to the standard upi:// scheme when app is not installed.
+ * App-specific schemes (phonepe://, tez://, paytmmp://) are not publicly
+ * documented as stable, so we only use the generic upi://pay intent: on Android
+ * it opens the default UPI app or shows an app chooser.
  */
-export function getUPIAppLinks(data: UPIData): {
-  phonepe: string;
-  gpay: string;
-  paytm: string;
-} {
-  const query = generateUPIPayload(data).replace('upi://pay?', '');
-  return {
-    phonepe: `phonepe://pay?${query}`,
-    gpay: `tez://upi/pay?${query}`,
-    paytm: `paytmmp://pay?${query}`,
-  };
+export function getUPIIntentLink(data: UPIData): string {
+  return generateUPIPayload(data);
 }
 
 export function validateUPIData(data: UPIData): Record<string, string> {
@@ -105,6 +66,14 @@ export function validateUPIData(data: UPIData): Record<string, string> {
 
   if (data.transactionNote && data.transactionNote.length > 50) {
     errors.transactionNote = 'Note must not exceed 50 characters';
+  }
+
+  if (data.merchantCode?.trim() && !/^\d{4}$/.test(data.merchantCode.trim())) {
+    errors.merchantCode = 'Merchant category code must be 4 digits';
+  }
+
+  if (data.transactionRef?.trim() && data.transactionRef.trim().length > 35) {
+    errors.transactionRef = 'Reference must not exceed 35 characters';
   }
 
   return errors;

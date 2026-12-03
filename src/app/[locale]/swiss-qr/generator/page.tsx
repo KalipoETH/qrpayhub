@@ -108,6 +108,9 @@ function PageContent() {
           all Swiss invoices since October 2022. The QR code encodes all payment details
           (IBAN, amount, reference) and is read by all Swiss banking apps. For official
           invoices, the QR code must be placed on a standardized A4 payment slip (Zahlteil).
+          Addresses are written as <strong>structured addresses (type S)</strong> — the only type allowed
+          since 22 November 2025 — and the code carries the Swiss cross in the centre. A QR reference (QRR)
+          needs a QR-IBAN; SCOR and NON need a regular IBAN.
         </p>
       </div>
     </div>

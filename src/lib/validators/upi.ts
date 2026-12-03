@@ -26,18 +26,24 @@ export function validateUPIId(upiId: string): { valid: boolean; error?: string }
   return { valid: true };
 }
 
-export function validateUPIAmount(amount: number): { valid: boolean; error?: string } {
-  if (amount <= 0) {
+/** Typical cap for P2P payments; limits vary by bank, app and payment category. */
+export const UPI_TYPICAL_LIMIT = 100_000;
+
+export function validateUPIAmount(amount: number): { valid: boolean; error?: string; warning?: string } {
+  if (!Number.isFinite(amount) || amount <= 0) {
     return { valid: false, error: 'Amount must be greater than 0' };
   }
 
-  if (amount > 100_000) {
-    return { valid: false, error: 'Amount cannot exceed ₹1,00,000 (1 Lakh)' };
+  // Allow at most 2 decimal places (tolerant of floating-point noise)
+  if (Math.abs(Math.round(amount * 100) - amount * 100) > 1e-6) {
+    return { valid: false, error: 'Amount can have at most 2 decimal places' };
   }
 
-  // Allow at most 2 decimal places
-  if (Math.round(amount * 100) !== amount * 100) {
-    return { valid: false, error: 'Amount can have at most 2 decimal places' };
+  if (amount > UPI_TYPICAL_LIMIT) {
+    return {
+      valid: true,
+      warning: 'UPI payments are usually limited to ₹1 lakh per transaction; limits vary by bank and category.',
+    };
   }
 
   return { valid: true };

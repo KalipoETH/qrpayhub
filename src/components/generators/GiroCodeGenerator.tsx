@@ -7,6 +7,7 @@ import { validateIBAN, formatIBAN } from '@/lib/validators/iban';
 import {
   generateGiroCodePayload,
   validateGiroCodeData,
+  bicRequired,
   type GiroCodeErrors,
 } from '@/lib/standards/girocode';
 
@@ -48,17 +49,19 @@ export default function GiroCodeGenerator() {
     ? validateIBAN(form.iban).valid
     : false;
 
-  const canGenerate = ibanValid && form.name.trim().length > 0;
+  const giroData = {
+    iban: form.iban,
+    name: form.name,
+    amount: form.amount ? parseFloat(form.amount) : undefined,
+    reference: form.reference || undefined,
+    bic: form.bic || undefined,
+  };
+  const liveErrors = validateGiroCodeData(giroData);
+  const needsBic = ibanValid && bicRequired(form.iban);
 
-  const currentPayload = canGenerate
-    ? generateGiroCodePayload({
-        iban: form.iban,
-        name: form.name,
-        amount: form.amount ? parseFloat(form.amount) : undefined,
-        reference: form.reference || undefined,
-        bic: form.bic || undefined,
-      })
-    : null;
+  const canGenerate = ibanValid && form.name.trim().length > 0 && Object.keys(liveErrors).length === 0;
+
+  const currentPayload = canGenerate ? generateGiroCodePayload(giroData) : null;
 
   // ── QR Code generation ─────────────────────────────────────────────────────
 
@@ -220,7 +223,7 @@ export default function GiroCodeGenerator() {
         {/* Reference */}
         <FormField
           label={t('referenceLabel')}
-          error={touched.reference ? errors.reference : undefined}
+          error={liveErrors.reference ?? (touched.reference ? errors.reference : undefined)}
           hint={
             <span className={form.reference.length > 120 ? 'text-amber-500' : 'text-slate-400'}>
               {form.reference.length}/140
@@ -256,9 +259,9 @@ export default function GiroCodeGenerator() {
             {t('advancedSettings')}
           </button>
 
-          {advancedOpen && (
+          {(advancedOpen || needsBic || !!liveErrors.bic) && (
             <div className="mt-4">
-              <FormField label={t('bicLabel')}>
+              <FormField label={t('bicLabel')} required={needsBic} error={liveErrors.bic}>
                 <input
                   type="text"
                   value={form.bic}

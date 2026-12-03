@@ -44,7 +44,7 @@ export const swissQrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is the Swiss Cross in the QR code center?',
         answer:
-          'The Swiss Cross (white cross on red background) must appear in the center of every Swiss QR Code. It identifies it as a Swiss payment QR code and distinguishes it from standard QR codes. No logos or other images may replace it.',
+          'The Swiss Cross (a white cross on a black square with a white border, 7 × 7 mm on a 46 × 46 mm code) must appear in the center of every Swiss QR Code. It identifies it as a Swiss payment QR code and distinguishes it from standard QR codes. No logos or other images may replace it.',
       },
       {
         question: 'Do I need the BIC for Swiss QR Code?',
@@ -74,7 +74,7 @@ export const swissQrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is the difference between Swiss QR Code and a normal QR code?',
         answer:
-          'Swiss QR Code uses a specific EMV-based payload format defined by SIX Group, contains structured payment data (IBAN, amount, reference), and always has the Swiss Cross in the center. A normal QR code has no standardized payment structure.',
+          'Swiss QR Code uses a line-based text format defined by SIX Group (not EMV), contains structured payment data (IBAN, amount, reference), and always has the Swiss Cross in the center. A normal QR code has no standardized payment structure.',
       },
       {
         question: 'How do I scan a Swiss QR Code?',
@@ -176,7 +176,7 @@ export const swissQrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Was ist das Schweizer Kreuz im Zentrum des QR-Codes?',
         answer:
-          'Das Schweizer Kreuz (weisses Kreuz auf rotem Hintergrund) muss im Zentrum jedes Swiss QR Codes erscheinen. Es kennzeichnet ihn als Schweizer Zahlungs-QR-Code und unterscheidet ihn von herkömmlichen QR-Codes. Es darf durch keine Logos oder andere Bilder ersetzt werden.',
+          'Das Schweizer Kreuz (weisses Kreuz auf schwarzem Quadrat mit weissem Rand, 7 × 7 mm bei einem 46 × 46 mm grossen Code) muss im Zentrum jedes Swiss QR Codes erscheinen. Es kennzeichnet ihn als Schweizer Zahlungs-QR-Code und unterscheidet ihn von herkömmlichen QR-Codes. Es darf durch keine Logos oder andere Bilder ersetzt werden.',
       },
       {
         question: 'Benötige ich die BIC für den Swiss QR Code?',
@@ -206,7 +206,7 @@ export const swissQrFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Was ist der Unterschied zwischen Swiss QR Code und einem normalen QR-Code?',
         answer:
-          'Der Swiss QR Code verwendet ein spezifisches, von der SIX Group definiertes EMV-basiertes Payload-Format, enthält strukturierte Zahlungsdaten (IBAN, Betrag, Referenz) und trägt immer das Schweizer Kreuz im Zentrum. Ein normaler QR-Code hat keine standardisierte Zahlungsstruktur.',
+          'Der Swiss QR Code verwendet ein zeilenbasiertes Textformat der SIX Group (kein EMV), enthält strukturierte Zahlungsdaten (IBAN, Betrag, Referenz) und trägt immer das Schweizer Kreuz im Zentrum. Ein normaler QR-Code hat keine standardisierte Zahlungsstruktur.',
       },
       {
         question: 'Wie scanne ich einen Swiss QR Code?',

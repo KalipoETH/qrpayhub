@@ -22,7 +22,7 @@ export const girocodeGuideContent: LocalizedContent<GuideContent> = {
         id: 'payload-structure',
         heading: 'The GiroCode Payload – Technical Structure',
         content:
-          'A GiroCode consists of 11 lines of plain text encoded as a QR code. The payload follows the EPC069-12 standard and contains: Service Tag (BCD), Version (002), Encoding (1 = UTF-8), Function (SCT = SEPA Credit Transfer), BIC (optional since 2016), Recipient name, IBAN, Amount (EUR), and Payment reference.',
+          'A GiroCode consists of up to 12 lines of plain text encoded as a QR code. The payload follows the EPC069-12 standard and contains: Service Tag (BCD), Version (002), Encoding (1 = UTF-8), Function (SCT = SEPA Credit Transfer), BIC (optional within the EEA, required for non-EEA SEPA countries such as CH or GB), Recipient name, IBAN, Amount (EUR), purpose code, and either a structured RF creditor reference (line 10) or a free-text reference (line 11) — never both. The last filled line is not followed by a line break, so trailing empty lines are left out.',
       },
       {
         id: 'supported-banks',
@@ -52,7 +52,7 @@ export const girocodeGuideContent: LocalizedContent<GuideContent> = {
         id: 'technical-spec',
         heading: 'Technical Specification',
         content:
-          'Standard: EPC069-12 v2.1 | QR Error Correction: M (15%) | Encoding: UTF-8 | Max payload size: 331 bytes | Amount format: EUR followed by decimal amount (EUR150.00) | Reference: structured or unstructured, max 140 characters.',
+          'Standard: EPC069-12 v3.0 | QR Error Correction: M (15%) | Encoding: UTF-8 | Max payload size: 331 bytes (UTF-8 bytes, so umlauts count double) | Amount format: EUR followed by decimal amount (EUR150.00) | Reference: structured RF creditor reference (max 35) or unstructured text (max 140), not both.',
       },
     ],
   },
@@ -77,7 +77,7 @@ export const girocodeGuideContent: LocalizedContent<GuideContent> = {
         id: 'payload-structure',
         heading: 'Der GiroCode-Payload – Technischer Aufbau',
         content:
-          'Ein GiroCode besteht aus 11 Zeilen Klartext, die als QR-Code kodiert werden. Der Payload folgt dem Standard EPC069-12 und enthält: Service Tag (BCD), Version (002), Zeichenkodierung (1 = UTF-8), Funktion (SCT = SEPA Credit Transfer), BIC (seit 2016 optional), Empfängername, IBAN, Betrag (EUR) und Verwendungszweck.',
+          'Ein GiroCode besteht aus bis zu 12 Zeilen Klartext, die als QR-Code kodiert werden. Der Payload folgt dem Standard EPC069-12 und enthält: Service Tag (BCD), Version (002), Zeichenkodierung (1 = UTF-8), Funktion (SCT = SEPA Credit Transfer), BIC (im EWR optional, für SEPA-Länder außerhalb des EWR wie CH oder GB Pflicht), Empfängername, IBAN, Betrag (EUR), Purpose-Code und entweder eine strukturierte RF-Gläubigerreferenz (Zeile 10) oder einen freien Verwendungszweck (Zeile 11) — nie beides. Nach der letzten befüllten Zeile folgt kein Zeilenumbruch, leere Zeilen am Ende entfallen.',
       },
       {
         id: 'supported-banks',
@@ -107,7 +107,7 @@ export const girocodeGuideContent: LocalizedContent<GuideContent> = {
         id: 'technical-spec',
         heading: 'Technische Spezifikation',
         content:
-          'Standard: EPC069-12 v2.1 | QR Fehlerkorrektur: M (15 %) | Zeichenkodierung: UTF-8 | Maximale Payload-Größe: 331 Byte | Betragsformat: EUR gefolgt vom Dezimalbetrag (EUR150.00) | Verwendungszweck: strukturiert oder unstrukturiert, max. 140 Zeichen.',
+          'Standard: EPC069-12 v3.0 | QR Fehlerkorrektur: M (15 %) | Zeichenkodierung: UTF-8 | Maximale Payload-Größe: 331 Byte (UTF-8-Bytes, Umlaute zählen doppelt) | Betragsformat: EUR gefolgt vom Dezimalbetrag (EUR150.00) | Verwendungszweck: strukturierte RF-Gläubigerreferenz (max. 35) oder freier Text (max. 140), nicht beides.',
       },
     ],
   },

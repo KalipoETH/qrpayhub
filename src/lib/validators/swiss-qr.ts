@@ -1,4 +1,16 @@
 import { validateIBAN } from './iban';
+import { isValidRFReference } from './rf-reference';
+
+/**
+ * QR-IBAN: a CH/LI IBAN whose institution ID (characters 5–9) is 30000–31999.
+ * Required for QR references (QRR); not allowed with SCOR or NON.
+ */
+export function isQRIBAN(iban: string): boolean {
+  const cleaned = iban.replace(/\s+/g, '').toUpperCase();
+  if (!/^(CH|LI)\d{2}\d{5}/.test(cleaned)) return false;
+  const iid = parseInt(cleaned.slice(4, 9), 10);
+  return iid >= 30000 && iid <= 31999;
+}
 
 export function validateSwissIBAN(iban: string): { valid: boolean; error?: string } {
   const cleaned = iban.replace(/\s+/g, '').toUpperCase();
@@ -39,8 +51,8 @@ export function validateSwissQRReference(
   }
 
   if (cleaned.toUpperCase().startsWith('RF')) {
-    if (cleaned.length < 5 || cleaned.length > 25) {
-      return { valid: false, type: 'SCOR', error: 'Creditor Reference must be 5–25 characters' };
+    if (!isValidRFReference(cleaned)) {
+      return { valid: false, type: 'SCOR', error: 'Invalid Creditor Reference (ISO 11649 check failed)' };
     }
     return { valid: true, type: 'SCOR' };
   }

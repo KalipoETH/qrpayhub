@@ -3,10 +3,10 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import QRCode from 'qrcode';
-import { validateUPIId } from '@/lib/validators/upi';
+import { validateUPIId, validateUPIAmount } from '@/lib/validators/upi';
 import {
   generateUPIPayload,
-  getUPIAppLinks,
+  getUPIIntentLink,
   validateUPIData,
   type UPIData,
 } from '@/lib/standards/upi';
@@ -62,21 +62,23 @@ export default function UPIGenerator() {
   const upiValid = form.payeeVPA.trim() ? validateUPIId(form.payeeVPA).valid : false;
   const upiError = form.payeeVPA.trim() ? validateUPIId(form.payeeVPA).error : undefined;
 
-  const canGenerate = upiValid && form.payeeName.trim().length > 0;
+  const draft: UPIData = {
+    payeeVPA: form.payeeVPA,
+    payeeName: form.payeeName,
+    amount: form.amount ? parseFloat(form.amount) : undefined,
+    transactionNote: form.transactionNote || undefined,
+    merchantCode: form.merchantCode || undefined,
+    transactionRef: form.transactionRef || undefined,
+  };
+  const liveErrors = validateUPIData(draft);
 
-  const upiData: UPIData | null = canGenerate
-    ? {
-        payeeVPA: form.payeeVPA,
-        payeeName: form.payeeName,
-        amount: form.amount ? parseFloat(form.amount) : undefined,
-        transactionNote: form.transactionNote || undefined,
-        merchantCode: form.merchantCode || undefined,
-        transactionRef: form.transactionRef || undefined,
-      }
-    : null;
+  const canGenerate = upiValid && form.payeeName.trim().length > 0 && Object.keys(liveErrors).length === 0;
+
+  const upiData: UPIData | null = canGenerate ? draft : null;
 
   const currentPayload = upiData ? generateUPIPayload(upiData) : null;
-  const appLinks = upiData ? getUPIAppLinks(upiData) : null;
+  const intentLink = upiData ? getUPIIntentLink(upiData) : null;
+  const amountWarning = form.amount ? validateUPIAmount(parseFloat(form.amount)).warning : undefined;
 
   // ── QR Code generation ─────────────────────────────────────────────────────
 
@@ -226,11 +228,11 @@ export default function UPIGenerator() {
               onBlur={() => handleBlur('amount')}
               placeholder="0.00"
               min="0.01"
-              max="100000"
               step="0.01"
               className={`${inputClass(!!touched.amount && !!errors.amount)} pl-7`}
             />
           </div>
+          {amountWarning && <p className="text-xs text-amber-600 mt-1">⚠️ {amountWarning}</p>}
         </FormField>
 
         {/* Note */}
@@ -278,7 +280,7 @@ export default function UPIGenerator() {
 
           {advancedOpen && (
             <div className="mt-4 space-y-4">
-              <FormField label={t('merchantCodeLabel')}>
+              <FormField label={t('merchantCodeLabel')} error={liveErrors.merchantCode}>
                 <input
                   type="text"
                   value={form.merchantCode}
@@ -288,7 +290,7 @@ export default function UPIGenerator() {
                   className={`${inputClass(false)} font-mono`}
                 />
               </FormField>
-              <FormField label={t('transactionRefLabel')}>
+              <FormField label={t('transactionRefLabel')} error={liveErrors.transactionRef}>
                 <input
                   type="text"
                   value={form.transactionRef}
@@ -352,34 +354,15 @@ export default function UPIGenerator() {
                 <p className="text-xs text-slate-400 text-center">{t('scanWith')}</p>
 
                 {/* App deep links – mobile only */}
-                {appLinks && (
-                  <div className="w-full border-t border-slate-100 pt-4">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
-                      {t('openInApp')}
-                    </p>
-                    <div className="flex md:hidden gap-2">
-                      <a
-                        href={appLinks.phonepe}
-                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-purple-50 border border-purple-200 text-purple-700 text-xs font-semibold rounded-xl hover:bg-purple-100 transition-colors"
-                      >
-                        📱 PhonePe
-                      </a>
-                      <a
-                        href={appLinks.gpay}
-                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold rounded-xl hover:bg-blue-100 transition-colors"
-                      >
-                        🔵 GPay
-                      </a>
-                      <a
-                        href={appLinks.paytm}
-                        className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold rounded-xl hover:bg-sky-100 transition-colors"
-                      >
-                        💙 Paytm
-                      </a>
-                    </div>
-                    <p className="hidden md:block text-xs text-slate-400">
-                      Open on mobile to launch UPI apps directly.
-                    </p>
+                {intentLink && (
+                  <div className="w-full border-t border-slate-100 pt-4 space-y-2">
+                    <a
+                      href={intentLink}
+                      className="md:hidden flex items-center justify-center gap-1.5 px-3 py-2.5 bg-orange-50 border border-orange-200 text-orange-700 text-sm font-semibold rounded-xl hover:bg-orange-100 transition-colors"
+                    >
+                      📱 {t('openInApp')}
+                    </a>
+                    <p className="text-xs text-slate-400 text-center">{t('openInAppHint')}</p>
                   </div>
                 )}
               </>

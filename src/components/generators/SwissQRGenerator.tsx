@@ -3,50 +3,69 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import QRCode from 'qrcode';
-import { validateSwissIBAN } from '@/lib/validators/swiss-qr';
+import { validateSwissIBAN, isQRIBAN } from '@/lib/validators/swiss-qr';
 import { formatIBAN } from '@/lib/validators/iban';
 import {
   generateSwissQRPayload,
   validateSwissQRData,
+  hasDebtor,
   type SwissQRData,
 } from '@/lib/standards/swiss-qr';
+import { drawSwissCross } from '@/lib/swiss-cross';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 type ReferenceType = 'QRR' | 'SCOR' | 'NON';
 type Currency = 'CHF' | 'EUR';
 
+type AddressForm = {
+  name: string;
+  street: string;
+  buildingNumber: string;
+  postalCode: string;
+  town: string;
+  country: string;
+};
+
 type FormState = {
   iban: string;
-  creditorName: string;
-  creditorStreet: string;
-  creditorCity: string;
-  creditorCountry: 'CH' | 'LI';
+  creditor: AddressForm;
   amount: string;
   currency: Currency;
   referenceType: ReferenceType;
   reference: string;
   message: string;
-  debtorName: string;
-  debtorCity: string;
-  debtorCountry: string;
+  debtor: AddressForm;
 };
+
+const EMPTY_ADDRESS: AddressForm = { name: '', street: '', buildingNumber: '', postalCode: '', town: '', country: 'CH' };
 
 const INITIAL_FORM: FormState = {
   iban: '',
-  creditorName: '',
-  creditorStreet: '',
-  creditorCity: '',
-  creditorCountry: 'CH',
+  creditor: EMPTY_ADDRESS,
   amount: '',
   currency: 'CHF',
   referenceType: 'NON',
   reference: '',
   message: '',
-  debtorName: '',
-  debtorCity: '',
-  debtorCountry: 'CH',
+  debtor: EMPTY_ADDRESS,
 };
+
+const COUNTRIES = ['CH', 'LI', 'DE', 'AT', 'FR', 'IT'];
+const QR_MARGIN = 2;
+
+function toData(form: FormState): SwissQRData {
+  return {
+    iban: form.iban,
+    creditor: form.creditor,
+    amount: form.amount ? parseFloat(form.amount) : undefined,
+    currency: form.currency,
+    referenceType: form.referenceType,
+    reference: form.reference || undefined,
+    message: form.message || undefined,
+    debtor: form.debtor,
+  };
+}
 
 // ── Main Component ─────────────────────────────────────────────────────────────
 
@@ -54,8 +73,7 @@ export default function SwissQRGenerator() {
   const t = useTranslations('swissQr');
 
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [debtorOpen, setDebtorOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [qrReady, setQrReady] = useState(false);
@@ -65,43 +83,31 @@ export default function SwissQRGenerator() {
   // ── Derived state ──────────────────────────────────────────────────────────
 
   const ibanValid = form.iban.trim() ? validateSwissIBAN(form.iban).valid : false;
-  const ibanError = form.iban.trim() ? validateSwissIBAN(form.iban).error : undefined;
+  const data = toData(form);
+  const errors = validateSwissQRData(data);
+  const canGenerate = Object.keys(errors).length === 0;
+  const currentPayload = canGenerate ? generateSwissQRPayload(data) : null;
+  const qrIban = ibanValid && isQRIBAN(form.iban);
 
-  const canGenerate = ibanValid && form.creditorName.trim().length > 0 && form.creditorCity.trim().length > 0;
-
-  const currentPayload = canGenerate
-    ? generateSwissQRPayload({
-        iban: form.iban,
-        creditorName: form.creditorName,
-        creditorStreet: form.creditorStreet || undefined,
-        creditorCity: form.creditorCity,
-        creditorCountry: form.creditorCountry,
-        amount: form.amount ? parseFloat(form.amount) : undefined,
-        currency: form.currency,
-        referenceType: form.referenceType,
-        reference: form.reference || undefined,
-        message: form.message || undefined,
-        debtorName: form.debtorName || undefined,
-        debtorCity: form.debtorCity || undefined,
-        debtorCountry: form.debtorCountry || undefined,
-      } as SwissQRData)
-    : null;
-
-  // ── QR Code generation ─────────────────────────────────────────────────────
+  // ── QR Code generation (with Swiss cross) ──────────────────────────────────
 
   useEffect(() => {
-    if (!canvasRef.current || !currentPayload) {
+    const canvas = canvasRef.current;
+    if (!canvas || !currentPayload) {
       setQrReady(false);
       return;
     }
-
-    QRCode.toCanvas(canvasRef.current, currentPayload, {
+    const moduleCount = QRCode.create(currentPayload, { errorCorrectionLevel: 'M' }).modules.size;
+    QRCode.toCanvas(canvas, currentPayload, {
       width: 256,
-      margin: 2,
+      margin: QR_MARGIN,
       errorCorrectionLevel: 'M',
-      color: { dark: '#0F172A', light: '#FFFFFF' },
+      color: { dark: '#000000', light: '#FFFFFF' },
     })
-      .then(() => setQrReady(true))
+      .then(() => {
+        drawSwissCross(canvas, moduleCount, QR_MARGIN);
+        setQrReady(true);
+      })
       .catch(() => setQrReady(false));
   }, [currentPayload]);
 
@@ -109,28 +115,16 @@ export default function SwissQRGenerator() {
 
   const handleIBANChange = useCallback((raw: string) => {
     const stripped = raw.replace(/[^A-Za-z0-9 ]/g, '').toUpperCase();
-    const formatted = formatIBAN(stripped);
-    setForm((f) => ({ ...f, iban: formatted }));
+    setForm((f) => ({ ...f, iban: formatIBAN(stripped) }));
   }, []);
 
-  const handleBlur = useCallback(
-    (field: keyof FormState) => {
-      setTouched((prev) => ({ ...prev, [field]: true }));
-      const newErrors = validateSwissQRData({
-        iban: form.iban,
-        creditorName: form.creditorName,
-        creditorStreet: form.creditorStreet || undefined,
-        creditorCity: form.creditorCity,
-        creditorCountry: form.creditorCountry,
-        amount: form.amount ? parseFloat(form.amount) : undefined,
-        currency: form.currency,
-        referenceType: form.referenceType,
-        reference: form.reference || undefined,
-        message: form.message || undefined,
-      } as SwissQRData);
-      setErrors(newErrors);
-    },
-    [form],
+  const touch = useCallback((field: string) => setTouched((p) => ({ ...p, [field]: true })), []);
+  const err = (field: string) => (touched[field] ? errors[field] : undefined);
+
+  const setAddr = useCallback(
+    (who: 'creditor' | 'debtor', key: keyof AddressForm, value: string) =>
+      setForm((f) => ({ ...f, [who]: { ...f[who], [key]: value } })),
+    [],
   );
 
   const handleDownload = useCallback(() => {
@@ -140,11 +134,11 @@ export default function SwissQRGenerator() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `swiss-qr-${form.creditorName.replace(/\s+/g, '-').toLowerCase()}.png`;
+      a.download = `swiss-qr-${form.creditor.name.replace(/\s+/g, '-').toLowerCase()}.png`;
       a.click();
       URL.revokeObjectURL(url);
     }, 'image/png');
-  }, [qrReady, form.creditorName]);
+  }, [qrReady, form.creditor.name]);
 
   const handleCopy = useCallback(async () => {
     if (!currentPayload) return;
@@ -157,6 +151,49 @@ export default function SwissQRGenerator() {
     }
   }, [currentPayload]);
 
+  const addressFields = (who: 'creditor' | 'debtor', required: boolean) => {
+    const a = form[who];
+    const field = (key: keyof AddressForm) => `${who}.${key}`;
+    return (
+      <>
+        <FormField label={t(who === 'creditor' ? 'creditorNameLabel' : 'debtorNameLabel')} required={required} error={err(field('name'))}>
+          <input type="text" value={a.name} onChange={(e) => setAddr(who, 'name', e.target.value)} onBlur={() => touch(field('name'))}
+            placeholder={who === 'creditor' ? 'Muster AG' : 'Max Muster'} maxLength={70} className={inputClass(!!err(field('name')))} />
+        </FormField>
+        <div className="grid grid-cols-3 gap-3">
+          <div className="col-span-2">
+            <FormField label={t('streetLabel')} error={err(field('street'))}>
+              <input type="text" value={a.street} onChange={(e) => setAddr(who, 'street', e.target.value)} onBlur={() => touch(field('street'))}
+                placeholder="Bahnhofstrasse" maxLength={70} className={inputClass(!!err(field('street')))} />
+            </FormField>
+          </div>
+          <FormField label={t('buildingNumberLabel')} error={err(field('buildingNumber'))}>
+            <input type="text" value={a.buildingNumber} onChange={(e) => setAddr(who, 'buildingNumber', e.target.value)} onBlur={() => touch(field('buildingNumber'))}
+              placeholder="1" maxLength={16} className={inputClass(!!err(field('buildingNumber')))} />
+          </FormField>
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          <FormField label={t('postalCodeLabel')} required={required} error={err(field('postalCode'))}>
+            <input type="text" value={a.postalCode} onChange={(e) => setAddr(who, 'postalCode', e.target.value)} onBlur={() => touch(field('postalCode'))}
+              placeholder="8001" maxLength={16} className={inputClass(!!err(field('postalCode')))} />
+          </FormField>
+          <div className="col-span-2">
+            <FormField label={t('townLabel')} required={required} error={err(field('town'))}>
+              <input type="text" value={a.town} onChange={(e) => setAddr(who, 'town', e.target.value)} onBlur={() => touch(field('town'))}
+                placeholder="Zürich" maxLength={35} className={inputClass(!!err(field('town')))} />
+            </FormField>
+          </div>
+        </div>
+        <FormField label={t('creditorCountryLabel')} error={err(field('country'))}>
+          <select value={a.country} onChange={(e) => setAddr(who, 'country', e.target.value)}
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors">
+            {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </FormField>
+      </>
+    );
+  };
+
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
@@ -167,18 +204,18 @@ export default function SwissQRGenerator() {
         {/* ── Creditor Section ──────────────────────────────────────────── */}
         <div className="space-y-4">
           <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            Creditor (You)
+            {t('creditorSection')}
           </h3>
 
           {/* IBAN */}
           <FormField
             label={t('ibanLabel')}
             required
-            error={touched.iban ? ibanError : undefined}
+            error={err('iban')}
             hint={
               ibanValid && form.iban.trim() ? (
                 <span className="text-emerald-600 flex items-center gap-1">
-                  <CheckIcon /> Valid Swiss IBAN
+                  <CheckIcon /> {qrIban ? 'QR-IBAN' : 'IBAN'}
                 </span>
               ) : undefined
             }
@@ -188,13 +225,13 @@ export default function SwissQRGenerator() {
                 type="text"
                 value={form.iban}
                 onChange={(e) => handleIBANChange(e.target.value)}
-                onBlur={() => handleBlur('iban')}
+                onBlur={() => touch('iban')}
                 placeholder={t('ibanPlaceholder')}
                 autoComplete="off"
                 spellCheck={false}
                 maxLength={30}
                 className={`w-full px-4 py-2.5 pr-10 rounded-xl border text-sm font-mono transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 ${
-                  touched.iban && ibanError
+                  err('iban')
                     ? 'border-red-300 bg-red-50'
                     : ibanValid && form.iban.trim()
                       ? 'border-emerald-300 bg-emerald-50'
@@ -213,66 +250,7 @@ export default function SwissQRGenerator() {
             </div>
           </FormField>
 
-          {/* Name */}
-          <FormField
-            label={t('creditorNameLabel')}
-            required
-            error={touched.creditorName ? errors.creditorName : undefined}
-          >
-            <input
-              type="text"
-              value={form.creditorName}
-              onChange={(e) => setForm((f) => ({ ...f, creditorName: e.target.value }))}
-              onBlur={() => handleBlur('creditorName')}
-              placeholder="Muster AG"
-              maxLength={70}
-              className={inputClass(!!touched.creditorName && !!errors.creditorName)}
-            />
-          </FormField>
-
-          {/* Street (optional) */}
-          <FormField label="Street (optional)">
-            <input
-              type="text"
-              value={form.creditorStreet}
-              onChange={(e) => setForm((f) => ({ ...f, creditorStreet: e.target.value }))}
-              placeholder="Musterstrasse 1"
-              maxLength={70}
-              className={inputClass(false)}
-            />
-          </FormField>
-
-          {/* City + Country row */}
-          <div className="grid grid-cols-2 gap-3">
-            <FormField
-              label={t('creditorCityLabel')}
-              required
-              error={touched.creditorCity ? errors.creditorCity : undefined}
-            >
-              <input
-                type="text"
-                value={form.creditorCity}
-                onChange={(e) => setForm((f) => ({ ...f, creditorCity: e.target.value }))}
-                onBlur={() => handleBlur('creditorCity')}
-                placeholder="Zürich"
-                maxLength={35}
-                className={inputClass(!!touched.creditorCity && !!errors.creditorCity)}
-              />
-            </FormField>
-
-            <FormField label={t('creditorCountryLabel')}>
-              <select
-                value={form.creditorCountry}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, creditorCountry: e.target.value as 'CH' | 'LI' }))
-                }
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors"
-              >
-                <option value="CH">🇨🇭 CH</option>
-                <option value="LI">🇱🇮 LI</option>
-              </select>
-            </FormField>
-          </div>
+          {addressFields('creditor', true)}
         </div>
 
         <div className="border-t border-slate-100" />
@@ -280,26 +258,26 @@ export default function SwissQRGenerator() {
         {/* ── Payment Details ───────────────────────────────────────────── */}
         <div className="space-y-4">
           <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            Payment Details
+            {t('paymentSection')}
           </h3>
 
           {/* Amount + Currency */}
           <FormField
             label={t('amountLabel')}
-            error={touched.amount ? errors.amount : undefined}
+            error={err('amount')}
           >
             <div className="flex gap-2">
               <input
                 type="number"
                 value={form.amount}
                 onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))}
-                onBlur={() => handleBlur('amount')}
+                onBlur={() => touch('amount')}
                 placeholder="0.00"
                 min="0.01"
                 max="999999999.99"
                 step="0.01"
                 className={`flex-1 px-4 py-2.5 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 ${
-                  touched.amount && errors.amount
+                  err('amount')
                     ? 'border-red-300 bg-red-50'
                     : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}
@@ -325,7 +303,7 @@ export default function SwissQRGenerator() {
           </FormField>
 
           {/* Reference Type */}
-          <FormField label={t('referenceTypeLabel')}>
+          <FormField label={t('referenceTypeLabel')} error={errors.referenceType}>
             <div className="flex flex-wrap gap-2">
               {([
                 { value: 'QRR', label: 'QR-Referenz (QRR)' },
@@ -361,20 +339,20 @@ export default function SwissQRGenerator() {
             <FormField
               label={t('referenceLabel')}
               required
-              error={touched.reference ? errors.reference : undefined}
+              error={err('reference')}
             >
               <input
                 type="text"
                 value={form.reference}
                 onChange={(e) => setForm((f) => ({ ...f, reference: e.target.value }))}
-                onBlur={() => handleBlur('reference')}
+                onBlur={() => touch('reference')}
                 placeholder={
                   form.referenceType === 'QRR'
                     ? '210000000003139471430009017'
                     : 'RF18539007547034'
                 }
                 maxLength={form.referenceType === 'QRR' ? 27 : 25}
-                className={`${inputClass(!!touched.reference && !!errors.reference)} font-mono`}
+                className={`${inputClass(!!err('reference'))} font-mono`}
               />
             </FormField>
           )}
@@ -382,7 +360,7 @@ export default function SwissQRGenerator() {
           {/* Message */}
           <FormField
             label={t('messageLabel')}
-            error={touched.message ? errors.message : undefined}
+            error={err('message')}
             hint={
               <span
                 className={
@@ -396,12 +374,12 @@ export default function SwissQRGenerator() {
             <textarea
               value={form.message}
               onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-              onBlur={() => handleBlur('message')}
+              onBlur={() => touch('message')}
               placeholder="Rechnung Nr. 2026-001"
               maxLength={140}
               rows={2}
               className={`w-full px-4 py-2.5 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 resize-none ${
-                touched.message && errors.message
+                err('message')
                   ? 'border-red-300 bg-red-50'
                   : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
@@ -429,44 +407,7 @@ export default function SwissQRGenerator() {
 
           {debtorOpen && (
             <div className="mt-4 space-y-4">
-              <FormField label={t('debtorNameLabel')}>
-                <input
-                  type="text"
-                  value={form.debtorName}
-                  onChange={(e) => setForm((f) => ({ ...f, debtorName: e.target.value }))}
-                  placeholder="Max Muster"
-                  maxLength={70}
-                  className={inputClass(false)}
-                />
-              </FormField>
-
-              <div className="grid grid-cols-2 gap-3">
-                <FormField label={t('debtorCityLabel')}>
-                  <input
-                    type="text"
-                    value={form.debtorCity}
-                    onChange={(e) => setForm((f) => ({ ...f, debtorCity: e.target.value }))}
-                    placeholder="Bern"
-                    maxLength={35}
-                    className={inputClass(false)}
-                  />
-                </FormField>
-
-                <FormField label="Country">
-                  <select
-                    value={form.debtorCountry}
-                    onChange={(e) => setForm((f) => ({ ...f, debtorCountry: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors"
-                  >
-                    <option value="CH">🇨🇭 CH</option>
-                    <option value="LI">🇱🇮 LI</option>
-                    <option value="DE">🇩🇪 DE</option>
-                    <option value="AT">🇦🇹 AT</option>
-                    <option value="FR">🇫🇷 FR</option>
-                    <option value="IT">🇮🇹 IT</option>
-                  </select>
-                </FormField>
-              </div>
+              {addressFields('debtor', hasDebtor(form.debtor))}
             </div>
           )}
         </div>
@@ -540,7 +481,7 @@ export default function SwissQRGenerator() {
               </svg>
             </div>
             <p className="text-sm text-slate-400 max-w-[200px]">
-              Fill in IBAN, name and city to generate Swiss QR Code
+              {t('emptyHint')}
             </p>
           </div>
         )}

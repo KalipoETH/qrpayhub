@@ -82,7 +82,7 @@ const UPI_ID_TABLE = [
 const PROBLEMS = [
   { en: ['"Invalid UPI ID"', 'Check spelling, use the correct handle'], de: ['"Invalid UPI ID"', 'Schreibweise prüfen, richtiges Handle nutzen'] },
   { en: ['"Transaction failed"', 'Usually refunded within 24h'], de: ['"Transaction failed"', 'Wird meist innerhalb von 24h zurückerstattet'] },
-  { en: ['"Limit exceeded"', '₹1 Lakh per transaction max'], de: ['"Limit exceeded"', 'Maximal ₹1 Lakh pro Transaktion'] },
+  { en: ['"Limit exceeded"', 'Usually up to ₹1 lakh per transaction — limits vary by bank and category'], de: ['"Limit exceeded"', 'Meist bis ₹1 Lakh pro Transaktion — Limits variieren je nach Bank und Kategorie'] },
   { en: ['"Bank server down"', 'Try again or use a different app'], de: ['"Bank server down"', 'Erneut versuchen oder andere App nutzen'] },
   { en: ['PIN forgotten', 'Reset it in your banking app'], de: ['PIN vergessen', 'In der Banking-App zurücksetzen'] },
 ];
