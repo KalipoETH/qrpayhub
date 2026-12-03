@@ -9,8 +9,8 @@ export function detectPromptPayKeyType(key: string): PromptPayKeyType | null {
   const trimmed = key.trim();
   if (!trimmed) return null;
 
-  // E-Wallet: "00" prefix + 13–15 digits (total 15–17 chars, all digits)
-  if (/^00\d{13,15}$/.test(trimmed)) return 'ewallet';
+  // E-Wallet ID: 15 digits (in practice starting with "00")
+  if (/^00\d{13}$/.test(trimmed)) return 'ewallet';
 
   // Phone: +66 + 9 digits, or 0 + 9 digits (10 Thai digits total)
   if (/^\+66\d{9}$/.test(trimmed)) return 'phone';
@@ -66,7 +66,7 @@ export function validatePromptPayKey(key: string): {
 
     case 'nationalId': {
       if (!validateThaiNationalIdChecksum(trimmed)) {
-        return { valid: false, type, error: 'National ID must be 13 digits' };
+        return { valid: false, type, error: 'Invalid National ID (checksum failed)' };
       }
       return { valid: true, type };
     }

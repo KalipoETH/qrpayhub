@@ -1,7 +1,7 @@
 # QRPayHub
 > The Global QR Payment Code Hub – Free QR payment code generators for 12+ payment standards worldwide.
 
-QRPayHub is a free web tool that generates QR payment codes for international bank transfers. It supports GiroCode (SEPA), Swiss QR Code, UPI (India), PIX (Brazil), PromptPay (Thailand), QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore), FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines), plus a SPEI / CLABE transfer-details QR for Mexico (a readable QR the payer uses to make a manual SPEI transfer — not an official CoDi code).
+QRPayHub is a free web tool that generates QR payment codes for international bank transfers. It supports GiroCode (SEPA), Swiss QR Code, UPI (India), PIX (Brazil), PromptPay (Thailand), DuitNow (Malaysia), PayNow (Singapore), FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines), a QRIS amount converter for Indonesia (adds a fixed amount to a merchant's existing static QRIS — it does not create QRIS codes from scratch), plus a SPEI / CLABE transfer-details QR for Mexico (a readable QR the payer uses to make a manual SPEI transfer — not an official CoDi code).
 
 It also publishes tourist payment guides for 9 countries (Thailand, Indonesia, India, Brazil, Singapore, Malaysia, Mexico, Philippines, Vietnam) explaining how visitors can pay with local QR payment systems.
 
@@ -11,7 +11,7 @@ It also publishes tourist payment guides for 9 countries (Thailand, Indonesia, I
 - UPI QR (India): https://www.qrpayhub.com/en/upi/generator
 - PIX QR (Brazil): https://www.qrpayhub.com/en/pix/generator
 - PromptPay (Thailand): https://www.qrpayhub.com/en/promptpay/generator
-- QRIS (Indonesia): https://www.qrpayhub.com/en/qris/generator
+- QRIS Amount Converter (Indonesia; adds an amount to an existing static QRIS): https://www.qrpayhub.com/en/qris/generator
 - DuitNow (Malaysia): https://www.qrpayhub.com/en/duitnow/generator
 - PayNow (Singapore): https://www.qrpayhub.com/en/paynow/generator
 - FPS (Hong Kong): https://www.qrpayhub.com/en/fps/generator

@@ -1,30 +1,67 @@
-import { validateQRISMerchantId, validateQRISAmount, type QRISMerchantType } from '@/lib/validators/qris';
+/**
+ * QRIS static → dynamic amount converter.
+ *
+ * We do NOT build QRIS codes from scratch: a working QRIS needs the acquirer's
+ * GUID and merchant PAN (tags 26–50), which only the merchant's bank / payment
+ * provider (PJSP) can issue. Instead, the merchant brings their own static QRIS
+ * and we:
+ *   - set tag 01 (Point of Initiation) to "12",
+ *   - set or replace tag 54 (Transaction Amount, IDR integer),
+ *   - recompute tag 63 (CRC16-CCITT-FALSE).
+ * Every other data object is copied byte for byte.
+ *
+ * QRIS layout reminders (Bank Indonesia):
+ *   26–50  acquirer-specific templates: 00 = acquirer GUID, 01 = merchant PAN (MPAN), …
+ *   51     national QRIS entry: 00 = "ID.CO.QRIS.WWW", 02 = NMID,
+ *          03 = merchant criteria UMI / UKE / UME / UBE / URE
+ *   53     currency "360" (IDR) · 58 country "ID" · 59 name · 60 city · 62 additional data
+ */
 
-export type { QRISMerchantType };
+export const QRIS_GUID = 'ID.CO.QRIS.WWW';
 
-export type QRISData = {
-  merchantId: string;        // NMID – National Merchant ID
-  merchantName: string;      // max 25 chars
-  merchantCity: string;      // max 15 chars
-  merchantType: QRISMerchantType;
-  amount?: number;           // in IDR (integer, no decimals)
-  terminalId?: string;       // optional
-  referenceId?: string;      // optional
+// ── TLV parsing ───────────────────────────────────────────────────────────────
+
+export type TLV = {
+  id: string;
+  value: string;
+  /** The exact source text of this data object (id + length + value). */
+  raw: string;
 };
 
-// ── EMV TLV helpers ───────────────────────────────────────────────────────────
-
-function buildTLV(id: string, value: string): string {
-  const length = String(value.length).padStart(2, '0');
-  return `${id}${length}${value}`;
+/** Parses a flat EMV TLV string. Returns null if the structure is broken. */
+export function parseTLV(input: string): TLV[] | null {
+  const out: TLV[] = [];
+  let i = 0;
+  while (i < input.length) {
+    if (i + 4 > input.length) return null;
+    const id = input.slice(i, i + 2);
+    const lenStr = input.slice(i + 2, i + 4);
+    if (!/^\d{2}$/.test(id) || !/^\d{2}$/.test(lenStr)) return null;
+    const len = parseInt(lenStr, 10);
+    const end = i + 4 + len;
+    if (end > input.length) return null;
+    out.push({ id, value: input.slice(i + 4, end), raw: input.slice(i, end) });
+    i = end;
+  }
+  return out;
 }
 
-// ── CRC16-CCITT (polynomial 0x1021, init 0xFFFF) ─────────────────────────────
+function isTemplateId(id: string): boolean {
+  const n = parseInt(id, 10);
+  return (n >= 26 && n <= 51) || n === 62;
+}
 
-function crc16CCITT(data: string): string {
+function subValue(template: TLV[] | null, subId: string): string | undefined {
+  return template?.find((t) => t.id === subId)?.value;
+}
+
+// ── CRC16-CCITT-FALSE (poly 0x1021, init 0xFFFF) over UTF-8 bytes ────────────
+
+export function crc16CCITTFalse(data: string): string {
+  const bytes = new TextEncoder().encode(data);
   let crc = 0xffff;
-  for (let i = 0; i < data.length; i++) {
-    crc ^= data.charCodeAt(i) << 8;
+  for (let i = 0; i < bytes.length; i++) {
+    crc ^= bytes[i] << 8;
     for (let j = 0; j < 8; j++) {
       crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
     }
@@ -32,119 +69,160 @@ function crc16CCITT(data: string): string {
   return crc.toString(16).toUpperCase().padStart(4, '0');
 }
 
-// ── Merchant criteria mapping ─────────────────────────────────────────────────
+// ── Parse & validate ──────────────────────────────────────────────────────────
 
-const MERCHANT_CRITERIA: Record<QRISMerchantType, string> = {
-  micro:  'A',
-  small:  'A',
-  medium: 'B',
-  large:  'C',
+export type QRISCriteria = 'UMI' | 'UKE' | 'UME' | 'UBE' | 'URE';
+
+export const QRIS_CRITERIA_LABELS: Record<QRISCriteria, { en: string; de: string }> = {
+  UMI: { en: 'Micro business (Usaha Mikro)',            de: 'Kleinstunternehmen (Usaha Mikro)' },
+  UKE: { en: 'Small business (Usaha Kecil)',            de: 'Kleinunternehmen (Usaha Kecil)' },
+  UME: { en: 'Medium business (Usaha Menengah)',        de: 'Mittleres Unternehmen (Usaha Menengah)' },
+  UBE: { en: 'Large business (Usaha Besar)',            de: 'Großunternehmen (Usaha Besar)' },
+  URE: { en: 'Regular / other (Usaha Reguler)',         de: 'Regulär / sonstige (Usaha Reguler)' },
 };
 
-const MERCHANT_CATEGORY_CODE: Record<QRISMerchantType, string> = {
-  micro:  '0000',
-  small:  '0000',
-  medium: '5999',
-  large:  '5999',
+export type QRISAcquirer = { tag: string; guid?: string; mpan?: string };
+
+export type QRISInfo = {
+  merchantName?: string;
+  merchantCity?: string;
+  nmid?: string;
+  criteria?: string;
+  acquirers: QRISAcquirer[];
+  pointOfInitiation?: string;   // tag 01
+  amount?: string;              // tag 54
+  isDynamic: boolean;
 };
 
-// ── Payload generator ─────────────────────────────────────────────────────────
+export type QRISErrorCode = 'empty' | 'damaged' | 'not_qris';
 
-/**
- * Generates a QRIS QR Code payload following the EMV Merchant Presented Mode
- * specification as defined by Bank Indonesia (BI).
- *
- * Field reference:
- *   ID 00 – Payload Format Indicator ("01")
- *   ID 01 – Point of Initiation Method ("11" static | "12" dynamic)
- *   ID 26 – Merchant Account Information (nested TLV, AID: ID.CO.QRIS.WWW)
- *   ID 52 – Merchant Category Code
- *   ID 53 – Transaction Currency ("360" = IDR)
- *   ID 54 – Transaction Amount (integer, no decimals — only when set)
- *   ID 58 – Country Code ("ID")
- *   ID 59 – Merchant Name (max 25 chars, uppercase)
- *   ID 60 – Merchant City (max 15 chars, uppercase)
- *   ID 61 – Postal Code ("00000")
- *   ID 62 – Additional Data Field Template (nested TLV)
- *   ID 63 – CRC16-CCITT checksum
- */
-export function generateQRISPayload(data: QRISData): string {
-  const merchantId   = data.merchantId.trim();
-  const merchantName = data.merchantName.trim().toUpperCase().slice(0, 25);
-  const merchantCity = data.merchantCity.trim().toUpperCase().slice(0, 15);
-  const isDynamic    = data.amount !== undefined && data.amount > 0;
+export const QRIS_ERROR_MESSAGES: Record<QRISErrorCode, { en: string; de: string }> = {
+  empty:    { en: 'Paste a QRIS payload or upload a photo of the QR code', de: 'QRIS-Payload einfügen oder ein Foto des QR-Codes hochladen' },
+  damaged:  { en: 'This code looks damaged or incomplete',                 de: 'Dieser Code sieht beschädigt oder unvollständig aus' },
+  not_qris: { en: 'Not a QRIS code',                                       de: 'Kein QRIS-Code' },
+};
 
-  // ID 26 – Merchant Account Information (QRIS)
-  let mchAcct = buildTLV('00', 'ID.CO.QRIS.WWW');
-  mchAcct += buildTLV('01', merchantId);
-  mchAcct += buildTLV('02', MERCHANT_CRITERIA[data.merchantType]);
+export type ParseResult =
+  | { ok: true; info: QRISInfo; tlvs: TLV[] }
+  | { ok: false; error: QRISErrorCode };
 
-  // ID 62 – Additional Data Field Template
-  const refLabel  = data.referenceId?.trim() || '***';
-  const termLabel = data.terminalId?.trim()  || '00000000';
-  const addlData  = buildTLV('05', refLabel) + buildTLV('07', termLabel);
+export function parseQRIS(payload: string): ParseResult {
+  const input = payload.trim();
+  if (!input) return { ok: false, error: 'empty' };
 
-  // Assemble payload (without CRC)
-  const parts: string[] = [
-    buildTLV('00', '01'),                                       // Payload Format Indicator
-    buildTLV('01', isDynamic ? '12' : '11'),                   // Point of Initiation Method
-    buildTLV('26', mchAcct),                                    // Merchant Account Information
-    buildTLV('52', MERCHANT_CATEGORY_CODE[data.merchantType]),  // Merchant Category Code
-    buildTLV('53', '360'),                                      // Transaction Currency (IDR)
-  ];
-
-  if (isDynamic) {
-    // IDR has no decimal places – encode as integer string
-    parts.push(buildTLV('54', String(Math.round(data.amount!))));
+  // Structure: must start with 000201 and end with 63 04 XXXX
+  if (!input.startsWith('000201')) return { ok: false, error: 'damaged' };
+  const tlvs = parseTLV(input);
+  if (!tlvs || tlvs.length < 2) return { ok: false, error: 'damaged' };
+  const last = tlvs[tlvs.length - 1];
+  if (last.id !== '63' || last.value.length !== 4 || tlvs.slice(0, -1).some((t) => t.id === '63')) {
+    return { ok: false, error: 'damaged' };
   }
 
-  parts.push(
-    buildTLV('58', 'ID'),           // Country Code
-    buildTLV('59', merchantName),   // Merchant Name
-    buildTLV('60', merchantCity),   // Merchant City
-    buildTLV('61', '00000'),        // Postal Code
-    buildTLV('62', addlData),       // Additional Data Field
-  );
-
-  // CRC placeholder "6304" is included in the checksum calculation
-  const payloadBeforeCRC = parts.join('') + '6304';
-  const crc = crc16CCITT(payloadBeforeCRC);
-
-  return payloadBeforeCRC + crc;
-}
-
-// ── Validator ─────────────────────────────────────────────────────────────────
-
-export function validateQRISData(data: QRISData): Record<string, string> {
-  const errors: Record<string, string> = {};
-
-  // merchantId
-  const idResult = validateQRISMerchantId(data.merchantId);
-  if (!idResult.valid) {
-    errors.merchantId = idResult.error ?? 'Invalid Merchant ID';
+  // Nested templates must parse too
+  for (const t of tlvs) {
+    if (isTemplateId(t.id) && parseTLV(t.value) === null) return { ok: false, error: 'damaged' };
   }
 
-  // merchantName
-  if (!data.merchantName.trim()) {
-    errors.merchantName = 'Merchant name is required';
-  } else if (data.merchantName.length > 25) {
-    errors.merchantName = 'Name must not exceed 25 characters';
-  }
+  // CRC over everything up to and including "6304"
+  const expected = crc16CCITTFalse(input.slice(0, input.length - 4));
+  if (expected !== last.value.toUpperCase()) return { ok: false, error: 'damaged' };
 
-  // merchantCity
-  if (!data.merchantCity.trim()) {
-    errors.merchantCity = 'City is required';
-  } else if (data.merchantCity.length > 15) {
-    errors.merchantCity = 'City must not exceed 15 characters';
-  }
+  // Must be QRIS: country ID + a template in 26–51 carrying ID.CO.QRIS.WWW
+  const get = (id: string) => tlvs.find((t) => t.id === id);
+  if (get('58')?.value !== 'ID') return { ok: false, error: 'not_qris' };
 
-  // amount (optional)
-  if (data.amount !== undefined && data.amount !== null && String(data.amount) !== '') {
-    const amtResult = validateQRISAmount(data.amount);
-    if (!amtResult.valid) {
-      errors.amount = amtResult.error ?? 'Invalid amount';
+  let national: TLV[] | null = null;
+  const acquirers: QRISAcquirer[] = [];
+  for (const t of tlvs) {
+    const n = parseInt(t.id, 10);
+    if (n < 26 || n > 51) continue;
+    const sub = parseTLV(t.value);
+    const guid = subValue(sub, '00');
+    if (guid?.toUpperCase() === QRIS_GUID) {
+      if (!national || t.id === '51') national = sub;
+    } else if (n <= 50) {
+      acquirers.push({ tag: t.id, guid, mpan: subValue(sub, '01') });
     }
   }
+  if (!national) return { ok: false, error: 'not_qris' };
 
-  return errors;
+  const poi = get('01')?.value;
+  const amount = get('54')?.value;
+  return {
+    ok: true,
+    tlvs,
+    info: {
+      merchantName: get('59')?.value,
+      merchantCity: get('60')?.value,
+      nmid: subValue(national, '02'),
+      criteria: subValue(national, '03'),
+      acquirers,
+      pointOfInitiation: poi,
+      amount,
+      isDynamic: poi === '12' && amount !== undefined,
+    },
+  };
+}
+
+// ── Amount validation ─────────────────────────────────────────────────────────
+
+export const QRIS_SOFT_LIMIT = 10_000_000;
+
+export type AmountCheck =
+  | { ok: true; warning?: 'high' }
+  | { ok: false; error: 'invalid' | 'too_long' };
+
+export function checkQRISAmount(amount: number): AmountCheck {
+  if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount <= 0) {
+    return { ok: false, error: 'invalid' };
+  }
+  if (String(amount).length > 13) return { ok: false, error: 'too_long' };
+  return amount > QRIS_SOFT_LIMIT ? { ok: true, warning: 'high' } : { ok: true };
+}
+
+// ── Convert ───────────────────────────────────────────────────────────────────
+
+function tlv(id: string, value: string): TLV {
+  const raw = `${id}${String(value.length).padStart(2, '0')}${value}`;
+  return { id, value, raw };
+}
+
+export type ConvertResult =
+  | { ok: true; payload: string; info: QRISInfo }
+  | { ok: false; error: QRISErrorCode | 'invalid_amount' };
+
+/**
+ * Inserts / replaces the amount in an existing QRIS and recomputes the CRC.
+ * Only tags 01, 54 and 63 change; everything else is copied verbatim.
+ */
+export function convertToDynamic(payload: string, amount: number): ConvertResult {
+  const parsed = parseQRIS(payload);
+  if (!parsed.ok) return parsed;
+  if (!checkQRISAmount(amount).ok) return { ok: false, error: 'invalid_amount' };
+
+  const items = parsed.tlvs.slice(0, -1); // drop old 63
+
+  // Tag 01 = "12" (insert right after 00 if absent)
+  const poiIndex = items.findIndex((t) => t.id === '01');
+  if (poiIndex >= 0) items[poiIndex] = tlv('01', '12');
+  else items.splice(items.findIndex((t) => t.id === '00') + 1, 0, tlv('01', '12'));
+
+  // Tag 54 = amount (replace, or insert before the first tag with a higher id)
+  const amountTLV = tlv('54', String(amount));
+  const amtIndex = items.findIndex((t) => t.id === '54');
+  if (amtIndex >= 0) {
+    items[amtIndex] = amountTLV;
+  } else {
+    const insertAt = items.findIndex((t) => parseInt(t.id, 10) > 54);
+    if (insertAt >= 0) items.splice(insertAt, 0, amountTLV);
+    else items.push(amountTLV);
+  }
+
+  const body = items.map((t) => t.raw).join('') + '6304';
+  const out = body + crc16CCITTFalse(body);
+  const reparsed = parseQRIS(out);
+  return reparsed.ok
+    ? { ok: true, payload: out, info: reparsed.info }
+    : { ok: false, error: reparsed.error };
 }

@@ -283,7 +283,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#1A56DB' }}
           >
-            {locale === 'de' ? 'QRIS-Code erstellen →' : 'Generate QRIS Code →'}
+            {locale === 'de' ? 'Betrag in QRIS einfügen →' : 'Add an amount to your QRIS →'}
           </Link>
         </div>
 

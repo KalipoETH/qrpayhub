@@ -30,7 +30,7 @@ const MERCHANT_CATEGORIES = [
   {
     type: 'Usaha Mikro',
     english: 'Micro',
-    criteria: 'A',
+    criteria: 'UMI',
     revenue: '< Rp 300 million / year',
     mdr: '0.3%',
     examples: 'Street vendors, warungs, food stalls',
@@ -39,7 +39,7 @@ const MERCHANT_CATEGORIES = [
   {
     type: 'Usaha Kecil',
     english: 'Small',
-    criteria: 'A',
+    criteria: 'UKE',
     revenue: 'Rp 300M – 2.5B / year',
     mdr: '0.7%',
     examples: 'Local shops, small restaurants, service providers',
@@ -48,7 +48,7 @@ const MERCHANT_CATEGORIES = [
   {
     type: 'Usaha Menengah',
     english: 'Medium',
-    criteria: 'B',
+    criteria: 'UME',
     revenue: 'Rp 2.5B – 50B / year',
     mdr: '0.7%',
     examples: 'Regional chains, mid-sized businesses',
@@ -57,7 +57,7 @@ const MERCHANT_CATEGORIES = [
   {
     type: 'Usaha Besar',
     english: 'Large',
-    criteria: 'C',
+    criteria: 'UBE',
     revenue: '> Rp 50 billion / year',
     mdr: '0.7%',
     examples: 'Shopping malls, major retailers, corporations',
@@ -66,17 +66,19 @@ const MERCHANT_CATEGORIES = [
 ];
 
 const EMV_TAGS = [
-  { id: '00', name: 'Payload Format Indicator',     value: '01',                    required: true,  description: 'Always "01" – EMV Merchant Presented Mode' },
-  { id: '01', name: 'Point of Initiation Method',   value: '11 or 12',              required: true,  description: '11 = static (no preset amount), 12 = dynamic (amount embedded)' },
-  { id: '26', name: 'Merchant Account – QRIS',      value: 'ID.CO.QRIS.WWW + NMID', required: true,  description: 'Application Identifier + National Merchant ID' },
-  { id: '52', name: 'Merchant Category Code',       value: '0000',                  required: true,  description: 'ISO 18245 MCC – business category of merchant' },
-  { id: '53', name: 'Transaction Currency',         value: '360',                   required: true,  description: 'ISO 4217 numeric code for Indonesian Rupiah (IDR)' },
-  { id: '54', name: 'Transaction Amount',           value: '50000',                 required: false, description: 'Present only in dynamic QR codes; absent in static codes' },
-  { id: '58', name: 'Country Code',                 value: 'ID',                    required: true,  description: 'ISO 3166-1 alpha-2 – Indonesia' },
-  { id: '59', name: 'Merchant Name',                value: 'Warung Pak Budi',       required: true,  description: 'Name displayed on payer\'s screen, max 25 characters' },
-  { id: '60', name: 'Merchant City',                value: 'Jakarta',               required: true,  description: 'City of merchant location' },
-  { id: '62', name: 'Additional Data Field',        value: 'terminal / reference',  required: false, description: 'Optional terminal ID, reference ID, or customer label' },
-  { id: '63', name: 'CRC',                          value: '4-digit hex',           required: true,  description: 'CRC16-CCITT checksum of the entire payload including "6304"' },
+  { id: '00',    name: 'Payload Format Indicator',     value: '01',                    required: true,  description: 'Always "01" – EMV Merchant Presented Mode' },
+  { id: '01',    name: 'Point of Initiation Method',   value: '11 or 12',              required: true,  description: '11 = static (no preset amount), 12 = amount embedded' },
+  { id: '26–50', name: 'Acquirer Merchant Account',    value: 'GUID + MPAN',           required: true,  description: "Acquirer's GUID (00) and the merchant PAN (01) – issued by the merchant's bank / payment provider" },
+  { id: '51',    name: 'National QRIS Entry',          value: 'ID.CO.QRIS.WWW',        required: true,  description: '00 = ID.CO.QRIS.WWW, 02 = NMID, 03 = merchant criteria (UMI / UKE / UME / UBE / URE)' },
+  { id: '52',    name: 'Merchant Category Code',       value: '5812',                  required: true,  description: 'ISO 18245 MCC – business category, set by the acquirer' },
+  { id: '53',    name: 'Transaction Currency',         value: '360',                   required: true,  description: 'ISO 4217 numeric code for Indonesian Rupiah (IDR)' },
+  { id: '54',    name: 'Transaction Amount',           value: '50000',                 required: false, description: 'Only when an amount is embedded; absent in static codes' },
+  { id: '58',    name: 'Country Code',                 value: 'ID',                    required: true,  description: 'ISO 3166-1 alpha-2 – Indonesia' },
+  { id: '59',    name: 'Merchant Name',                value: 'TOKO CONTOH',           required: true,  description: "Name displayed on payer's screen, max 25 characters" },
+  { id: '60',    name: 'Merchant City',                value: 'JAKARTA',               required: true,  description: 'City of merchant location' },
+  { id: '61',    name: 'Postal Code',                  value: '10110',                 required: false, description: 'Merchant postal code' },
+  { id: '62',    name: 'Additional Data Field',        value: 'terminal / reference',  required: false, description: 'Optional terminal ID, reference ID, or customer label' },
+  { id: '63',    name: 'CRC',                          value: '4-digit hex',           required: true,  description: 'CRC16-CCITT checksum of the entire payload including "6304"' },
 ];
 
 const CROSS_BORDER = [
@@ -118,7 +120,7 @@ const JSON_LD_ARTICLE = {
   '@type': 'Article',
   headline: "How QRIS Works – Complete Guide to Indonesia's QR Payment",
   description:
-    "Complete guide to QRIS: Indonesia's national QR payment standard. NMID, merchant types, EMV format, cross-border payments and how to generate for free.",
+    "Complete guide to QRIS: Indonesia's national QR payment standard. NMID, merchant criteria, EMV format (tag 51), cross-border payments and how to add an amount to your QRIS.",
   author: { '@type': 'Organization', name: 'QRPayHub' },
   publisher: { '@type': 'Organization', name: 'QRPayHub', url: 'https://qrpayhub.com' },
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://qrpayhub.com/en/qris/guide' },
@@ -170,7 +172,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
             href="/qris/generator"
             className="inline-flex items-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl transition-colors"
           >
-            {locale === 'de' ? 'Zum Generator →' : 'Try the Generator →'}
+            {locale === 'de' ? 'Betrag in QRIS einfügen →' : 'Add an Amount to Your QRIS →'}
           </Link>
           <Link
             href="/qris/faq"
@@ -340,17 +342,25 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
               <p>{sectionMap['payload-emv'].content}</p>
             </Prose>
             <pre className="bg-slate-900 text-emerald-400 text-xs font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4 whitespace-pre-wrap break-all">
-{`000201
-010211
-2660
-  0016ID.CO.QRIS.WWW
-  0117ID1234567890123
-52040000
-5303360
-5802ID
-5915Warung Pak Budi
-6006Jakarta
-63041A2B`}
+{`000201                      ← Payload Format Indicator
+010211                      ← 11 = static (12 = with amount)
+2671                        ← Acquirer template (26–50)
+  0022ID.CO.TESTACQUIRER.WWW  ← Acquirer GUID (synthetic)
+  0118936000990000000001      ← Merchant PAN / MPAN (synthetic)
+  0212TEST00000001            ← Merchant ID at the acquirer
+  0303UMI                     ← Merchant criteria
+5144                        ← National QRIS entry (tag 51)
+  0014ID.CO.QRIS.WWW          ← QRIS GUID
+  0215ID1099999999999         ← NMID (synthetic)
+  0303UMI                     ← Criteria: UMI/UKE/UME/UBE/URE
+52045812                    ← Merchant Category Code
+5303360                     ← Currency: IDR (360)
+5802ID                      ← Country Code
+5920TOKO CONTOH QRPAYHUB    ← Merchant Name
+6007JAKARTA                 ← Merchant City
+610510110                   ← Postal Code
+62100706TEST01              ← Additional Data (terminal label)
+6304927D                    ← CRC16-CCITT`}
             </pre>
             <div className="overflow-x-auto rounded-2xl border border-slate-200 mt-4">
               <table className="min-w-full text-sm">
@@ -366,7 +376,7 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {EMV_TAGS.map(({ id, name, value, required, description }) => (
-                    <tr key={id} className={id === '26' ? 'bg-red-50 hover:bg-red-100' : 'hover:bg-slate-50'}>
+                    <tr key={id} className={id === '51' ? 'bg-red-50 hover:bg-red-100' : 'hover:bg-slate-50'}>
                       <td className="px-4 py-3 font-mono font-bold text-red-600">{id}</td>
                       <td className="px-4 py-3 font-semibold text-slate-700">{name}</td>
                       <td className="px-4 py-3 font-mono text-xs text-slate-500">{value}</td>
@@ -474,19 +484,19 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
         {/* CTA */}
         <div className="bg-red-50 border border-red-100 rounded-2xl p-6 text-center space-y-3">
           <p className="font-semibold text-red-900 text-lg">
-            {locale === 'de' ? 'Bereit, Ihren QRIS QR-Code zu erstellen?' : 'Ready to generate your QRIS QR Code?'}
+            {locale === 'de' ? 'Du hast schon einen statischen QRIS?' : 'Already have a static QRIS?'}
           </p>
           <p className="text-red-700 text-sm">
             {locale === 'de'
-              ? 'Kostenlos, sofort, funktioniert mit GoPay, OVO, Dana, LinkAja, ShopeePay und allen QRIS-Apps.'
-              : 'Free, instant, works with GoPay, OVO, Dana, LinkAja, ShopeePay and all QRIS apps.'}
+              ? 'Füge einen festen Betrag hinzu — wir erstellen keine QRIS-Codes von Grund auf, sondern ergänzen den Code deiner Bank bzw. deines Anbieters. Teste zuerst mit einem kleinen Betrag.'
+              : "Add a fixed amount — we don't create QRIS from scratch, we extend the code your bank or provider issued. Test with a small amount first."}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/qris/generator"
               className="inline-flex items-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-sm transition-colors"
             >
-              {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
             </Link>
             <Link
               href="/qris/faq"

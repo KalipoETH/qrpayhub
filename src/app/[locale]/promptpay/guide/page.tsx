@@ -55,18 +55,17 @@ const PROMPTPAY_KEYS = [
 
 const EMV_TAGS = [
   { tag: '00',    value: '01',               description: 'Payload Format Indicator – always 01' },
-  { tag: '01',    value: '11 / 12',           description: 'Point of Initiation: 11 = static, 12 = dynamic (with amount)' },
+  { tag: '01',    value: '11 / 12',           description: 'Point of Initiation: 11 = static, 12 = with amount' },
   { tag: '29',    value: '…',                 description: 'Merchant Account Information (PromptPay sub-fields)' },
   { tag: '29.00', value: 'A000000677010111',  description: 'PromptPay Application ID (AID)' },
-  { tag: '29.01', value: '0066812345678',     description: 'Normalized recipient key (phone or national ID)' },
-  { tag: '52',    value: '0000',              description: 'Merchant Category Code (0000 = uncategorized)' },
+  { tag: '29.01', value: '0066812345678',     description: 'Mobile number (0066 + number without leading 0)' },
+  { tag: '29.02', value: '1234567890123',     description: 'National ID / Tax ID (13 digits) — used instead of 29.01' },
+  { tag: '29.03', value: '004999000288505',   description: 'E-wallet ID (15 digits) — used instead of 29.01' },
+  { tag: '58',    value: 'TH',               description: 'Country Code – ISO 3166-1 alpha-2' },
   { tag: '53',    value: '764',               description: 'Transaction Currency – ISO 4217 code for THB' },
   { tag: '54',    value: '100.00',            description: 'Transaction Amount (omitted in static QR)' },
-  { tag: '58',    value: 'TH',               description: 'Country Code – ISO 3166-1 alpha-2' },
-  { tag: '59',    value: 'N/A',              description: 'Merchant Name (optional in PromptPay)' },
-  { tag: '60',    value: 'Bangkok',           description: 'Merchant City (optional)' },
-  { tag: '62',    value: '…',                 description: 'Additional Data Field Template (transaction ref)' },
-  { tag: '63',    value: 'ABCD',              description: 'CRC16-CCITT Checksum – 4 uppercase hex characters' },
+  { tag: '62',    value: '…',                 description: 'Additional Data – only if a reference is entered (sub-tag 07)' },
+  { tag: '63',    value: 'BB8A',              description: 'CRC16-CCITT Checksum – 4 uppercase hex characters' },
 ];
 
 const ASEAN_CONNECTIONS = [
@@ -304,18 +303,14 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
 
             <pre className="bg-slate-900 text-blue-300 text-sm font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4 whitespace-pre">
 {`000201                              ← Tag 00: Payload Format Indicator
-010211                              ← Tag 01: Static QR (11)
+010212                              ← Tag 01: 12 (amount included)
 2937                                ← Tag 29: Merchant Account (length 37)
   0016A000000677010111                ← Sub-tag 00: PromptPay AID
-  01130066812345678                   ← Sub-tag 01: Normalized phone key
-52040000                            ← Tag 52: Merchant Category Code
+  01130066812345678                   ← Sub-tag 01: Phone (02 = ID, 03 = e-wallet)
+5802TH                              ← Tag 58: Country Code
 5303764                             ← Tag 53: Currency (THB = 764)
 5406100.00                          ← Tag 54: Amount
-5802TH                              ← Tag 58: Country Code
-5903N/A                             ← Tag 59: Merchant Name
-6007Bangkok                         ← Tag 60: Merchant City
-62070503***                         ← Tag 62: Additional Data
-6304ABCD                            ← Tag 63: CRC16 Checksum`}
+6304BB8A                            ← Tag 63: CRC16 Checksum`}
             </pre>
 
             <div className="overflow-x-auto rounded-2xl border border-slate-200">

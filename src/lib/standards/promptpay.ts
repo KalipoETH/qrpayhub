@@ -56,21 +56,37 @@ function normalisePromptPayKey(key: string, type: PromptPayKeyType): string {
 // ── Payload generator ─────────────────────────────────────────────────────────
 
 /**
+ * PromptPay target sub-tag inside tag 29, chosen by key type
+ * (same mapping as the promptpay-qr reference library):
+ *   01 – mobile number ("0066" + number without leading 0, 13 chars)
+ *   02 – national ID / tax ID (13 digits)
+ *   03 – e-wallet ID (15 digits)
+ */
+function targetSubTag(type: PromptPayKeyType): string {
+  switch (type) {
+    case 'phone':      return '01';
+    case 'nationalId':
+    case 'taxId':      return '02';
+    case 'ewallet':    return '03';
+  }
+}
+
+/**
  * Generates a PromptPay QR Code payload following the EMV Merchant Presented
  * Mode (MPM) specification as adapted by Bank of Thailand / Thai Bankers'
- * Association.
+ * Association. Output is byte-identical to the promptpay-qr reference library
+ * (same tags, same order) when no reference is entered.
  *
  * Field reference:
  *   ID 00 – Payload Format Indicator ("01")
  *   ID 01 – Point of Initiation Method ("11" static | "12" with amount)
- *   ID 29 – Merchant Account Information (PromptPay AID A000000677010111)
- *   ID 52 – Merchant Category Code ("0000")
+ *   ID 29 – Merchant Account Information
+ *     ID 00 – PromptPay AID "A000000677010111"
+ *     ID 01 / 02 / 03 – phone / national or tax ID / e-wallet ID
+ *   ID 58 – Country Code ("TH")
  *   ID 53 – Transaction Currency ("764" = THB)
  *   ID 54 – Transaction Amount (optional, 2 decimal places)
- *   ID 58 – Country Code ("TH")
- *   ID 59 – Merchant Name ("N/A" — PromptPay is not personalised)
- *   ID 60 – Merchant City ("Bangkok")
- *   ID 62 – Additional Data Field Template (sub-ID 07: reference)
+ *   ID 62 – Additional Data (sub-ID 07: reference) — only if a reference is entered
  *   ID 63 – CRC16-CCITT checksum
  */
 export function generatePromptPayPayload(data: PromptPayData): string {
@@ -82,17 +98,13 @@ export function generatePromptPayPayload(data: PromptPayData): string {
   // ID 29 – Merchant Account Information (PromptPay)
   const mchAcctContent =
     buildTLV('00', 'A000000677010111') +
-    buildTLV('01', normalisedKey);
-
-  // ID 62 – Additional Data Field Template
-  const refLabel = data.ref1?.trim() || '***';
-  const addlDataContent = buildTLV('07', refLabel);
+    buildTLV(targetSubTag(keyType), normalisedKey);
 
   const parts: string[] = [
     buildTLV('00', '01'),
     buildTLV('01', hasAmount ? '12' : '11'),
     buildTLV('29', mchAcctContent),
-    buildTLV('52', '0000'),
+    buildTLV('58', 'TH'),
     buildTLV('53', '764'),
   ];
 
@@ -100,12 +112,11 @@ export function generatePromptPayPayload(data: PromptPayData): string {
     parts.push(buildTLV('54', data.amount!.toFixed(2)));
   }
 
-  parts.push(
-    buildTLV('58', 'TH'),
-    buildTLV('59', 'N/A'),
-    buildTLV('60', 'Bangkok'),
-    buildTLV('62', addlDataContent),
-  );
+  // ID 62 – only with real data
+  const ref = data.ref1?.trim();
+  if (ref) {
+    parts.push(buildTLV('62', buildTLV('07', ref)));
+  }
 
   const payloadBeforeCRC = parts.join('') + '6304';
   const crc = crc16CCITT(payloadBeforeCRC);

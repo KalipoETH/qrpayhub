@@ -96,15 +96,15 @@ export default function QRISFAQPage({ params }: { params: { locale: string } }) 
             </p>
             <p className="text-sm text-red-700 mt-0.5">
               {locale === 'de'
-                ? 'Oder bereit für Ihren ersten QRIS QR-Code?'
-                : 'Or ready to generate your first QRIS QR Code?'}
+                ? 'Oder einen Betrag in deinen vorhandenen QRIS einfügen?'
+                : 'Or add an amount to the QRIS you already have?'}
             </p>
           </div>
           <Link
             href="/qris/generator"
             className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl transition-colors"
           >
-            {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+            {locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
           </Link>
         </div>
 
@@ -115,15 +115,15 @@ export default function QRISFAQPage({ params }: { params: { locale: string } }) 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <RelatedToolCard
               icon="⚡"
-              name="QRIS Generator"
+              name={locale === 'de' ? 'QRIS-Betrag einfügen' : 'QRIS Amount Converter'}
               url="/qris/generator"
               description={
                 locale === 'de'
-                  ? 'QRIS QR-Codes sofort erstellen – funktioniert mit GoPay, OVO, Dana, LinkAja, ShopeePay und allen QRIS-fähigen Apps. Kostenlos, ohne Registrierung.'
-                  : 'Generate QRIS QR codes instantly — works with GoPay, OVO, Dana, LinkAja, ShopeePay and all QRIS-enabled apps. Free, no registration.'
+                  ? 'Festen Betrag in deinen vorhandenen statischen QRIS einfügen — Payload einfügen oder Foto hochladen, Verarbeitung im Browser.'
+                  : 'Add a fixed amount to your existing static QRIS — paste the payload or upload a photo, processed in your browser.'
               }
               badge="Free"
-              visitLabel={locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              visitLabel={locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
               external={false}
             />
             <RelatedToolCard

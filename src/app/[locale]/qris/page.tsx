@@ -15,11 +15,11 @@ export async function generateMetadata({
   const { locale } = params;
   const TITLE = "QRIS – Indonesia's Universal QR Payment Standard | QRPayHub";
   const DESCRIPTION =
-    "QRIS is Indonesia's national QR payment standard by Bank Indonesia. Free generator for GoPay, OVO, Dana and 50+ QRIS member apps. No registration needed.";
+    "QRIS is Indonesia's national QR payment standard by Bank Indonesia. Free tool to add a fixed amount to your existing static QRIS — in your browser.";
   return {
     title: TITLE,
     description: DESCRIPTION,
-    keywords: ['qris', 'bank indonesia qr', 'indonesia qr payment', 'qris standard', 'qris generator', 'gopay qris', 'ovo qris'],
+    keywords: ['qris', 'bank indonesia qr', 'indonesia qr payment', 'qris standard', 'qris amount converter', 'gopay qris', 'ovo qris'],
     robots: { index: true, follow: true },
     alternates: buildAlternates(locale, '/qris'),
     openGraph: buildOpenGraph(locale, '/qris', TITLE, DESCRIPTION),
@@ -37,8 +37,8 @@ const QUICK_FACTS = [
 const SUB_PAGES: SubPage[] = [
   {
     icon: '⚡',
-    title: 'QRIS Generator',
-    description: 'Create QRIS QR codes instantly — works with all QRIS-enabled apps',
+    title: 'QRIS Amount Converter',
+    description: 'Add a fixed amount to the static QRIS your bank or provider issued',
     href: '/qris/generator',
   },
   {
@@ -118,7 +118,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
             href="/qris/generator"
             className="inline-flex items-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-sm transition-colors"
           >
-            Generate QRIS QR Code →
+            Add an Amount to Your QRIS →
           </Link>
           <a
             href="#what-is-qris"
@@ -197,8 +197,11 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
           <p>
             Technically, a QRIS payload is a sequence of TLV (Tag-Length-Value) fields encoded
             as a plain ASCII string. The merchant&apos;s National Merchant ID (<strong>NMID</strong>)
-            is assigned at registration and encoded in field ID 26 alongside the QRIS Application
-            Identifier <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">ID.CO.QRIS.WWW</code>.
+            is assigned at registration and encoded in the national QRIS entry, field ID 51, alongside
+            the identifier <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">ID.CO.QRIS.WWW</code>{' '}
+            and the merchant criteria (UMI, UKE, UME, UBE or URE). The data that actually routes the
+            payment — the acquirer&apos;s GUID and the merchant PAN — sits in fields 26–50 and comes from
+            the bank or payment provider that registered the merchant.
             The transaction currency is always IDR (code <code className="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">360</code>)
             — Indonesian Rupiah has no decimal subdivision, so amounts are always whole numbers.
             The payload ends with a <strong>CRC16-CCITT</strong> checksum to prevent data corruption.
@@ -226,9 +229,10 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
             </li>
           </ul>
           <p>
-            QRPayHub&apos;s QRIS generator produces fully spec-compliant EMV payloads
-            with a CRC16 checksum computed entirely in your browser — free, instant and
-            without any server-side processing or data collection.
+            QRPayHub does not create QRIS codes from scratch — a working QRIS is issued by your
+            bank or payment provider. Our <strong>QRIS Amount Converter</strong> takes the static
+            QRIS you already have, inserts a fixed amount and recalculates the CRC16 checksum,
+            entirely in your browser. Test with a small amount first.
           </p>
         </div>
       </section>

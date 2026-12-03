@@ -282,7 +282,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
               className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
               style={{ backgroundColor: '#1A56DB' }}
             >
-              {locale === 'de' ? 'QRIS Generator →' : 'QRIS Generator →'}
+              {locale === 'de' ? 'QRIS-Betrag einfügen →' : 'QRIS Amount Converter →'}
             </Link>
           </div>
         </div>

@@ -285,14 +285,14 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* CTA */}
         <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center space-y-3">
           <p className="font-semibold text-blue-900 text-lg">
-            {locale === 'de' ? 'Bereit, deinen QRIS-Code zu erstellen?' : 'Ready to generate your QRIS code?'}
+            {locale === 'de' ? 'Händler mit statischem QRIS?' : 'Merchant with a static QRIS?'}
           </p>
           <Link
             href="/qris/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#1A56DB' }}
           >
-            {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+            {locale === 'de' ? 'Betrag in QRIS einfügen →' : 'Add an amount to your QRIS →'}
           </Link>
         </div>
 

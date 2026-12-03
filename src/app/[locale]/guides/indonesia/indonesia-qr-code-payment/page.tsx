@@ -159,16 +159,29 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
             <li><strong>AID:</strong> <code className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-xs">ID.CO.QRIS.WWW</code></li>
             <li><strong>{locale === 'de' ? 'Währung' : 'Currency'}:</strong> 360 (IDR)</li>
             <li><strong>{locale === 'de' ? 'Ländercode' : 'Country code'}:</strong> ID</li>
-            <li><strong>{locale === 'de' ? 'Händler-ID' : 'Merchant ID'}:</strong> NMID ({locale === 'de' ? 'National Merchant ID' : 'National Merchant ID'})</li>
+            <li><strong>{locale === 'de' ? 'Nationaler Eintrag' : 'National entry'}:</strong> {locale === 'de' ? 'Tag 51 — ID.CO.QRIS.WWW, NMID (02), Händlerkriterium UMI/UKE/UME/UBE/URE (03)' : 'tag 51 — ID.CO.QRIS.WWW, NMID (02), merchant criteria UMI/UKE/UME/UBE/URE (03)'}</li>
+            <li><strong>{locale === 'de' ? 'Acquirer-Daten' : 'Acquirer data'}:</strong> {locale === 'de' ? 'Tags 26–50 — GUID und Merchant-PAN der Bank bzw. des Zahlungsanbieters' : "tags 26–50 — the bank or payment provider's GUID and merchant PAN"}</li>
           </ul>
-          <pre className="bg-slate-900 text-blue-300 text-sm font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4 whitespace-pre">
-{`000201
-0211ID.CO.QRIS.WWW
-5204XXXX
-5303360
-5802ID
-5910NMID12345
-6304XXXX`}
+          <pre className="bg-slate-900 text-blue-300 text-xs font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4 whitespace-pre">
+{`000201                      ← Payload Format Indicator
+010211                      ← 11 = static (12 = with amount)
+2671                        ← Acquirer template (26–50)
+  0022ID.CO.TESTACQUIRER.WWW  ← Acquirer GUID (synthetic)
+  0118936000990000000001      ← Merchant PAN / MPAN (synthetic)
+  0212TEST00000001            ← Merchant ID at the acquirer
+  0303UMI                     ← Merchant criteria
+5144                        ← National QRIS entry (tag 51)
+  0014ID.CO.QRIS.WWW          ← QRIS GUID
+  0215ID1099999999999         ← NMID (synthetic)
+  0303UMI                     ← Criteria: UMI/UKE/UME/UBE/URE
+52045812                    ← Merchant Category Code
+5303360                     ← Currency: IDR (360)
+5802ID                      ← Country Code
+5920TOKO CONTOH QRPAYHUB    ← Merchant Name
+6007JAKARTA                 ← Merchant City
+610510110                   ← Postal Code
+62100706TEST01              ← Additional Data (terminal label)
+6304927D                    ← CRC16-CCITT`}
           </pre>
         </section>
 
@@ -206,14 +219,14 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
         {/* CTA */}
         <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center space-y-3">
           <p className="font-semibold text-blue-900 text-lg">
-            {locale === 'de' ? 'Erstelle einen QRIS-Code' : 'Generate a QRIS Code'}
+            {locale === 'de' ? 'Schon einen statischen QRIS?' : 'Already have a static QRIS?'}
           </p>
           <Link
             href="/qris/generator"
             className="inline-flex items-center gap-2 px-6 py-3 text-white font-semibold rounded-xl shadow-sm transition-colors"
             style={{ backgroundColor: '#1A56DB' }}
           >
-            {locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+            {locale === 'de' ? 'Betrag in QRIS einfügen →' : 'Add an amount to your QRIS →'}
           </Link>
         </div>
 

@@ -38,7 +38,7 @@ const STATS = (locale: 'en' | 'de') => [
 ];
 
 const STATIC_VS_DYNAMIC = (locale: 'en' | 'de') => [
-  { feature: locale === 'de' ? 'Betrag' : 'Amount',           staticVal: locale === 'de' ? 'Nicht voreingestellt' : 'Not preset',   dynamicVal: locale === 'de' ? 'Vorausgefüllt' : 'Pre-filled' },
+  { feature: locale === 'de' ? 'Betrag' : 'Amount',           staticVal: locale === 'de' ? 'Optional (fest im Code)' : 'Optional (fixed in the code)', dynamicVal: locale === 'de' ? 'Vom Bank-Server' : 'From the bank server' },
   { feature: locale === 'de' ? 'Referenz' : 'Reference',      staticVal: locale === 'de' ? 'Nicht gesetzt' : 'Not set',             dynamicVal: locale === 'de' ? 'Enthalten' : 'Included' },
   { feature: locale === 'de' ? 'Ablauf' : 'Expiry',           staticVal: locale === 'de' ? 'Nein' : 'No',                          dynamicVal: locale === 'de' ? 'Optional' : 'Optional' },
   { feature: locale === 'de' ? 'Anwendungsfall' : 'Use case', staticVal: locale === 'de' ? 'Läden, P2P' : 'Shops, P2P',            dynamicVal: locale === 'de' ? 'Rechnungen, E-Commerce' : 'Invoices, e-commerce' },
@@ -48,33 +48,33 @@ const STATIC_VS_DYNAMIC = (locale: 'en' | 'de') => [
 
 const EMV_TAGS = [
   { tag: '00',    content: '01',              desc: { en: 'Payload Format Indicator',   de: 'Payload-Format-Indikator' } },
-  { tag: '01',    content: '11 / 12',         desc: { en: 'Static (11) or Dynamic (12)', de: 'Statisch (11) oder Dynamisch (12)' } },
+  { tag: '01',    content: '—',               desc: { en: 'Omitted in static codes (12 = single-use dynamic)', de: 'Bei statischen Codes weggelassen (12 = einmalig, dynamisch)' } },
   { tag: '26',    content: '…',               desc: { en: 'PIX Merchant Account Info',  de: 'PIX-Händlerkontoinformationen' } },
-  { tag: '26.00', content: 'BR.GOV.BCB.PIX', desc: { en: 'PIX AID (Application ID)',   de: 'PIX-AID (Anwendungs-ID)' } },
-  { tag: '26.01', content: 'key@email.com',   desc: { en: 'PIX Key',                    de: 'PIX-Schlüssel' } },
+  { tag: '26.00', content: 'br.gov.bcb.pix', desc: { en: 'PIX GUI (identifier)',       de: 'PIX-GUI (Kennung)' } },
+  { tag: '26.01', content: 'name@example.com', desc: { en: 'PIX Key',                   de: 'PIX-Schlüssel' } },
   { tag: '52',    content: '0000',            desc: { en: 'Merchant Category Code',     de: 'Händlerkategoriecode' } },
   { tag: '53',    content: '986',             desc: { en: 'Currency (BRL)',             de: 'Währung (BRL)' } },
   { tag: '54',    content: '150.00',          desc: { en: 'Amount (optional)',          de: 'Betrag (optional)' } },
   { tag: '58',    content: 'BR',              desc: { en: 'Country Code',              de: 'Ländercode' } },
-  { tag: '59',    content: 'Merchant Name',   desc: { en: 'Merchant Name (max 25)',     de: 'Händlername (max. 25)' } },
-  { tag: '60',    content: 'Sao Paulo',       desc: { en: 'Merchant City (max 15)',     de: 'Händlerstadt (max. 15)' } },
-  { tag: '62.05', content: '***',             desc: { en: 'Reference Label',           de: 'Referenzbezeichnung' } },
+  { tag: '59',    content: 'MERCHANT NAME',   desc: { en: 'Merchant Name (max 25, ASCII)', de: 'Händlername (max. 25, ASCII)' } },
+  { tag: '60',    content: 'SAO PAULO',       desc: { en: 'Merchant City (max 15, ASCII)', de: 'Händlerstadt (max. 15, ASCII)' } },
+  { tag: '62.05', content: '***',             desc: { en: 'txid (A–Z a–z 0–9, max 25) or ***', de: 'txid (A–Z a–z 0–9, max. 25) oder ***' } },
   { tag: '63',    content: 'XXXX',            desc: { en: 'CRC16 Checksum',            de: 'CRC16-Prüfsumme' } },
 ];
 
 
+// Generated with generatePIXPayload() (src/lib/standards/pix.ts), one field per line
 const EXAMPLE_PAYLOAD = `000201
-010212
-26580014BR.GOV.BCB.PIX0136
-  name@example.com
+26380014br.gov.bcb.pix
+  0116name@example.com
 52040000
 5303986
 5406150.00
 5802BR
-5920Merchant Name GmbH
-6009Sao Paulo
-62140510***
-6304A1B2`;
+5913MERCHANT NAME
+6009SAO PAULO
+62070503***
+6304C361`;
 
 const JSON_LD_ARTICLE = {
   '@context': 'https://schema.org',
@@ -303,7 +303,7 @@ function PageContent({ locale }: { locale: 'en' | 'de' }) {
               <tbody className="divide-y divide-slate-100">
                 {[
                   { label: locale === 'de' ? 'Format' : 'Format',           vals: ['EMV', 'EMV', 'EMV', 'URL'] },
-                  { label: 'AID',                                            vals: ['BR.GOV.BCB.PIX', 'ID.CO.QRIS.WWW', 'A000000677010111', 'upi://pay'] },
+                  { label: 'AID',                                            vals: ['br.gov.bcb.pix', 'ID.CO.QRIS.WWW', 'A000000677010111', 'upi://pay'] },
                   { label: locale === 'de' ? 'Währung' : 'Currency',        vals: ['BRL (986)', 'IDR (360)', 'THB (764)', 'INR'] },
                   { label: 'CRC16',                                          vals: ['✅', '✅', '✅', '❌'] },
                   { label: locale === 'de' ? 'Grenzüberschreitend' : 'Cross-border', vals: [locale === 'de' ? 'Begrenzt' : 'Limited', '✅ ASEAN', '✅ ASEAN', locale === 'de' ? '✅ Wächst' : '✅ Growing'] },

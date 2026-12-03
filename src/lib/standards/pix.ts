@@ -1,4 +1,4 @@
-import { validatePIXKey } from '@/lib/validators/pix';
+import { validatePIXKey, normalizePIXKey } from '@/lib/validators/pix';
 
 export type PIXData = {
   pixKey: string;
@@ -30,52 +30,75 @@ function crc16CCITT(data: string): string {
   return crc.toString(16).toUpperCase().padStart(4, '0');
 }
 
+// ── Text normalisation ────────────────────────────────────────────────────────
+
+/** Plain-ASCII uppercase: "São Paulo" → "SAO PAULO". Non-ASCII leftovers are dropped. */
+export function toPixAscii(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\x20-\x7E]/g, '')
+    .toUpperCase()
+    .trim();
+}
+
+const PIX_GUI = 'br.gov.bcb.pix';
+
+/** Length of the tag 26 value for a given key and optional infoAdicional (max 99). */
+export function pixMerchantAccountLength(key: string, description?: string): number {
+  const desc = description?.trim() ?? '';
+  return 4 + PIX_GUI.length + 4 + key.length + (desc ? 4 + desc.length : 0);
+}
+
 // ── Payload generator ─────────────────────────────────────────────────────────
 
 /**
- * Generates a PIX QR Code payload following the EMV Merchant Presented Mode
- * specification as defined by Banco Central do Brasil (BCB).
+ * Generates a static PIX QR Code payload following the BCB "Manual de Padrões
+ * para Iniciação do Pix".
  *
  * Field reference:
  *   ID 00 – Payload Format Indicator ("01")
- *   ID 01 – Point of Initiation Method ("11" static | "12" dynamic)
- *   ID 26 – Merchant Account Information (nested TLV)
+ *   (ID 01 omitted — "12" is reserved for single-use dynamic codes; ours are static)
+ *   ID 26 – Merchant Account Information
+ *     ID 00 – GUI "br.gov.bcb.pix"
+ *     ID 01 – PIX key (normalised)
+ *     ID 02 – infoAdicional (optional; tag 26 total ≤ 99 chars)
  *   ID 52 – Merchant Category Code ("0000")
  *   ID 53 – Transaction Currency ("986" = BRL)
  *   ID 54 – Transaction Amount (optional)
  *   ID 58 – Country Code ("BR")
- *   ID 59 – Merchant Name (max 25 chars, uppercase)
- *   ID 60 – Merchant City (max 15 chars, uppercase)
- *   ID 62 – Additional Data Field Template (nested TLV)
- *   ID 63 – CRC16-CCITT checksum
+ *   ID 59 – Merchant Name (ASCII uppercase, max 25)
+ *   ID 60 – Merchant City (ASCII uppercase, max 15)
+ *   ID 62 – Additional Data: 05 = txid (A–Z a–z 0–9, max 25) or "***"
+ *   ID 63 – CRC16-CCITT-FALSE (poly 0x1021, init 0xFFFF)
  */
 export function generatePIXPayload(data: PIXData): string {
-  const pixKey = data.pixKey.trim();
-  const merchantName = data.merchantName.trim().toUpperCase().slice(0, 25);
-  const merchantCity = data.merchantCity.trim().toUpperCase().slice(0, 15);
-  const isDynamic = data.amount !== undefined && data.amount > 0;
+  const pixKey = normalizePIXKey(data.pixKey);
+  const merchantName = toPixAscii(data.merchantName).slice(0, 25);
+  const merchantCity = toPixAscii(data.merchantCity).slice(0, 15);
+  const hasAmount = data.amount !== undefined && data.amount > 0;
 
-  // ID 26 – Merchant Account Information
-  let mchAcct = buildTLV('00', 'BR.GOV.BCB.PIX');
+  // ID 26 – Merchant Account Information (description trimmed to the 99-char budget)
+  let mchAcct = buildTLV('00', PIX_GUI);
   mchAcct += buildTLV('01', pixKey);
-  if (data.description?.trim()) {
-    mchAcct += buildTLV('02', data.description.trim().slice(0, 72));
+  const descBudget = 99 - mchAcct.length - 4;
+  const description = (data.description?.trim() ?? '').slice(0, Math.max(0, Math.min(72, descBudget)));
+  if (description) {
+    mchAcct += buildTLV('02', description);
   }
 
-  // ID 62 – Additional Data Field Template (Reference Label, ID 05)
-  const refLabel = data.transactionId?.trim().slice(0, 25) || '***';
-  const addlData = buildTLV('05', refLabel);
+  // ID 62 – txid (only A–Z a–z 0–9), "***" if none
+  const txid = (data.transactionId ?? '').replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***';
+  const addlData = buildTLV('05', txid);
 
-  // Assemble payload without CRC
   const parts: string[] = [
     buildTLV('00', '01'),                      // Payload Format Indicator
-    buildTLV('01', isDynamic ? '12' : '11'),   // Point of Initiation Method
     buildTLV('26', mchAcct),                   // Merchant Account Information
     buildTLV('52', '0000'),                    // Merchant Category Code
     buildTLV('53', '986'),                     // Transaction Currency (BRL)
   ];
 
-  if (isDynamic) {
+  if (hasAmount) {
     parts.push(buildTLV('54', data.amount!.toFixed(2)));
   }
 
@@ -111,14 +134,18 @@ export function validatePIXData(data: PIXData): Record<string, string> {
   // merchantName
   if (!data.merchantName.trim()) {
     errors.merchantName = 'Recipient name is required';
-  } else if (data.merchantName.length > 25) {
+  } else if (!toPixAscii(data.merchantName)) {
+    errors.merchantName = 'Name must contain Latin letters';
+  } else if (toPixAscii(data.merchantName).length > 25) {
     errors.merchantName = 'Name must not exceed 25 characters';
   }
 
   // merchantCity
   if (!data.merchantCity.trim()) {
     errors.merchantCity = 'City is required';
-  } else if (data.merchantCity.length > 15) {
+  } else if (!toPixAscii(data.merchantCity)) {
+    errors.merchantCity = 'City must contain Latin letters';
+  } else if (toPixAscii(data.merchantCity).length > 15) {
     errors.merchantCity = 'City must not exceed 15 characters';
   }
 
@@ -131,17 +158,25 @@ export function validatePIXData(data: PIXData): Record<string, string> {
     }
   }
 
-  // description (optional)
-  if (data.description && data.description.length > 72) {
+  // description (optional) — shares the 99-char tag 26 budget with the key
+  if (data.description && data.description.trim().length > 72) {
     errors.description = 'Description must not exceed 72 characters';
+  } else if (data.description?.trim() && data.pixKey.trim() && !errors.pixKey) {
+    const total = pixMerchantAccountLength(normalizePIXKey(data.pixKey), data.description);
+    if (total > 99) {
+      const max = data.description.trim().length - (total - 99);
+      errors.description = max > 0
+        ? `Description too long for this key — max ${max} characters`
+        : 'This key leaves no room for a description';
+    }
   }
 
   // transactionId (optional, alphanumeric + spaces)
   if (data.transactionId) {
     if (data.transactionId.length > 25) {
       errors.transactionId = 'Transaction ID must not exceed 25 characters';
-    } else if (!/^[a-zA-Z0-9 ]+$/.test(data.transactionId)) {
-      errors.transactionId = 'Transaction ID must be alphanumeric';
+    } else if (!/^[a-zA-Z0-9]+$/.test(data.transactionId)) {
+      errors.transactionId = 'Transaction ID may only contain A–Z, a–z and 0–9 (no spaces)';
     }
   }
 

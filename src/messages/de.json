@@ -150,33 +150,12 @@
     }
   },
   "qris": {
-    "title": "QRIS Generator",
-    "description": "QRIS QR-Codes für indonesische Zahlungen erstellen",
+    "title": "QRIS-Betrag einfügen",
+    "description": "Festen Betrag in deinen vorhandenen statischen QRIS einfügen",
     "guideTitle": "Wie QRIS funktioniert",
     "guideDescription": "Vollständiger Guide zu Indonesiens nationalem QR-Zahlungsstandard",
     "faqTitle": "QRIS FAQ",
-    "faqDescription": "25 Fragen zu QRIS beantwortet",
-    "merchantIdLabel": "National Merchant ID (NMID)",
-    "merchantIdPlaceholder": "ID1234567890123",
-    "merchantIdHelp": "Ihre NMID von der Bank Indonesia Registrierung",
-    "merchantNameLabel": "Händlername",
-    "merchantCityLabel": "Stadt",
-    "merchantTypeLabel": "Händlertyp",
-    "amountLabel": "Betrag (IDR)",
-    "amountHelp": "Leer lassen für offenen Betrag",
-    "terminalIdLabel": "Terminal-ID",
-    "referenceIdLabel": "Referenz-ID",
-    "advancedSettings": "Erweiterte Einstellungen",
-    "scanWith": "Mit GoPay, OVO, Dana, LinkAja, ShopeePay oder jeder QRIS-App scannen",
-    "downloadPng": "PNG herunterladen",
-    "copyPayload": "QRIS Payload kopieren",
-    "copied": "Kopiert!",
-    "merchantTypes": {
-      "micro": "Mikro (Usaha Mikro)",
-      "small": "Klein (Usaha Kecil)",
-      "medium": "Mittel (Usaha Menengah)",
-      "large": "Groß (Usaha Besar)"
-    }
+    "faqDescription": "25 Fragen zu QRIS beantwortet"
   },
   "fps": {
     "title": "FPS QR Generator",

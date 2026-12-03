@@ -129,15 +129,15 @@ export default function DuitNowFAQPage({ params }: { params: { locale: string } 
             />
             <RelatedToolCard
               icon="🇮🇩"
-              name="QRIS Generator"
+              name={locale === 'de' ? 'QRIS-Betrag einfügen' : 'QRIS Amount Converter'}
               url="/qris/generator"
               description={
                 locale === 'de'
-                  ? 'QRIS QR-Codes für indonesische Zahlungen erstellen – funktioniert mit GoPay, OVO, Dana, LinkAja, ShopeePay und allen QRIS-Apps.'
-                  : 'Generate QRIS QR codes for Indonesian payments — works with GoPay, OVO, Dana, LinkAja, ShopeePay and all QRIS apps.'
+                  ? 'Festen Betrag in einen vorhandenen statischen QRIS einfügen — Verarbeitung im Browser.'
+                  : 'Add a fixed amount to an existing static QRIS — processed in your browser.'
               }
               badge="Free"
-              visitLabel={locale === 'de' ? 'Generator öffnen →' : 'Open Generator →'}
+              visitLabel={locale === 'de' ? 'Betrag einfügen →' : 'Open Amount Converter →'}
               external={false}
             />
           </div>

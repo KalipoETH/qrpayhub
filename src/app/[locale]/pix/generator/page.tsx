@@ -105,10 +105,11 @@ function PageContent() {
         <p className="text-sm text-emerald-700 leading-relaxed">
           PIX QR Codes follow the <strong>EMV Merchant Presented Mode</strong> specification
           as defined by the Banco Central do Brasil (BCB). The payload is a TLV-encoded
-          string with a CRC16-CCITT checksum (last 4 characters). Static QR codes have no
-          fixed amount; dynamic QR codes include the amount and change Point of Initiation
-          from <code className="font-mono text-xs bg-emerald-100 px-1 rounded">11</code> to{' '}
-          <code className="font-mono text-xs bg-emerald-100 px-1 rounded">12</code>.
+          string with a CRC16-CCITT checksum (last 4 characters). This tool creates{' '}
+          <strong>static</strong> codes — with or without a preset amount — using the GUI{' '}
+          <code className="font-mono text-xs bg-emerald-100 px-1 rounded">br.gov.bcb.pix</code>.
+          Tag 01 = 12 (single use) belongs to dynamic codes issued by a bank&apos;s PIX API, so it is
+          omitted here. Name and city are converted to plain ASCII uppercase (São Paulo → SAO PAULO).
           Compatible with Nubank, Itaú, Bradesco, Banco do Brasil, Caixa, PicPay,
           Mercado Pago, and all 700+ PIX member institutions.
         </p>

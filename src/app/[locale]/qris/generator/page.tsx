@@ -5,33 +5,37 @@ import QRISGenerator from '@/components/generators/QRISGenerator';
 import Breadcrumb from '@/components/ui/Breadcrumb';
 import { buildAlternates, buildOpenGraph, buildTwitterCard } from '@/lib/seo';
 
-const TITLE = 'QRIS Generator – Free Indonesian QR Payment Code | QRPayHub';
-const DESCRIPTION =
-  'Free QRIS QR code generator for Indonesian payments. Compatible with GoPay, OVO, Dana, LinkAja, ShopeePay and all QRIS-enabled apps. No registration needed.';
+const TITLE_EN = 'QRIS Amount Converter (Static → Dynamic) | QRPayHub';
+const TITLE_DE = 'QRIS-Betrag einfügen (statisch → dynamisch) | QRPayHub';
+const DESC_EN =
+  'Add a fixed amount to your existing static QRIS. Paste the payload or upload a photo of your QRIS sticker — processed in your browser, nothing uploaded.';
+const DESC_DE =
+  'Füge deinem vorhandenen statischen QRIS einen festen Betrag hinzu. Payload einfügen oder Foto des QRIS-Stickers hochladen — Verarbeitung im Browser, nichts wird hochgeladen.';
 
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'QRIS Generator – QRPayHub',
+  name: 'QRIS Amount Converter – QRPayHub',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-  description: 'Free QRIS QR code generator. No registration required. Privacy-first – all data stays in your browser.',
+  description: 'Adds a fixed amount to an existing static QRIS and recalculates the checksum. Runs in the browser; images and payloads are never uploaded.',
   url: 'https://www.qrpayhub.com/en/qris/generator',
-  featureList: ['Real-time QR code generation', 'Download as PNG', 'Copy to clipboard', 'Input validation', 'Free to use'],
+  featureList: ['Paste or scan an existing static QRIS', 'Shows merchant name, city, NMID and category', 'Inserts a fixed IDR amount', 'Download as PNG', 'Copy payload'],
 };
 
 const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to generate a QRIS QR code',
-  description: 'Generate a QRIS QR payment code in 3 steps',
+  name: 'How to add an amount to a static QRIS',
+  description: 'Turn your static QRIS into one with a fixed amount in 4 steps',
   step: [
-    { '@type': 'HowToStep', position: 1, name: 'Enter payment details', text: 'Fill in the required payment information such as IBAN/account number and recipient name' },
-    { '@type': 'HowToStep', position: 2, name: 'Generate QR code', text: 'The QR code is generated instantly in your browser – no data is sent to any server' },
-    { '@type': 'HowToStep', position: 3, name: 'Download or copy', text: 'Download the QR code as PNG or copy it to your clipboard for use in invoices or documents' },
+    { '@type': 'HowToStep', position: 1, name: 'Add your static QRIS', text: 'Paste the QRIS payload or upload a photo of your QRIS sticker. The image is processed on your device.' },
+    { '@type': 'HowToStep', position: 2, name: 'Check the merchant details', text: 'Confirm the merchant name, city, NMID and category belong to you.' },
+    { '@type': 'HowToStep', position: 3, name: 'Enter the amount', text: 'Enter a whole-rupiah amount.' },
+    { '@type': 'HowToStep', position: 4, name: 'Download or copy', text: 'Download the new QR as PNG or copy the payload. Test with a small amount first.' },
   ],
-  tool: { '@type': 'HowToTool', name: 'QRPayHub Generator' },
+  tool: { '@type': 'HowToTool', name: 'QRPayHub QRIS Amount Converter' },
   totalTime: 'PT1M',
 };
 
@@ -41,14 +45,16 @@ export async function generateMetadata({
   params: { locale: string };
 }): Promise<Metadata> {
   const { locale } = params;
+  const title = locale === 'de' ? TITLE_DE : TITLE_EN;
+  const description = locale === 'de' ? DESC_DE : DESC_EN;
   return {
-    title: TITLE,
-    description: DESCRIPTION,
-    keywords: ['qris generator', 'qris qr code', 'indonesia qr payment', 'bank indonesia qris', 'gopay qr', 'ovo qr', 'dana qr'],
+    title,
+    description,
+    keywords: ['qris amount', 'qris dinamis', 'static to dynamic qris', 'qris nominal', 'add amount to qris', 'qris converter'],
     robots: { index: true, follow: true },
     alternates: buildAlternates(locale, '/qris/generator'),
-    openGraph: buildOpenGraph(locale, '/qris/generator', TITLE, DESCRIPTION),
-    twitter: buildTwitterCard(TITLE, DESCRIPTION),
+    openGraph: buildOpenGraph(locale, '/qris/generator', title, description),
+    twitter: buildTwitterCard(title, description),
   };
 }
 
@@ -62,12 +68,13 @@ export default function QRISGeneratorPage({
     <>
       <Script id="schema-software-qris" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <Script id="schema-howto-qris" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      <PageContent />
+      <PageContent locale={params.locale === 'de' ? 'de' : 'en'} />
     </>
   );
 }
 
-function PageContent() {
+function PageContent({ locale }: { locale: 'en' | 'de' }) {
+  const de = locale === 'de';
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
 
@@ -76,7 +83,7 @@ function PageContent() {
         items={[
           { label: 'Home', href: '/' },
           { label: 'QRIS', href: '/qris' },
-          { label: 'Generator' },
+          { label: de ? 'Betrag einfügen' : 'Amount Converter' },
         ]}
       />
 
@@ -88,45 +95,59 @@ function PageContent() {
         >
           <span
             className="fi fi-id"
-            style={{
-              width: '2.5rem',
-              height: '1.875rem',
-              display: 'inline-block',
-              backgroundSize: 'cover',
-              borderRadius: '3px',
-            }}
+            style={{ width: '2.5rem', height: '1.875rem', display: 'inline-block', backgroundSize: 'cover', borderRadius: '3px' }}
           />
         </div>
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            🇮🇩 QRIS QR Code Generator
+            {de ? 'QRIS-Betrag einfügen (statisch → dynamisch)' : 'QRIS Amount Converter (Static → Dynamic)'}
           </h1>
           <p className="mt-1 text-slate-500">
-            Generate QRIS QR codes (EMV format) — compatible with GoPay, OVO, Dana, LinkAja,
-            ShopeePay, BCA Mobile, Mandiri, BRI, BNI and all QRIS-enabled apps.
+            {de
+              ? 'Füge deinem vorhandenen statischen QRIS einen festen Betrag hinzu — der Kunde muss nichts mehr eintippen.'
+              : 'Add a fixed amount to the static QRIS you already have — your customer no longer has to type it in.'}
           </p>
         </div>
       </div>
 
-      {/* ── Generator ────────────────────────────────────────────────────── */}
+      {/* ── Honest box ───────────────────────────────────────────────────── */}
+      <div className="rounded-2xl p-5 bg-amber-50 border border-amber-200 text-sm text-amber-800 space-y-1">
+        <p className="font-semibold">
+          {de ? 'Wir erstellen keine QRIS-Codes von Grund auf.' : "We don't create QRIS codes from scratch."}
+        </p>
+        <p>
+          {de
+            ? 'Ein funktionierender QRIS wird von deiner Bank oder deinem Zahlungsanbieter ausgestellt. Dieses Tool fügt dem QRIS, den du bereits hast, einen festen Betrag hinzu. Teste zuerst mit einem kleinen Betrag.'
+            : 'A working QRIS is issued by your bank or payment provider. This tool adds a fixed amount to the QRIS you already have. Test with a small amount first.'}
+        </p>
+      </div>
+
+      {/* ── Converter ────────────────────────────────────────────────────── */}
       <QRISGenerator />
 
       {/* ── Info Box ─────────────────────────────────────────────────────── */}
       <div className="bg-red-50 border border-red-100 rounded-2xl p-5">
         <h3 className="text-sm font-semibold text-red-900 mb-2">
-          About QRIS QR Codes
+          {de ? 'Was genau geändert wird' : 'What exactly changes'}
         </h3>
         <p className="text-sm text-red-700 leading-relaxed">
-          QRIS QR Codes follow the <strong>EMV Merchant Presented Mode</strong> specification
-          as adapted by <strong>Bank Indonesia (BI)</strong> for the national payment standard.
-          The payload uses AID <code className="font-mono text-xs bg-red-100 px-1 rounded">ID.CO.QRIS.WWW</code>,
-          currency code <code className="font-mono text-xs bg-red-100 px-1 rounded">360</code> (IDR),
-          and a <strong>CRC16-CCITT</strong> checksum (last 4 characters). Static QR codes
-          (no amount) use initiation method{' '}
-          <code className="font-mono text-xs bg-red-100 px-1 rounded">11</code>; dynamic QR
-          codes with a fixed amount use{' '}
-          <code className="font-mono text-xs bg-red-100 px-1 rounded">12</code>.
-          Compatible with all 50+ QRIS-member apps and 30+ million registered Indonesian merchants.
+          {de ? (
+            <>
+              Nur drei Felder: Point of Initiation (Tag 01) wird auf{' '}
+              <code className="font-mono text-xs bg-red-100 px-1 rounded">12</code> gesetzt, der Betrag (Tag 54) als ganze
+              Rupiah eingefügt oder ersetzt, und die CRC16-Prüfsumme (Tag 63) neu berechnet. Alles andere — die Acquirer-Daten in
+              den Tags 26–50, der nationale QRIS-Eintrag in Tag 51 (<code className="font-mono text-xs bg-red-100 px-1 rounded">ID.CO.QRIS.WWW</code>,
+              NMID, Kategorie), Name und Stadt — bleibt Byte für Byte gleich. Codes, die beschädigt sind oder kein QRIS sind, werden abgelehnt.
+            </>
+          ) : (
+            <>
+              Only three fields: Point of Initiation (tag 01) is set to{' '}
+              <code className="font-mono text-xs bg-red-100 px-1 rounded">12</code>, the amount (tag 54) is inserted or replaced as
+              whole rupiah, and the CRC16 checksum (tag 63) is recalculated. Everything else — the acquirer data in tags 26–50, the
+              national QRIS entry in tag 51 (<code className="font-mono text-xs bg-red-100 px-1 rounded">ID.CO.QRIS.WWW</code>, NMID,
+              category), name and city — stays byte for byte the same. Codes that are damaged or aren&apos;t QRIS are rejected.
+            </>
+          )}
         </p>
       </div>
     </div>

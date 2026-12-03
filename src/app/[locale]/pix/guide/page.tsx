@@ -61,16 +61,16 @@ const PIX_KEYS = [
 
 const EMV_TAGS = [
   { tag: '00', value: '01',             description: 'Payload Format Indicator – always 01' },
-  { tag: '01', value: '12',             description: 'Point of Initiation: 11 = static, 12 = dynamic' },
+  { tag: '01', value: '—',              description: 'Point of Initiation – omitted in static codes (12 = single-use, dynamic codes only)' },
   { tag: '26', value: '…',              description: 'Merchant Account Information (PIX sub-fields)' },
   { tag: '52', value: '0000',           description: 'Merchant Category Code (0000 = uncategorized)' },
   { tag: '53', value: '986',            description: 'Transaction Currency – ISO 4217 code for BRL' },
   { tag: '54', value: '100.00',         description: 'Transaction Amount (omitted in static QR)' },
   { tag: '58', value: 'BR',             description: 'Country Code – ISO 3166-1 alpha-2' },
-  { tag: '59', value: 'Max Mustermann', description: 'Merchant Name – max 25 chars, shown to payer' },
-  { tag: '60', value: 'Sao Paulo',      description: 'Merchant City – city of the recipient' },
-  { tag: '62', value: '…',              description: 'Additional Data Field Template (transaction ref)' },
-  { tag: '63', value: 'ABCD',           description: 'CRC16 Checksum – 4 uppercase hex characters' },
+  { tag: '59', value: 'MAX MUSTERMANN', description: 'Merchant Name – max 25 chars, plain ASCII, shown to payer' },
+  { tag: '60', value: 'SAO PAULO',      description: 'Merchant City – max 15 chars, plain ASCII' },
+  { tag: '62', value: '…',              description: 'Additional Data – 05 = txid (A–Z a–z 0–9, max 25) or ***' },
+  { tag: '63', value: '13C2',           description: 'CRC16 Checksum – 4 uppercase hex characters' },
 ];
 
 const COMPARISON_ROWS = [
@@ -296,19 +296,19 @@ function PageContent({ content, locale }: { content: GuideContent; locale: 'en' 
 
             <pre className="bg-slate-900 text-emerald-400 text-sm font-mono rounded-2xl p-5 overflow-x-auto leading-relaxed my-4 whitespace-pre">
 {`000201                              ← Tag 00: Payload Format Indicator
-010212                              ← Tag 01: Dynamic QR (12)
+                                      (no tag 01 — static code)
 2658                                ← Tag 26: Merchant Account (length 58)
-  0014BR.GOV.BCB.PIX                  ← Sub-tag 00: PIX identifier
-  0136123e4567-e89b-12d3-            ← Sub-tag 01: PIX key (UUID)
+  0014br.gov.bcb.pix                  ← Sub-tag 00: PIX GUI
+  0136123e4567-e89b-12d3-            ← Sub-tag 01: PIX key (random key)
        a456-426614174000
 52040000                            ← Tag 52: Merchant Category Code
 5303986                             ← Tag 53: Currency (BRL = 986)
 5406100.00                          ← Tag 54: Amount
 5802BR                              ← Tag 58: Country Code
-5913Max Mustermann                  ← Tag 59: Merchant Name (≤25 chars)
-6009Sao Paulo                       ← Tag 60: Merchant City
-62140510***                         ← Tag 62: Additional Data (Tx ref)
-6304ABCD                            ← Tag 63: CRC16 Checksum`}
+5914MAX MUSTERMANN                  ← Tag 59: Merchant Name (≤25, ASCII)
+6009SAO PAULO                       ← Tag 60: Merchant City (≤15, ASCII)
+62070503***                         ← Tag 62: Additional Data (no txid)
+630413C2                            ← Tag 63: CRC16 Checksum`}
             </pre>
 
             <div className="overflow-x-auto rounded-2xl border border-slate-200">

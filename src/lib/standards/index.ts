@@ -65,7 +65,7 @@ export const PAYMENT_STANDARDS: PaymentStandard[] = [
   // ── Phase 2 ────────────────────────────────────────────────────────────────
   {
     id: 'qris',
-    name: 'QRIS',
+    name: 'QRIS (Amount Converter)',
     countries: ['ID'],
     flag: 'id',
     region: 'asia',

@@ -84,7 +84,7 @@ export const qrisFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is the AID used in QRIS QR codes?',
         answer:
-          'The Application Identifier in QRIS QR codes is "ID.CO.QRIS.WWW" placed in EMV tag ID 26, identifying it as an Indonesian QRIS payment. This differentiates it from other EMV-based payment standards like PIX or PromptPay.',
+          'The QRIS identifier "ID.CO.QRIS.WWW" sits in the national QRIS entry, EMV tag ID 51 (sub-tag 00), together with the NMID (02) and the merchant criteria (03). The acquirer-specific data that routes the payment — the GUID and merchant PAN of the bank or payment provider — is in tags 26–50.',
       },
       {
         question: 'How many QRIS merchants are there in Indonesia?',
@@ -114,7 +114,7 @@ export const qrisFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'What is Merchant Criteria in QRIS?',
         answer:
-          'Merchant Criteria defines the merchant size and is encoded in the QRIS payload: "A" for micro and small merchants, "B" for medium, "C" for large. This affects the MDR rate charged to the merchant.',
+          'Merchant Criteria defines the merchant size and is encoded in tag 51, sub-tag 03: UMI (micro), UKE (small), UME (medium), UBE (large) or URE (regular). It affects the MDR rate charged to the merchant.',
       },
       {
         question: 'How long does a QRIS payment take?',
@@ -216,7 +216,7 @@ export const qrisFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Welche AID wird in QRIS QR-Codes verwendet?',
         answer:
-          'Der Application Identifier in QRIS QR-Codes lautet „ID.CO.QRIS.WWW" und befindet sich in EMV-Tag ID 26. Er identifiziert den Code als indonesische QRIS-Zahlung und unterscheidet ihn von anderen EMV-basierten Standards wie PIX oder PromptPay.',
+          'Die QRIS-Kennung „ID.CO.QRIS.WWW" steht im nationalen QRIS-Eintrag, EMV-Tag ID 51 (Sub-Tag 00), zusammen mit der NMID (02) und dem Händlerkriterium (03). Die Acquirer-Daten, die die Zahlung tatsächlich leiten — GUID und Merchant-PAN der Bank bzw. des Zahlungsanbieters — stehen in den Tags 26–50.',
       },
       {
         question: 'Wie viele QRIS-Händler gibt es in Indonesien?',
@@ -246,7 +246,7 @@ export const qrisFAQContent: LocalizedContent<FAQContent> = {
       {
         question: 'Was ist das Merchant Criteria in QRIS?',
         answer:
-          'Merchant Criteria definiert die Händlergröße und ist im QRIS-Payload kodiert: „A" für Kleinst- und Kleinunternehmen, „B" für mittlere, „C" für große. Dies beeinflusst den MDR-Satz, der dem Händler berechnet wird.',
+          'Merchant Criteria definiert die Händlergröße und steht in Tag 51, Sub-Tag 03: UMI (Kleinst-), UKE (Klein-), UME (mittlere), UBE (Groß-) oder URE (reguläre Unternehmen). Es beeinflusst den MDR-Satz, der dem Händler berechnet wird.',
       },
       {
         question: 'Wie lange dauert eine QRIS-Zahlung?',

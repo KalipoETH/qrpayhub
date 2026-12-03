@@ -5,8 +5,10 @@ any server.
 
 Supported standards: GiroCode/EPC (SEPA), Swiss QR Code,
 UPI (India), PIX (Brazil), PromptPay (Thailand),
-QRIS (Indonesia), DuitNow (Malaysia), PayNow (Singapore),
+DuitNow (Malaysia), PayNow (Singapore),
 FPS (Hong Kong), VietQR (Vietnam), QR Ph (Philippines).
+Indonesia: QRIS amount converter (adds a fixed amount to an
+existing static QRIS; does not create QRIS from scratch).
 Mexico: SPEI / CLABE transfer-details QR (manual SPEI transfer;
 not an official CoDi code).
 
